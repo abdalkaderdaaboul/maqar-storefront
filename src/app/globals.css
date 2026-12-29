@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+:root {
+  /* Locked Poster Canvas & Ink */
+  --bg: #F6F4EF;
+  --surface: #EDE9DF;
+  --surface-elev: #FFFFFF;
+  --ink: #1C1C1B;
+  --ink-muted: #52514E;
+  --border: #1C1C1B;
+  --border-soft: #D7D2C6;
+
+  /* Locked Editorial Accents (Chapter Floods + Focal CTA) */
+  --accent-red: #CE1C24;
+  --accent-red-hover: #A9141B;
+  --accent-blue: #1F4E96;
+  --accent-blue-hover: #173C75;
+  --accent-ink: #F6F4EF;
+
+  /* Semantic Status */
+  --success: #166534;
+  --warning: #9A3412;
+  --danger: #B91C1C;
+
+  /* Product Material Swatches */
+  --swatch-sand: #D9CEBE;
+  --swatch-alabaster: #F7F4EF;
+  --swatch-olive: #5E6B52;
+  --swatch-ash: #D8C5A8;
+  --swatch-walnut: #6E5441;
+  --swatch-sisal: #1C1C1B;
+
+  /* Geometry & Motion Curves */
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elev: var(--surface-elev);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-accent-red: var(--accent-red);
+  --color-accent-red-hover: var(--accent-red-hover);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-blue-hover: var(--accent-blue-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-swatch-sand: var(--swatch-sand);
+  --color-swatch-alabaster: var(--swatch-alabaster);
+  --color-swatch-olive: var(--swatch-olive);
+  --color-swatch-ash: var(--swatch-ash);
+  --color-swatch-walnut: var(--swatch-walnut);
+  --color-swatch-sisal: var(--swatch-sisal);
+
+  --font-display: var(--font-bricolage), var(--font-ibm-arabic), sans-serif;
+  --font-sans: var(--font-jakarta), var(--font-ibm-arabic), sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  scroll-behavior: auto;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+/* Browser Surface Theming */
+::selection {
+  background-color: var(--accent-red);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* Arabic RTL Typography Override: Zero Negative Letter Spacing & Balanced Leading */
+[dir="rtl"] body,
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] button,
+[dir="rtl"] a {
+  font-family: var(--font-ibm-arabic), var(--font-sans), sans-serif;
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] .font-mono {
+  font-family: var(--font-jetbrains), var(--font-ibm-arabic), monospace;
+  letter-spacing: 0 !important;
+}
+
+/* Poster Display Scale */
+.text-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 6.2vw, 5.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+[dir="rtl"] .text-display-xl {
+  line-height: 1.16;
+}
+
+.text-poster-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 3.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+[dir="rtl"] .text-poster-h2 {
+  line-height: 1.22;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature 1.5px Architectural Poster Borders (Zero Stacked Drop Shadows) */
+.poster-border {
+  border: 1.5px solid var(--border);
+}
+
+.poster-card {
+  background-color: var(--surface-elev);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+/* Tactile Press & Hover Gating */
+.btn-tactile {
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-tactile:hover {
+    transform: translateY(-1.5px);
+  }
+  .btn-tactile:active {
+    transform: scale(0.97) translateY(0);
+  }
+  .polaroid-card {
+    transition: transform 240ms var(--ease-out);
+  }
+  .polaroid-card:hover {
+    transform: rotate(0deg) translateY(-4px) !important;
+  }
+  .product-card-img {
+    transition: transform 280ms var(--ease-out);
+  }
+  .group:hover .product-card-img {
+    transform: scale(1.03);
+  }
+}
+
+/* Kinetic Marquee Base */
+@keyframes marquee-ltr {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-rtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-ltr 34s linear infinite;
+}
+
+[dir="rtl"] .marquee-track {
+  animation-name: marquee-rtl;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+  .btn-tactile,
+  .polaroid-card,
+  .product-card-img {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
