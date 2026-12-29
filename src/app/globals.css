@@ -224,8 +224,73 @@ body {
   animation-name: marquee-rtl;
 }
 
+@keyframes cat-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes cat-tail-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes cat-ear-twitch {
+  0%, 86%, 100% {
+    transform: rotate(0deg);
+  }
+  90% {
+    transform: rotate(-9deg);
+  }
+  94% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes cat-breathe {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+.cat-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cat-blink 4.4s ease-in-out infinite;
+}
+
+.cat-tail-sway {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  animation: cat-tail-sway 3.2s ease-in-out infinite;
+}
+
+.cat-ear-twitch {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: cat-ear-twitch 5.2s ease-in-out infinite;
+}
+
+.cat-breathe {
+  animation: cat-breathe 3.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .marquee-track,
+  .cat-blink,
+  .cat-tail-sway,
+  .cat-ear-twitch,
+  .cat-breathe {
     animation: none !important;
   }
   .btn-tactile,

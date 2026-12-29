@@ -515,21 +515,23 @@ export function PetMascotStage({
           />
         ))}
 
-        {/* Curled Tail */}
-        <path
-          d={
-            toyTossed
-              ? "M 72 200 C 26 196, 18 134, 48 118"
-              : "M 72 200 C 30 198, 22 156, 46 144"
-          }
-          fill="none"
-          stroke="#1C1C1B"
-          strokeWidth="16"
-          strokeLinecap="round"
-          style={{
-            transition: "d 240ms cubic-bezier(0.23, 1, 0.32, 1)",
-          }}
-        />
+        {/* Curled Tail with subtle organic sway */}
+        <g className={toyTossed ? "" : "cat-tail-sway"}>
+          <path
+            d={
+              toyTossed
+                ? "M 72 200 C 26 196, 18 134, 48 118"
+                : "M 72 200 C 30 198, 22 156, 46 144"
+            }
+            fill="none"
+            stroke="#1C1C1B"
+            strokeWidth="16"
+            strokeLinecap="round"
+            style={{
+              transition: "d 240ms cubic-bezier(0.23, 1, 0.32, 1)",
+            }}
+          />
+        </g>
 
         {/* Cat Torso (Bold Charcoal Riso Block) */}
         <path
@@ -575,43 +577,46 @@ export function PetMascotStage({
           }}
         >
           {/* Left & Right Ears */}
-          <polygon points="88,78 82,30 120,58" fill="#1C1C1B" />
+          <g className="cat-ear-twitch">
+            <polygon points="88,78 82,30 120,58" fill="#1C1C1B" />
+            <polygon points="93,71 90,42 112,60" fill="#CE1C24" />
+          </g>
           <polygon points="138,58 174,30 168,78" fill="#1C1C1B" />
-          {/* Riso Red Inner Ears */}
-          <polygon points="93,71 90,42 112,60" fill="#CE1C24" />
           <polygon points="145,60 166,42 162,71" fill="#CE1C24" />
 
           {/* Head Circle */}
           <ellipse cx="128" cy="96" rx="46" ry="38" fill="#1C1C1B" />
 
-          {/* Eyes (Off-White Sclera + Cursor-Tracking Blue/Charcoal Pupils) */}
-          <circle cx="110" cy="94" r="12" fill="#F6F4EF" />
-          <circle cx="146" cy="94" r="12" fill="#F6F4EF" />
+          {/* Eyes (Off-White Sclera + Cursor-Tracking Blue Pupils + Organic Blink) */}
+          <g className="cat-blink">
+            <circle cx="110" cy="94" r="12" fill="#F6F4EF" />
+            <circle cx="146" cy="94" r="12" fill="#F6F4EF" />
 
-          <circle
-            cx={110 + pupilX}
-            cy={94 + pupilY}
-            r={toyTossed ? "6.5" : "5.2"}
-            fill="#1F4E96"
-          />
-          <circle
-            cx={146 + pupilX}
-            cy={94 + pupilY}
-            r={toyTossed ? "6.5" : "5.2"}
-            fill="#1F4E96"
-          />
-          <circle
-            cx={110 + pupilX + 1.8}
-            cy={94 + pupilY - 1.8}
-            r="2"
-            fill="#F6F4EF"
-          />
-          <circle
-            cx={146 + pupilX + 1.8}
-            cy={94 + pupilY - 1.8}
-            r="2"
-            fill="#F6F4EF"
-          />
+            <circle
+              cx={110 + pupilX}
+              cy={94 + pupilY}
+              r={toyTossed ? "6.5" : "5.2"}
+              fill="#1F4E96"
+            />
+            <circle
+              cx={146 + pupilX}
+              cy={94 + pupilY}
+              r={toyTossed ? "6.5" : "5.2"}
+              fill="#1F4E96"
+            />
+            <circle
+              cx={110 + pupilX + 1.8}
+              cy={94 + pupilY - 1.8}
+              r="2"
+              fill="#F6F4EF"
+            />
+            <circle
+              cx={146 + pupilX + 1.8}
+              cy={94 + pupilY - 1.8}
+              r="2"
+              fill="#F6F4EF"
+            />
+          </g>
 
           {/* Riso Red Nose */}
           <polygon points="123,106 133,106 128,112" fill="#CE1C24" />

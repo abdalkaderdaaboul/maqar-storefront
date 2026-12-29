@@ -6,10 +6,12 @@ import { Check, RefreshCw, Sparkles, ShoppingBag, ShieldCheck } from "lucide-rea
 import { useStore } from "@/context/StoreContext";
 import {
   APARTMENT_PALETTES,
+  FINISH_META,
   KIT_TIERS,
   type KitTier,
 } from "@/data/catalog";
 import { UI_COPY, formatAed } from "@/data/i18n";
+import { PeekingCat } from "./CatAnimations";
 
 export function KitBuilderSection() {
   const { lang, activePalette, setActivePalette, addToCart, setCartOpen } =
@@ -28,6 +30,7 @@ export function KitBuilderSection() {
   const paletteObj =
     APARTMENT_PALETTES.find((p) => p.id === activePalette) ??
     APARTMENT_PALETTES[0];
+  const activeFinishMeta = FINISH_META[paletteObj.swatches[0].finish];
 
   const totalAed =
     activeTier.priceAed + (includeRefill ? activeTier.refillAddonPriceAed : 0);
@@ -130,7 +133,14 @@ export function KitBuilderSection() {
         </div>
 
         {/* Active Tier Configurator Poster Card */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch pt-4">
+          {/* Playful Peeking Cat perched over the configurator edge */}
+          <div className="hidden lg:block absolute -top-11 end-10 z-20">
+            <PeekingCat
+              excitedKey={`${selectedTierId}-${activePalette}-${includeRefill}`}
+            />
+          </div>
+
           {/* Visual + Included Modular SKUs */}
           <div className="lg:col-span-6 poster-card overflow-hidden bg-[var(--surface-elev)] flex flex-col justify-between">
             <div className="relative aspect-[16/10] border-b-[1.5px] border-[var(--border)] bg-[var(--surface)] overflow-hidden">
@@ -140,7 +150,20 @@ export function KitBuilderSection() {
                 width={960}
                 height={600}
                 loading="lazy"
+                style={{
+                  filter: activeFinishMeta.imageFilter,
+                  transition: "filter 260ms var(--ease-out)",
+                }}
                 className="w-full h-full object-cover block"
+              />
+              <span
+                aria-hidden="true"
+                style={{
+                  backgroundColor: activeFinishMeta.overlayRgba,
+                  mixBlendMode: "multiply",
+                  transition: "background-color 260ms var(--ease-out)",
+                }}
+                className="absolute inset-0 pointer-events-none"
               />
               <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
                 <span className="px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-xs font-extrabold text-[var(--ink)]">

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { UI_COPY, formatAed } from "@/data/i18n";
+import { BoxCat } from "./CatAnimations";
 
 const FREE_DELIVERY_AED = 500;
 
@@ -136,11 +137,10 @@ export function CartDrawer() {
             <div className="flex-1 overflow-y-auto p-5">
               {orderRef ? (
                 <div className="h-full flex flex-col items-center justify-center text-center gap-4 py-8">
-                  <span className="inline-flex items-center justify-center w-14 h-14 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--success)] text-[var(--accent-ink)]">
-                    <CheckCircle2 className="w-7 h-7" strokeWidth={2} />
-                  </span>
-                  <div className="font-mono text-sm font-bold px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface)]">
-                    {orderRef}
+                  <BoxCat mood="celebrating" />
+                  <div className="inline-flex items-center gap-1.5 font-mono text-sm font-bold px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface)]">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--success)]" strokeWidth={2.25} />
+                    <span>{orderRef}</span>
                   </div>
                   <h3 className="font-display font-extrabold text-2xl text-[var(--ink)] m-0">
                     {t.cart.checkoutSuccessTitle}
@@ -157,7 +157,8 @@ export function CartDrawer() {
                   </button>
                 </div>
               ) : cart.length === 0 ? (
-                <div className="h-full flex flex-col items-center justify-center text-center gap-4 py-10">
+                <div className="h-full flex flex-col items-center justify-center text-center gap-4 py-8">
+                  <BoxCat mood="waiting" />
                   <h3 className="font-display font-extrabold text-xl text-[var(--ink)] m-0">
                     {t.cart.emptyTitle}
                   </h3>
@@ -165,7 +166,7 @@ export function CartDrawer() {
                     {t.cart.emptyBody}
                   </p>
                   <a
-                    href="#kits"
+                    href="/#kits"
                     onClick={handleClose}
                     className="btn-tactile inline-flex items-center justify-center px-6 min-h-[46px] rounded-full border-[1.5px] border-[var(--border)] bg-[var(--accent-red)] text-[var(--accent-ink)] text-sm font-bold"
                   >

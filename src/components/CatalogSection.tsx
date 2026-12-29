@@ -1,13 +1,16 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Check, Eye, Plus, ShieldCheck, RefreshCw } from "lucide-react";
+import Link from "next/link";
+import { Check, Eye, Plus, ShieldCheck, RefreshCw, Images } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import {
   APARTMENT_PALETTES,
   CATALOG_PRODUCTS,
   FINISH_META,
+  resolvePaletteFinish,
   type FinishId,
+  type PaletteId,
   type Product,
   type ProductCategory,
 } from "@/data/catalog";
@@ -31,7 +34,6 @@ export function CatalogSection() {
     activeCategoryFilter,
     setActiveCategoryFilter,
     addToCart,
-    setQuickViewProduct,
   } = useStore();
   const t = UI_COPY[lang];
 
@@ -51,13 +53,15 @@ export function CatalogSection() {
     APARTMENT_PALETTES.find((p) => p.id === activePalette) ??
     APARTMENT_PALETTES[0];
 
+  const handleSelectPalette = (palId: PaletteId) => {
+    setActivePalette(palId);
+    // Clear manual per-card overrides so every product immediately syncs to the selected apartment palette
+    setSelectedFinishes({});
+  };
+
   const getProductFinish = (product: Product): FinishId => {
     if (selectedFinishes[product.id]) return selectedFinishes[product.id];
-    const preferredFinish = activePaletteMeta.swatches[0]?.finish;
-    if (preferredFinish && product.finishes.includes(preferredFinish)) {
-      return preferredFinish;
-    }
-    return product.finishes[0];
+    return resolvePaletteFinish(product, activePalette);
   };
 
   const handleAdd = (product: Product) => {
@@ -118,7 +122,8 @@ export function CatalogSection() {
                   <button
                     key={pal.id}
                     type="button"
-                    onClick={() => setActivePalette(pal.id)}
+                    aria-pressed={isSelected}
+                    onClick={() => handleSelectPalette(pal.id)}
                     className={`btn-tactile inline-flex items-center gap-2 px-3.5 min-h-[40px] rounded-full border-[1.5px] text-xs font-bold cursor-pointer ${
                       isSelected
                         ? "border-[var(--border)] bg-[var(--ink)] text-[var(--accent-ink)]"
@@ -199,26 +204,50 @@ export function CatalogSection() {
                 (product.featuredSpan === "wide" || idx === 0 || idx === 1);
               const colSpan = isWide ? "lg:col-span-6" : "lg:col-span-4";
               const chosenFinish = getProductFinish(product);
+              const finishMeta = FINISH_META[chosenFinish];
               const bnpl = (product.priceAed / 4).toFixed(0);
               const isAdded = !!recentlyAdded[product.id];
+              const productHref = `/product/${product.id}/?finish=${chosenFinish}`;
 
               return (
                 <article
                   key={product.id}
                   className={`group poster-card overflow-hidden flex flex-col justify-between bg-[var(--surface-elev)] ${colSpan}`}
                 >
-                  {/* Visual Media Frame */}
-                  <div className="relative border-b-[1.5px] border-[var(--border)] bg-[var(--surface)] overflow-hidden aspect-[4/3]">
+                  {/* Clickable Visual Media Frame -> Full Multi-Angle Product Page */}
+                  <Link
+                    href={productHref}
+                    className="relative block border-b-[1.5px] border-[var(--border)] bg-[var(--surface)] overflow-hidden aspect-[4/3]"
+                    aria-label={`${product.name[lang]} — ${
+                      lang === "ar" ? "عرض الصور والزوايا" : "View product & angles"
+                    }`}
+                  >
                     <img
                       src={product.image}
-                      alt={product.name[lang]}
+                      alt={`${product.name[lang]} (${finishMeta.name[lang]})`}
                       width={800}
                       height={600}
                       loading="lazy"
+                      style={{
+                        filter: finishMeta.imageFilter,
+                        transition:
+                          "filter 260ms var(--ease-out), transform 280ms var(--ease-out)",
+                      }}
                       className="product-card-img w-full h-full object-cover block"
                     />
 
-                    {/* Top Overlay Badges (Crisp Bordered Poster Pills) */}
+                    {/* Calibrated Studio Finish Glaze Overlay */}
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        backgroundColor: finishMeta.overlayRgba,
+                        mixBlendMode: "multiply",
+                        transition: "background-color 260ms var(--ease-out)",
+                      }}
+                      className="absolute inset-0 pointer-events-none"
+                    />
+
+                    {/* Top Overlay Badges */}
                     <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 pointer-events-none">
                       <span className="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-[var(--ink)]">
                         {product.sku}
@@ -244,15 +273,36 @@ export function CatalogSection() {
                         </span>
                       </div>
                     </div>
-                  </div>
+
+                    {/* Bottom Finish Indicator + Multi-Angle Hint Pill */}
+                    <div className="absolute bottom-3 inset-x-3 flex items-center justify-between gap-2 pointer-events-none">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--bg)]/95 text-[var(--ink)]">
+                        <span
+                          className="w-3 h-3 rounded-full border border-[var(--ink)] shrink-0"
+                          style={{ backgroundColor: finishMeta.cssVar }}
+                        />
+                        <span>{finishMeta.name[lang]}</span>
+                      </span>
+
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--ink)] text-[var(--accent-ink)]">
+                        <Images className="w-3 h-3" strokeWidth={2} />
+                        <span>{lang === "ar" ? "٤ زوايا" : "4 Views"}</span>
+                      </span>
+                    </div>
+                  </Link>
 
                   {/* Card Details */}
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4 text-start">
                     <div className="flex flex-col gap-2">
                       <div className="flex items-start justify-between gap-3">
-                        <h3 className="font-display font-extrabold text-lg sm:text-xl leading-snug text-[var(--ink)] m-0">
-                          {product.name[lang]}
-                        </h3>
+                        <Link
+                          href={productHref}
+                          className="no-underline hover:text-[var(--accent-red)] transition-colors"
+                        >
+                          <h3 className="font-display font-extrabold text-lg sm:text-xl leading-snug text-[var(--ink)] hover:text-[var(--accent-red)] m-0">
+                            {product.name[lang]}
+                          </h3>
+                        </Link>
                         <div className="text-end shrink-0">
                           <div className="font-mono tabular-nums font-bold text-base sm:text-lg text-[var(--ink)]">
                             {formatAed(product.priceAed, lang)}
@@ -296,7 +346,7 @@ export function CatalogSection() {
                                 aria-pressed={selected}
                                 className={`w-7 h-7 rounded-full border-[1.5px] cursor-pointer flex items-center justify-center transition-transform duration-150 ${
                                   selected
-                                    ? "border-[var(--ink)] ring-2 ring-[var(--accent-red)] ring-offset-1"
+                                    ? "border-[var(--ink)] ring-2 ring-[var(--accent-red)] ring-offset-1 scale-105"
                                     : "border-[var(--border)]"
                                 }`}
                                 style={{
@@ -307,7 +357,7 @@ export function CatalogSection() {
                           })}
                         </div>
                         <span className="text-xs font-semibold text-[var(--ink-muted)] truncate">
-                          {FINISH_META[chosenFinish].name[lang]}
+                          {finishMeta.name[lang]}
                         </span>
                       </div>
 
@@ -334,17 +384,16 @@ export function CatalogSection() {
                           )}
                         </button>
 
-                        <button
-                          type="button"
-                          onClick={() => setQuickViewProduct(product)}
-                          className="btn-tactile inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[44px] rounded-full border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] text-xs font-bold cursor-pointer shrink-0"
+                        <Link
+                          href={productHref}
+                          className="btn-tactile inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[44px] rounded-full border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] text-xs font-bold shrink-0"
                           aria-label={`${t.catalog.quickView} ${product.name[lang]}`}
                         >
                           <Eye className="w-4 h-4" strokeWidth={1.75} />
                           <span className="hidden sm:inline">
-                            {t.catalog.quickView}
+                            {lang === "ar" ? "عرض المنتج" : "View Page"}
                           </span>
-                        </button>
+                        </Link>
                       </div>
                     </div>
                   </div>

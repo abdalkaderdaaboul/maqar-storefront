@@ -11,10 +11,10 @@ export function Navbar() {
   const t = UI_COPY[lang];
 
   const navLinks = [
-    { href: "#rituals", label: t.nav.story },
-    { href: "#catalog", label: t.nav.catalog },
-    { href: "#kits", label: t.nav.kits },
-    { href: "#proof", label: t.nav.proof },
+    { href: "/#rituals", label: t.nav.story },
+    { href: "/#catalog", label: t.nav.catalog },
+    { href: "/#kits", label: t.nav.kits },
+    { href: "/#proof", label: t.nav.proof },
   ];
 
   return (
@@ -22,7 +22,7 @@ export function Navbar() {
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-3">
         {/* Brand Wordmark Pill */}
         <a
-          href="#top"
+          href="/"
           className="btn-tactile inline-flex items-center gap-2 px-3 sm:px-4 h-11 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface-elev)] text-[var(--ink)] shrink-0"
           aria-label="MAQAR Home"
         >

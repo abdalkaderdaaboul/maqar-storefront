@@ -83,35 +83,153 @@ export interface ResidentQuote {
   image: string;
 }
 
+export interface GalleryView {
+  id: string;
+  kind: "photo" | "macro" | "room" | "blueprint";
+  label: BilingualText;
+  caption: BilingualText;
+  image?: string;
+  focalOrigin?: string;
+}
+
 export const FINISH_META: Record<
   FinishId,
-  { name: BilingualText; cssVar: string }
+  {
+    name: BilingualText;
+    cssVar: string;
+    imageFilter: string;
+    overlayRgba: string;
+  }
 > = {
   sand: {
     name: { en: "Travertine Sand", ar: "رملي ترافرتين" },
     cssVar: "var(--swatch-sand)",
+    imageFilter: "saturate(1.02) contrast(1.01)",
+    overlayRgba: "rgba(217, 206, 190, 0.04)",
   },
   alabaster: {
     name: { en: "Alabaster", ar: "مرمر أبيض" },
     cssVar: "var(--swatch-alabaster)",
+    imageFilter: "saturate(0.35) brightness(1.11) contrast(1.03)",
+    overlayRgba: "rgba(247, 244, 239, 0.16)",
   },
   olive: {
     name: { en: "Muted Olive", ar: "زيتوني هادئ" },
     cssVar: "var(--swatch-olive)",
+    imageFilter: "sepia(0.32) hue-rotate(42deg) saturate(1.05) brightness(0.95)",
+    overlayRgba: "rgba(94, 107, 82, 0.22)",
   },
   ash: {
     name: { en: "Light Ash", ar: "خشب الدردار الفاتح" },
     cssVar: "var(--swatch-ash)",
+    imageFilter: "saturate(0.68) brightness(1.07) sepia(0.14)",
+    overlayRgba: "rgba(216, 197, 168, 0.14)",
   },
   walnut: {
     name: { en: "Solid Walnut", ar: "جوز طبيعي" },
     cssVar: "var(--swatch-walnut)",
+    imageFilter: "contrast(1.08) saturate(1.15) brightness(0.84) sepia(0.28)",
+    overlayRgba: "rgba(110, 84, 65, 0.20)",
   },
   sisal: {
     name: { en: "Matte Black Sisal", ar: "سيزال أسود مطفي" },
     cssVar: "var(--swatch-sisal)",
+    imageFilter: "grayscale(0.82) contrast(1.16) brightness(0.82)",
+    overlayRgba: "rgba(28, 28, 27, 0.18)",
   },
 };
+
+export function resolvePaletteFinish(
+  product: Product,
+  paletteId: PaletteId
+): FinishId {
+  const palettePriority: Record<PaletteId, FinishId[]> = {
+    travertine: ["sand", "walnut", "ash", "alabaster", "olive", "sisal"],
+    alabaster: ["alabaster", "sisal", "sand", "ash", "olive", "walnut"],
+    olive: ["olive", "ash", "sand", "walnut", "alabaster", "sisal"],
+  };
+  const preferred = palettePriority[paletteId];
+  for (const fin of preferred) {
+    if (product.finishes.includes(fin)) return fin;
+  }
+  return product.finishes[0];
+}
+
+const ROOM_CONTEXT_MAP: Record<Product["category"], string> = {
+  living: "/images/lounge-cushion.jpg",
+  dining: "/images/stoneware-feeder.jpg",
+  litter: "/images/credenza-litter.jpg",
+  vertical: "/images/window-hammock.jpg",
+  travel: "/images/travel-walk.jpg",
+  refills: "/images/refill-crate.jpg",
+};
+
+const ALT_DETAIL_MAP: Record<string, { room: string; macroOrigin: string }> = {
+  "credenza-litter-box": { room: "/images/litter-basin.jpg", macroOrigin: "62% 58%" },
+  "monolith-sisal-post": { room: "/images/lounge-cushion.jpg", macroOrigin: "36% 62%" },
+  "tilted-stoneware-feeder": { room: "/images/stoneware-feeder.jpg", macroOrigin: "35% 52%" },
+  "no-drill-window-hammock": { room: "/images/window-hammock.jpg", macroOrigin: "58% 54%" },
+  "open-top-litter-basin": { room: "/images/credenza-litter.jpg", macroOrigin: "45% 55%" },
+  "sculptural-lounge-scratcher": { room: "/images/lounge-cushion.jpg", macroOrigin: "42% 52%" },
+  "tufted-sisal-rug": { room: "/images/welcome-kit.jpg", macroOrigin: "50% 50%" },
+  "weighted-water-station": { room: "/images/refill-crate.jpg", macroOrigin: "50% 46%" },
+  "raised-lip-silicone-mat": { room: "/images/stoneware-feeder.jpg", macroOrigin: "32% 70%" },
+  "airtight-walnut-canister": { room: "/images/stoneware-feeder.jpg", macroOrigin: "50% 34%" },
+  "wall-mount-nap-shelf": { room: "/images/window-hammock.jpg", macroOrigin: "38% 45%" },
+  "botanical-teaser-wand": { room: "/images/welcome-kit.jpg", macroOrigin: "26% 68%" },
+  "monochrome-walk-kit": { room: "/images/travel-walk.jpg", macroOrigin: "58% 56%" },
+  "weekender-pet-carrier": { room: "/images/travel-walk.jpg", macroOrigin: "52% 48%" },
+  "boucle-orthopedic-bed": { room: "/images/lounge-cushion.jpg", macroOrigin: "52% 50%" },
+  "slatted-oak-dog-crate": { room: "/images/refill-crate.jpg", macroOrigin: "42% 55%" },
+  "sisal-sleeve-refill-pack": { room: "/images/monolith-sisal.jpg", macroOrigin: "50% 50%" },
+};
+
+export function getProductGallery(product: Product): GalleryView[] {
+  const detail = ALT_DETAIL_MAP[product.id];
+  const roomImg = detail?.room ?? ROOM_CONTEXT_MAP[product.category];
+  return [
+    {
+      id: "hero",
+      kind: "photo",
+      label: { en: "01 · Studio Angle", ar: "٠١ · زاوية الاستوديو" },
+      caption: {
+        en: "Front 3/4 architectural studio view in natural UAE daylight.",
+        ar: "لقطة استوديو معمارية أمامية في إضاءة النهار الطبيعية.",
+      },
+      image: product.image,
+    },
+    {
+      id: "macro",
+      kind: "macro",
+      label: { en: "02 · Material Close-Up", ar: "٠٢ · تفاصيل الخامة" },
+      caption: {
+        en: "Surface weave, glaze, and joinery tolerances engineered for tile & humidity.",
+        ar: "نسيج السطح والطلاء وجودة النجارة المصممة للبلاط والرطوبة.",
+      },
+      image: product.image,
+      focalOrigin: detail?.macroOrigin ?? "50% 50%",
+    },
+    {
+      id: "room",
+      kind: "room",
+      label: { en: "03 · Room Context", ar: "٠٣ · داخل الشقة" },
+      caption: {
+        en: "Styled in scale inside a sunlit Abu Dhabi & Dubai apartment setting.",
+        ar: "منسّقة بمقياسها الحقيقي داخل شقة مشمسة في أبوظبي ودبي.",
+      },
+      image: roomImg,
+    },
+    {
+      id: "blueprint",
+      kind: "blueprint",
+      label: { en: "04 · Blueprint Spec", ar: "٠٤ · المخطط والأبعاد" },
+      caption: {
+        en: "Architectural elevation, exact millimeter footprint & UAE deposit-safe specs.",
+        ar: "مخطط معماري بالأبعاد الدقيقة ومواصفات حماية التأمين.",
+      },
+    },
+  ];
+}
 
 export const APARTMENT_PALETTES: ApartmentPalette[] = [
   {
@@ -209,7 +327,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     phase: "phase2",
     featuredSpan: "wide",
     image: "/images/credenza-litter.jpg",
-    finishes: ["walnut", "ash", "sand"],
+    finishes: ["walnut", "alabaster", "ash", "sand"],
     dimensions: "92 × 48 × 54 cm · Flat-pack KD joinery",
     uaeFix: {
       en: "Rear ventilation louvers prevent humid coastal odor buildup; integrated sisal exit trap catches stray granules off glossy porcelain.",
@@ -292,7 +410,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     phase: "batch1",
     featuredSpan: "standard",
     image: "/images/window-hammock-only.jpg",
-    finishes: ["sisal", "sand", "alabaster"],
+    finishes: ["sand", "alabaster", "olive", "sisal"],
     dimensions: "52 × 36 × 28 cm · 15 kg static load",
     uaeFix: {
       en: "Zero floor footprint, zero wall holes. Stress-tested 72 hours on UV-tinted UAE glass under AC/sun thermal swings.",
@@ -317,7 +435,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     phase: "batch1",
     featuredSpan: "standard",
     image: "/images/litter-basin.jpg",
-    finishes: ["alabaster", "sand"],
+    finishes: ["sand", "alabaster", "olive"],
     dimensions: "56 × 40 × 26 cm · Zero electronic sensors",
     uaeFix: {
       en: "High splash walls eliminate litter scatter without fragile motors or humid-climate sensor failures.",
@@ -346,7 +464,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     phase: "batch1",
     featuredSpan: "standard",
     image: "/images/wave-scratcher.jpg",
-    finishes: ["sand", "alabaster"],
+    finishes: ["sand", "alabaster", "olive"],
     dimensions: "62 × 28 × 24 cm · Replaceable inner core",
     uaeFix: {
       en: "Compressed virgin pulp with water-soluble starch glue prevents messy cardboard flakes on travertine.",
@@ -400,7 +518,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     phase: "phase2",
     featuredSpan: "standard",
     image: "/images/water-station.jpg",
-    finishes: ["alabaster", "sand"],
+    finishes: ["sand", "alabaster", "olive"],
     dimensions: "21 × 21 × 13 cm · 1.8 L · <24 dB pump",
     uaeFix: {
       en: "Encourages hydration during 24/7 UAE AC summers; glazed ceramic resists biofilm far better than plastic.",
@@ -425,7 +543,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     phase: "batch1",
     featuredSpan: "standard",
     image: "/images/silicone-mat.jpg",
-    finishes: ["sand", "alabaster"],
+    finishes: ["sand", "alabaster", "olive"],
     dimensions: "48 × 30 × 0.6 cm · Dishwasher safe",
     uaeFix: {
       en: "Stops water rings and kibble oil stains on marble floors before handover inspection.",
@@ -450,7 +568,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     phase: "phase2",
     featuredSpan: "standard",
     image: "/images/walnut-canister.jpg",
-    finishes: ["sand", "walnut", "alabaster"],
+    finishes: ["sand", "alabaster", "olive", "walnut"],
     dimensions: "15 × 15 × 21 cm · 2.4 L capacity",
     uaeFix: {
       en: "Replaces noisy plastic kibble bags on open-plan kitchens; silicone seal blocks coastal humidity.",
@@ -475,7 +593,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     phase: "phase2",
     featuredSpan: "standard",
     image: "/images/wall-nap-shelf.jpg",
-    finishes: ["ash", "walnut", "sand"],
+    finishes: ["sand", "alabaster", "ash", "walnut"],
     dimensions: "46 × 26 × 14 cm · Villa & owner-occupier",
     uaeFix: {
       en: "Swappable top felt pads match Travertine, Alabaster, and Olive palettes seamlessly.",
@@ -500,7 +618,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     phase: "batch1",
     featuredSpan: "standard",
     image: "/images/teaser-wand.jpg",
-    finishes: ["ash", "sand"],
+    finishes: ["sand", "alabaster", "ash"],
     dimensions: "44 cm solid ash rod · Linen pendant",
     uaeFix: {
       en: "Looks like a sculptural interior object even when left resting on your coffee table.",
@@ -554,7 +672,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     phase: "phase2",
     featuredSpan: "standard",
     image: "/images/weekender-carrier.jpg",
-    finishes: ["sand", "walnut"],
+    finishes: ["sand", "alabaster", "olive", "walnut"],
     dimensions: "44 × 24 × 29 cm · Up to 8 kg",
     uaeFix: {
       en: "Built for vet visits, UAE staycations, and expat cabin travel without screaming plastic kennel.",
@@ -579,7 +697,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     phase: "phase2",
     featuredSpan: "standard",
     image: "/images/boucle-bed.jpg",
-    finishes: ["sand", "alabaster"],
+    finishes: ["sand", "alabaster", "olive"],
     dimensions: "68 × 52 × 18 cm · Washable zip cover",
     uaeFix: {
       en: "Matches residential UAE bouclé sofas so your pet bed blends directly into the floor plan.",
@@ -604,7 +722,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     phase: "phase2",
     featuredSpan: "wide",
     image: "/images/oak-crate.jpg",
-    finishes: ["ash", "walnut"],
+    finishes: ["walnut", "alabaster", "ash"],
     dimensions: "76 × 54 × 62 cm · Small indoor breeds",
     uaeFix: {
       en: "Doubles as a functional bedroom nightstand or living-room end table in compact Dubai apartments.",

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, ShieldCheck, CreditCard, Truck, Plus } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { CATALOG_PRODUCTS, FINISH_META } from "@/data/catalog";
@@ -8,7 +9,7 @@ import { UI_COPY, formatAed } from "@/data/i18n";
 import { PetMascotStage } from "./PetMascotStage";
 
 export function HeroSection() {
-  const { lang, addToCart, setCartOpen, setQuickViewProduct } = useStore();
+  const { lang, addToCart, setCartOpen } = useStore();
   const t = UI_COPY[lang];
   const heroProduct = CATALOG_PRODUCTS[1]; // MQR-01 Monolith Sofa-Corner Sisal Table
 
@@ -122,10 +123,9 @@ export function HeroSection() {
 
             {/* Above-the-fold Architectural Product Anchor Card */}
             <div className="poster-card p-3.5 sm:p-4 bg-[var(--surface-elev)] flex items-center gap-4">
-              <button
-                type="button"
-                onClick={() => setQuickViewProduct(heroProduct)}
-                className="relative w-24 h-24 sm:w-28 sm:h-24 rounded-[8px] border-[1.5px] border-[var(--border)] overflow-hidden shrink-0 cursor-pointer bg-[var(--surface)]"
+              <Link
+                href={`/product/${heroProduct.id}/`}
+                className="relative w-24 h-24 sm:w-28 sm:h-24 rounded-[8px] border-[1.5px] border-[var(--border)] overflow-hidden shrink-0 bg-[var(--surface)] block"
                 aria-label={heroProduct.name[lang]}
               >
                 <img
@@ -135,15 +135,18 @@ export function HeroSection() {
                   height={168}
                   className="w-full h-full object-cover"
                 />
-              </button>
+              </Link>
 
               <div className="flex-1 min-w-0 text-start">
                 <div className="font-mono text-xs font-bold text-[var(--accent-blue)]">
                   {t.hero.previewLabel}
                 </div>
-                <div className="font-display font-bold text-sm sm:text-base text-[var(--ink)] truncate mt-0.5">
+                <Link
+                  href={`/product/${heroProduct.id}/`}
+                  className="block font-display font-bold text-sm sm:text-base text-[var(--ink)] hover:text-[var(--accent-red)] truncate mt-0.5 no-underline"
+                >
                   {heroProduct.name[lang]}
-                </div>
+                </Link>
                 <div className="flex items-center justify-between gap-2 mt-2">
                   <span className="font-mono tabular-nums text-sm font-bold text-[var(--ink)]">
                     {formatAed(heroProduct.priceAed, lang)}
