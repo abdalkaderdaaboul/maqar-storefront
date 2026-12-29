@@ -266,7 +266,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     priceAed: 135,
     phase: "batch1",
     featuredSpan: "standard",
-    image: "/images/stoneware-feeder.jpg",
+    image: "/images/tilted-bowls-only.jpg",
     finishes: ["sand", "alabaster", "olive"],
     dimensions: "14.5 × 14.5 × 12 cm · 780g weighted base",
     uaeFix: {
@@ -291,7 +291,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     priceAed: 319,
     phase: "batch1",
     featuredSpan: "standard",
-    image: "/images/window-hammock.jpg",
+    image: "/images/window-hammock-only.jpg",
     finishes: ["sisal", "sand", "alabaster"],
     dimensions: "52 × 36 × 28 cm · 15 kg static load",
     uaeFix: {
@@ -345,7 +345,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     priceAed: 199,
     phase: "batch1",
     featuredSpan: "standard",
-    image: "/images/lounge-cushion.jpg",
+    image: "/images/wave-scratcher.jpg",
     finishes: ["sand", "alabaster"],
     dimensions: "62 × 28 × 24 cm · Replaceable inner core",
     uaeFix: {
@@ -374,7 +374,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     priceAed: 169,
     phase: "batch1",
     featuredSpan: "standard",
-    image: "/images/welcome-kit.jpg",
+    image: "/images/sisal-rug.jpg",
     finishes: ["olive", "sand", "alabaster"],
     dimensions: "60 × 40 cm · Corner grommets included",
     uaeFix: {
@@ -399,7 +399,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     priceAed: 285,
     phase: "phase2",
     featuredSpan: "standard",
-    image: "/images/refill-crate.jpg",
+    image: "/images/water-station.jpg",
     finishes: ["alabaster", "sand"],
     dimensions: "21 × 21 × 13 cm · 1.8 L · <24 dB pump",
     uaeFix: {
@@ -424,7 +424,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     priceAed: 79,
     phase: "batch1",
     featuredSpan: "standard",
-    image: "/images/stoneware-feeder.jpg",
+    image: "/images/silicone-mat.jpg",
     finishes: ["sand", "alabaster"],
     dimensions: "48 × 30 × 0.6 cm · Dishwasher safe",
     uaeFix: {
@@ -449,7 +449,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     priceAed: 179,
     phase: "phase2",
     featuredSpan: "standard",
-    image: "/images/stoneware-feeder.jpg",
+    image: "/images/walnut-canister.jpg",
     finishes: ["sand", "walnut", "alabaster"],
     dimensions: "15 × 15 × 21 cm · 2.4 L capacity",
     uaeFix: {
@@ -474,7 +474,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     priceAed: 279,
     phase: "phase2",
     featuredSpan: "standard",
-    image: "/images/window-hammock.jpg",
+    image: "/images/wall-nap-shelf.jpg",
     finishes: ["ash", "walnut", "sand"],
     dimensions: "46 × 26 × 14 cm · Villa & owner-occupier",
     uaeFix: {
@@ -499,7 +499,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     priceAed: 79,
     phase: "batch1",
     featuredSpan: "standard",
-    image: "/images/welcome-kit.jpg",
+    image: "/images/teaser-wand.jpg",
     finishes: ["ash", "sand"],
     dimensions: "44 cm solid ash rod · Linen pendant",
     uaeFix: {
@@ -528,7 +528,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     priceAed: 319,
     phase: "batch1",
     featuredSpan: "standard",
-    image: "/images/travel-walk.jpg",
+    image: "/images/walk-kit.jpg",
     finishes: ["olive", "sand", "sisal"],
     dimensions: "S / M · Matte coated brass hardware",
     uaeFix: {
@@ -553,7 +553,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     priceAed: 549,
     phase: "phase2",
     featuredSpan: "standard",
-    image: "/images/travel-walk.jpg",
+    image: "/images/weekender-carrier.jpg",
     finishes: ["sand", "walnut"],
     dimensions: "44 × 24 × 29 cm · Up to 8 kg",
     uaeFix: {
@@ -578,7 +578,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     priceAed: 629,
     phase: "phase2",
     featuredSpan: "standard",
-    image: "/images/lounge-cushion.jpg",
+    image: "/images/boucle-bed.jpg",
     finishes: ["sand", "alabaster"],
     dimensions: "68 × 52 × 18 cm · Washable zip cover",
     uaeFix: {
@@ -603,7 +603,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     priceAed: 1890,
     phase: "phase2",
     featuredSpan: "wide",
-    image: "/images/refill-crate.jpg",
+    image: "/images/oak-crate.jpg",
     finishes: ["ash", "walnut"],
     dimensions: "76 × 54 × 62 cm · Small indoor breeds",
     uaeFix: {
@@ -628,7 +628,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     priceAed: 89,
     phase: "batch1",
     featuredSpan: "standard",
-    image: "/images/refill-crate.jpg",
+    image: "/images/sisal-refills.jpg",
     finishes: ["sisal", "sand", "olive"],
     dimensions: "2 × 4.5 mm Kenya sisal sleeves · Heavy Velcro",
     uaeFix: {
@@ -698,7 +698,7 @@ export const KIT_TIERS: KitTier[] = [
       en: "Complete Living-Room Reset",
       ar: "إعادة ضبط كاملة لغرفة المعيشة",
     },
-    image: "/images/litter-basin.jpg",
+    image: "/images/lounge-cushion.jpg",
     includes: [
       {
         en: "Everything in The Day-1 Edit (Bowl, Mat, Sisal Rug, UAE Guide)",
@@ -737,7 +737,7 @@ export const KIT_TIERS: KitTier[] = [
       en: "Flagship Rent-Safe Anchor",
       ar: "المجموعة الرئيسية لحماية الأريكة والتأمين",
     },
-    image: "/images/monolith-sisal.jpg",
+    image: "/images/refill-crate.jpg",
     includes: [
       {
         en: "Everything in Apartment Signature (7 matched pieces)",
