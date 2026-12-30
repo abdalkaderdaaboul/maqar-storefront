@@ -22,19 +22,14 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-full bg-[var(--bg)]/95 backdrop-blur-sm border-b-[1.5px] border-[var(--border)]">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-3">
-        {/* Brand Logo Lockup Pill — Horizontal on sm+, Compact Monogram on mobile */}
+        {/* Brand Logo Lockup Pill — Full Bilingual FAYY / فَيّ on all screen sizes */}
         <a
           href="/"
           dir="ltr"
-          className="btn-tactile inline-flex items-center justify-center px-3.5 sm:px-4 h-11 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface-elev)] shrink-0"
+          className="btn-tactile inline-flex items-center justify-center px-3 sm:px-4 h-11 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface-elev)] shrink-0"
           aria-label="FAYY | فَيّ Home"
         >
-          <span className="hidden sm:inline-flex items-center">
-            <FayyLogo theme="light" variant="horizontal" className="h-[26px]" />
-          </span>
-          <span className="inline-flex sm:hidden items-center">
-            <FayyLogo theme="light" variant="compact" className="h-[26px]" />
-          </span>
+          <FayyLogo theme="light" variant="horizontal" className="h-[22px] sm:h-[26px]" />
         </a>
 
         {/* Desktop Tactile Pill Navigation */}
