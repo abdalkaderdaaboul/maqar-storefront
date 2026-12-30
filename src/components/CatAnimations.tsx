@@ -118,7 +118,7 @@ export function PeekingCat({ excitedKey, className = "" }: PeekingCatProps) {
 }
 
 /**
- * Cute Riso cat sitting inside a MAQAR flat-pack shipping box for the Cart Drawer
+ * Cute Riso cat sitting inside a FAYY flat-pack shipping box for the Cart Drawer
  * empty state ("waiting") and confirmed reservation state ("celebrating").
  */
 export function BoxCat({
@@ -134,8 +134,8 @@ export function BoxCat({
         role="img"
         aria-label={
           mood === "celebrating"
-            ? "MAQAR cat popping happily out of a flat-pack delivery box"
-            : "MAQAR cat sitting patiently inside an empty delivery box"
+            ? "FAYY cat popping happily out of a flat-pack delivery box"
+            : "FAYY cat sitting patiently inside an empty delivery box"
         }
       >
         {/* Back box flap */}
@@ -206,7 +206,7 @@ export function BoxCat({
           )}
         </g>
 
-        {/* Front MAQAR Flat-Pack Box */}
+        {/* Front FAYY Flat-Pack Box */}
         <rect
           x="36"
           y="78"

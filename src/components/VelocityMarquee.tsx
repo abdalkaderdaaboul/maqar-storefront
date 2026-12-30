@@ -50,7 +50,7 @@ export function VelocityMarquee() {
   return (
     <section
       ref={wrapRef}
-      aria-label="MAQAR Standards"
+      aria-label="FAYY Standards"
       className="w-full bg-[var(--ink)] text-[var(--accent-ink)] border-b-[1.5px] border-[var(--border)] py-4 overflow-hidden select-none"
     >
       <div ref={trackRef} className="marquee-track items-center gap-8">

@@ -64,7 +64,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const html = document.documentElement;
     html.lang = lang;
     html.dir = dir;
-    window.dispatchEvent(new CustomEvent("maqar:dirchange", { detail: { dir, lang } }));
+    window.dispatchEvent(new CustomEvent("fayy:dirchange", { detail: { dir, lang } }));
   }, [lang, dir]);
 
   const setLang = useCallback((next: Lang) => {

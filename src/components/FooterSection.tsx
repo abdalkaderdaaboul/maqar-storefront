@@ -5,6 +5,7 @@ import { ArrowUpRight, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { UI_COPY } from "@/data/i18n";
 import { PetMascotStage } from "./PetMascotStage";
+import { FayyLogo } from "./FayyLogo";
 
 export function FooterSection() {
   const { lang, toggleLang } = useStore();
@@ -57,11 +58,11 @@ export function FooterSection() {
               noValidate
               className="flex flex-col sm:flex-row gap-2.5 pt-1"
             >
-              <label htmlFor="maqar-refill-email" className="sr-only">
+              <label htmlFor="fayy-refill-email" className="sr-only">
                 Email
               </label>
               <input
-                id="maqar-refill-email"
+                id="fayy-refill-email"
                 type="email"
                 value={email}
                 onChange={(e) => {
@@ -152,20 +153,22 @@ export function FooterSection() {
                   onClick={toggleLang}
                   className="text-start text-sm font-semibold text-[var(--accent-ink)]/80 hover:text-[var(--accent-ink)] transition-colors py-1 cursor-pointer"
                 >
-                  {lang === "en" ? "قلّب عالعربي (RTL)" : "Switch to English (LTR)"}
+                  {t.footer.langSwitch}
                 </button>
               </nav>
             </div>
 
-            <div className="flex flex-col gap-3">
-              <div className="font-mono text-xs font-bold uppercase text-[var(--accent-ink)]/65">
-                {t.footer.locationsTitle}
+            <div className="flex flex-col gap-4">
+              <div dir="ltr" className="w-fit">
+                <FayyLogo theme="dark" variant="horizontal" className="h-7" />
               </div>
-              <p className="text-sm text-[var(--accent-ink)]/85 leading-relaxed m-0">
-                {t.footer.locationsBody}
-              </p>
-              <div className="font-mono text-xs text-[var(--accent-ink)]/65 pt-2">
-                Al Raha Beach · Al Zeinah · Al Quoz · Dubai Marina
+              <div className="flex flex-col gap-2">
+                <div className="font-mono text-xs font-bold uppercase text-[var(--accent-ink)]/65">
+                  {t.footer.locationsTitle}
+                </div>
+                <p className="text-sm text-[var(--accent-ink)]/85 leading-relaxed m-0">
+                  {t.footer.locationsBody}
+                </p>
               </div>
             </div>
           </div>

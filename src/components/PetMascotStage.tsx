@@ -84,8 +84,8 @@ export function PetMascotStage({
           role="img"
           aria-label={
             awake
-              ? "MAQAR cat awake and looking alert"
-              : "MAQAR cat curled up sleeping"
+              ? "FAYY cat awake and looking alert"
+              : "FAYY cat curled up sleeping"
           }
         >
           {/* Baseline architectural rug strip */}
@@ -234,7 +234,7 @@ export function PetMascotStage({
           viewBox="0 0 260 150"
           className="w-full h-auto block"
           role="img"
-          aria-label={`MAQAR mascot illustrating ${mode}`}
+          aria-label={`FAYY mascot illustrating ${mode}`}
         >
           {/* Architectural ground line */}
           <line

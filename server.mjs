@@ -79,5 +79,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`MAQAR storefront listening on http://${HOST}:${PORT}`);
+  console.log(`FAYY storefront listening on http://${HOST}:${PORT}`);
 });

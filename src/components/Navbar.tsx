@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Menu, ShoppingBag, X, Languages } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { UI_COPY } from "@/data/i18n";
+import { FayyLogo } from "./FayyLogo";
 
 export function Navbar() {
   const { lang, toggleLang, cartCount, setCartOpen } = useStore();
@@ -21,18 +22,18 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-full bg-[var(--bg)]/95 backdrop-blur-sm border-b-[1.5px] border-[var(--border)]">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-3">
-        {/* Brand Wordmark Pill */}
+        {/* Brand Logo Lockup Pill — Horizontal on sm+, Compact Monogram on mobile */}
         <a
           href="/"
-          className="btn-tactile inline-flex items-center gap-2 px-3 sm:px-4 h-11 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface-elev)] text-[var(--ink)] shrink-0"
-          aria-label="MAQAR Home"
+          dir="ltr"
+          className="btn-tactile inline-flex items-center justify-center px-3.5 sm:px-4 h-11 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface-elev)] shrink-0"
+          aria-label="FAYY | فَيّ Home"
         >
-          <span className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--accent-red)] shrink-0" />
-          <span className="font-display font-extrabold text-sm sm:text-base tracking-tight">
-            {t.brand}
+          <span className="hidden sm:inline-flex items-center">
+            <FayyLogo theme="light" variant="horizontal" className="h-[26px]" />
           </span>
-          <span className="hidden sm:inline text-xs font-medium text-[var(--ink-muted)] border-s-[1.5px] border-[var(--border-soft)] ps-2.5">
-            {t.brandAr}
+          <span className="inline-flex sm:hidden items-center">
+            <FayyLogo theme="light" variant="compact" className="h-[26px]" />
           </span>
         </a>
 
@@ -95,7 +96,10 @@ export function Navbar() {
 
       {/* Mobile Nav Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t-[1.5px] border-[var(--border)] bg-[var(--bg)] px-4 py-4">
+        <div className="md:hidden border-t-[1.5px] border-[var(--border)] bg-[var(--bg)] px-4 py-4 flex flex-col gap-3">
+          <div dir="ltr" className="px-2 pb-1 flex items-center justify-start">
+            <FayyLogo theme="light" variant="horizontal" className="h-6" />
+          </div>
           <nav aria-label="Mobile" className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <a

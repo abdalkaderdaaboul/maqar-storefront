@@ -1,0 +1,21 @@
+{
+  "name": "FAYY | فَيّ — Design-First Pet Furniture UAE",
+  "short_name": "FAYY | فَيّ",
+  "description": "Rent-safe pet furniture and apartment essentials designed in Abu Dhabi for UAE apartments.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F4EF",
+  "theme_color": "#1C1C1B",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

@@ -20,16 +20,16 @@ import { CoupleAndToteStage } from "@/components/CoupleAndToteStage";
 
 const ABOUT_COPY = {
   en: {
-    eyebrow: "About MAQAR · Abu Dhabi, UAE",
+    eyebrow: "Our Story · FAYY | فَيّ · Abu Dhabi, UAE",
     title: "Made for the rooms you actually live in.",
-    lead: "We design calm, long-lasting pet furniture and apartment essentials in Abu Dhabi, starting with the everyday pieces most people try to hide.",
+    lead: "We design quiet, long-lasting pet furniture and apartment essentials in Abu Dhabi, starting with the everyday pieces most people try to hide.",
     backHome: "Back to Storefront",
     sections: {
       startedTitle: "How it started",
       startedParagraphs: [
         "When we brought our cat, Tote, home to our apartment in Abu Dhabi, we hit the same wall most pet owners run into during week one. We had spent months getting our living room to feel right—warm wood and pale stone floors—and within two days, the corner belonged to a bright plastic litter tray and a carpet-wrapped scratching post that started shedding before the month was out.",
         "We looked everywhere for pieces that respected both Tote and the space we lived in. Most of what we found fell into two camps: flimsy plastic meant to be tossed every few months, or imported luxury pieces that cost as much as a sofa and still skidded across glossy tile.",
-        "Tote deserved steady bowls and comfortable places to rest, built around how cats actually move and lounge. We wanted a living room that still felt calm when we walked through the door.",
+        "Tote deserved steady bowls and comfortable places to rest, built around how cats actually move and lounge. We wanted a living room that still felt put together when we walked through the door.",
       ],
       apartmentTitle: "Built for real apartment living",
       apartmentParagraphs: [
@@ -62,54 +62,54 @@ const ABOUT_COPY = {
       signatureLocation: "Abu Dhabi, UAE",
     },
     ctaTitle: "Ready to clear out the mismatched plastic?",
-    ctaPrimary: "Explore All 15 Pieces",
+    ctaPrimary: "Browse the Collection",
     ctaSecondary: "Build Your Apartment Kit",
   },
   ar: {
-    eyebrow: "عن مقر · أبوظبي، الإمارات",
-    title: "معمولة للغرف اللي فعلياً عايشين فيها.",
-    lead: "منصمّم بأبوظبي أثاث هادي ومرتّب وبعيش سنين للقطط وأغراض الشقة اليومية — ومبلّشين بالقطع اللي معظم الناس بحاولوا يخبّوها بالزاوية.",
+    eyebrow: "قصتنا · فَيّ | FAYY · أبو ظبي، الإمارات",
+    title: "معمول للغرف اللي فعلاً عايشين فيها.",
+    lead: "نحنا استوديو بأبو ظبي بنصمّم أثاث وأساسيات هادية لقطط الشقق، وبلّشنا بالقطع اليومية اللي أغلب الناس بيحاولوا يخبّوها.",
     backHome: "رجوع للمتجر",
     sections: {
-      startedTitle: "كيف بلّشت القصّة",
+      startedTitle: "كيف بلّشت القصة",
       startedParagraphs: [
-        "لما جبنا قطّنا «توت» ع شقّتنا بأبوظبي، واجهنا نفس المشكلة اللي بواجهها كل حدا بأول أسبوع. قعدنا شهور نرتّب الصالون ليطلع مريح — خشب دافي وأرضية حجر فاتحة — وبخلال يومين صارت الزاوية محجوزة لليتر بوكس بلاستيك فاقع وخدّاشة مغطاية بسجاد بلّشت تنتّف قبل ما يخلص الشهر.",
-        "دوّرنا بكل مكان ع قطع تحترم راحة «توت» والبيت اللي عايشين فيه بنفس الوقت. كل شي لقيناه كان واحد من اتنين: يا بلاستيك خفيف بينرمى كل كم شهر، يا قطع مستوردة غالية بسعر كنباية ومع هيك بتضل تزحلق عالبلاط اللامع.",
-        "«توت» بيستاهل صحون ثابتة وأماكن نوم مريحة معمولة ع طريقة حركة وقعدة القطط الحقيقية. وإحنا بدنا صالون يضل هادي ومرتّب أوّل ما نفتح باب البيت.",
+        "أول ما جبنا قطّتنا «توتة» عالبيت بأبو ظبي، واجهنا نفس القصة اللي بتصير مع كل حدا بيجيب قط جديد بأول أسبوع. قضّينا شهور نرتّب الصالون على ذوقنا — خشب دافي وأرضية حجر فاتحة — وبس خلال يومين، احتلّت الزاوية علبة رمل بلاستيك لونها فاقع ومخربش ملبّس موكيت بلّش يفرط قبل ما يخلص الشهر.",
+        "دوّرنا بكل مكان على قطع تحترم «توتة» وتحترم البيت اللي عايشين فيه. أغلب الموجود كان يا بلاستيك خفيف بتضطر ترميه كل كم شهر، يا قطع مستوردة سعرها متل سعر كنباية وبرضو بتزحلق عالبلاط.",
+        "«توتة» كانت بتستاهل صحون ثابتة ومكان مريح للغفوة، معمول على قدّ حركتها وراحتها. ونحنا كان بدنا نرجع عالبيت ونلاقي الصالون لسا هادي ومرتّب.",
       ],
-      apartmentTitle: "معمولة لواقع الشقق بالإمارات",
+      apartmentTitle: "مصمّم لحياة الشقق الحقيقية",
       apartmentParagraphs: [
-        "العيشة مع أليف بالإمارات إلها تفاصيل يومية نادر ما تفكّر فيها البراندات الأجنبية. بلاط الرخام والبورسلان اللامع ببيّن أي نقطة مي وبخلّي الصحون الخفيفة تتزحلق. الواجهات الزجاجية من الأرض للسقف بتحمي ع شمس العصر وبتبرد تحت المكيّف. ومعظمنا مستأجرين، يعني أي حفر بالحيط أو طرف كنباية مخربش بنخصم دغري من مبلغ التأمين.",
-        "لهيك بلّشنا نطوّر القطع اللي تمنّينا تكون موجودة من أوّل يوم. خزف مطفي تقيل ومايل للأكل المريح بيثبت فوق مفرش سيليكون بحافة عالية ما بتزحلق عالبلاط، وطاولات خشب صلب بجنبها سيزال بيتبدّل لتحمي طرف الكنباية. كل قطعة بتيجي بتغليف مسطّح وبتتحمّل الاستخدام اليومي بألوان هادية بتلبق مع الأثاث الموجود عندك أصلاً.",
+        "تربية قط بالإمارات إلها تفاصيل عملية نادر ما تفكّر فيها البراندات اللي برا. البلاط اللمّاع والرخام بيبّين عليهم كل نقطة ميّ وبيخلّي الصحون الخفيفة تطير من محلّها. القزاز العالي بيسخن بشمس الضهر وبيبرد تحت المكيّف. وأغلبنا ساكن بإيجار — يعني أي حفر بالحيط أو خربشة عالكنباية بتروح دغري من مبلغ التأمين.",
+        "من هون بلّشنا نطوّر القطع اللي تمنّينا نلاقيها من أول يوم. صحون حجرية تقيلة ومايلة شوي عشان الأكل يكون أريح، فوق مفارش سيليكون بتثبت عالبلاط، وطاولات خشب طبيعي بواجهات سيزال بتحمي طرف الكنباية. كل قطعة بتوصلك بتغليف مسطّح وبتتحمّل الاستعمال اليومي بألوان هادية بتندمج مع أثاث بيتك.",
       ],
-      designTitle: "كيف منصمّم كل قطعة",
+      designTitle: "طريقتنا بالتصميم",
       pillars: [
         {
-          title: "راحة الأليف قبل كل شي",
-          body: "صحون واسعة ومش عميقة بتحمي الشوارب الحسّاسة، وقواعد تقيلة بتثبّت وقت الأكل — خصوصاً للحيوانات اللي بتحب الثبات والهدوء.",
+          title: "راحة القط بالأول",
+          body: "صحون واسعة ومسطّحة ما بتضايق شواربه، وقواعد تقيلة بتثبت الأكل — خصوصاً للقطط اللي بتحب شوية ثبات زيادة.",
         },
         {
-          title: "خامات أثاث حقيقية",
-          body: "خزف مطفي، سيزال طبيعي سميك، ستانلس ستيل مطفي، وخشب صلب — بدل البلاستيك الضعيف والألوان الفاقعة.",
+          title: "مواد بمستوى أثاث البيت",
+          body: "سيراميك مطفي، سيزال طبيعي سميك، ستيل، وخشب حقيقي بدل البلاستيك الضعيف والألوان الفاقعة.",
         },
         {
-          title: "ما بتقرّب عالتأمين",
-          body: "أراجيح شباك بلا حفر وحمايات زوايا الكنباية بتخلّيك تجهّز ركن كامل لأليفك وبلا ما تخاطر بتأمين الإيجار.",
+          title: "صديق للإيجار من الأساس",
+          body: "أرجوحة شباك بدون حفر وحماية لزوايا الكنباية عشان ترتّب ركن كامل لقطّك بدون ما تقلق عالتأمين.",
         },
         {
-          title: "تتجدّد بثواني",
-          body: "أسطح الخربشة وشراشيب اللعب طبيعي تستهلك مع الوقت. تبديل غلاف السيزال بالڤيلكرو أو شروشة الكتّان بياخد ثواني وبضل الهيكل الأساسي مرتّب لسنين.",
+          title: "بيتجدّد بسهولة",
+          body: "السيزال بيتعب والألعاب بتستهلك. بتشيل الغطاء بالـ Velcro وبتركّب واحد جديد بثواني، وبيضل الهيكل الخشبي مرتّب لسنين.",
         },
       ],
-      closingTitle: "من بيتنا لبيتكم",
+      closingTitle: "من بيتنا لبيتك",
       closingBody:
-        "كل قطعة منطلّعها بتتجرّب ع أرضية بيتنا أوّل شي، وعادةً تحت إشراف وفحص مباشر من «توت». سواء عم تجيب بس عالبيت لأوّل مرّة أو أخيراً قرّرت تتخلّص من البلاستيك الملوّن اللي اشتريته السنة الماضية، إحنا هون لنخلّي البيت يريح كل اللي عايشين فيه.",
-      signatureName: "— عبود، ساندي، وتوت",
-      signatureLocation: "أبوظبي، الإمارات",
+        "كل قطعة بنطلّعها بتنجرّب عأرض بيتنا بالأول — وغالباً تحت إشراف مباشر من «توتة». سواء عم تجيب قط لأول مرة، أو أخيرًا قرّرت تتخلّص من البلاستيك اللي رضيت فيه السنة الماضية، نحنا هون عشان بيتك يضل مريح إلك وإله.",
+      signatureName: "— عبود، ساندي، وتوتة",
+      signatureLocation: "أبو ظبي، الإمارات",
     },
     ctaTitle: "جاهز ترتّب الصالون وتتخلّص من البلاستيك؟",
-    ctaPrimary: "شوف الـ ١٥ قطعة",
-    ctaSecondary: "ركّب بكج شقّتك",
+    ctaPrimary: "تصفّح كل القطع",
+    ctaSecondary: "ركّب باقة شقتك",
   },
 } as const;
 
@@ -176,15 +176,15 @@ export function AboutPageClient() {
               </div>
             </div>
 
-            {/* Real native studio photo of living-room Monolith table */}
+            {/* Real studio photo of living-room Monolith table */}
             <div className="lg:col-span-5 poster-card bg-[var(--surface-elev)] p-3.5 flex flex-col gap-3">
               <div className="aspect-[4/3] rounded-[6px] border-[1.5px] border-[var(--border)] overflow-hidden bg-[var(--bg)]">
                 <img
                   src="/images/monolith-sisal.jpg"
                   alt={
                     lang === "ar"
-                      ? "طاولة زاوية الكنباية بالسيزال في صالون أبوظبي"
-                      : "MAQAR Monolith sofa-corner sisal table beside cream bouclé sofa"
+                      ? "طاولة مونوليث لزاوية الكنباية في صالون أبو ظبي"
+                      : "FAYY Monolith sofa-corner sisal table beside cream bouclé sofa"
                   }
                   width={800}
                   height={600}
@@ -192,7 +192,7 @@ export function AboutPageClient() {
                 />
               </div>
               <div className="flex items-center justify-between gap-2 px-1 font-mono text-xs text-[var(--ink-muted)]">
-                <span>{lang === "ar" ? "شقة أبوظبي · تجربة توت" : "Abu Dhabi Living Room · Tote Tested"}</span>
+                <span>{lang === "ar" ? "شقة أبو ظبي · إشراف توتة" : "Abu Dhabi Living Room · Tote Tested"}</span>
                 <span className="font-bold text-[var(--accent-blue)]">MQR-01</span>
               </div>
             </div>
@@ -202,14 +202,14 @@ export function AboutPageClient() {
         {/* Story Section 2: Built for real apartment living */}
         <section className="w-full border-b-[1.5px] border-[var(--border)] bg-[var(--bg)] py-14 sm:py-20">
           <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Real native studio photo of weighted stoneware bowls on glossy tile */}
+            {/* Real studio photo of weighted stoneware bowls on glossy tile */}
             <div className="lg:col-span-5 order-2 lg:order-1 poster-card bg-[var(--surface-elev)] p-3.5 flex flex-col gap-3">
               <div className="aspect-[4/3] rounded-[6px] border-[1.5px] border-[var(--border)] overflow-hidden bg-[var(--surface)]">
                 <img
                   src="/images/stoneware-feeder.jpg"
                   alt={
                     lang === "ar"
-                      ? "صحون الخزف المايلة على مفرش السيليكون فوق بلاط البورسلان"
+                      ? "الصحون الحجرية المايلة على مفرش السيليكون فوق بلاط البورسلان"
                       : "Weighted matte stoneware feeders on raised-lip silicone mat over travertine floor"
                   }
                   width={800}

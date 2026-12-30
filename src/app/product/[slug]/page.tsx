@@ -15,9 +15,9 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const product = CATALOG_PRODUCTS.find((p) => p.id === slug);
-  if (!product) return { title: "MAQAR | Product" };
+  if (!product) return { title: "FAYY | فَيّ" };
   return {
-    title: `${product.name.en} (${product.sku}) — MAQAR | مقر`,
+    title: `${product.name.en} (${product.sku}) — FAYY | فَيّ`,
     description: product.shortDesc.en,
   };
 }

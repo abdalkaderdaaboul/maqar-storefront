@@ -96,9 +96,14 @@ export function CatalogSection() {
         {/* Header + Apartment Palette Previewer */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7 text-start flex flex-col gap-3">
-            <h2 className="text-poster-h2 text-[var(--ink)] m-0">
-              {t.catalog.title}
-            </h2>
+            <div className="flex flex-wrap items-baseline gap-3">
+              <h2 className="text-poster-h2 text-[var(--ink)] m-0">
+                {t.catalog.title}
+              </h2>
+              <span className="font-mono text-xs font-bold px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)]">
+                {lang === "ar" ? "١٧ قطعة" : "17 Pieces"}
+              </span>
+            </div>
             <p className="text-base sm:text-lg text-[var(--ink-muted)] max-w-[60ch] m-0 leading-relaxed">
               {t.catalog.subtitle}
             </p>
@@ -110,9 +115,8 @@ export function CatalogSection() {
               <span className="text-xs font-extrabold uppercase text-[var(--ink)]">
                 {t.catalog.paletteLabel}
               </span>
-              <span className="font-mono text-xs font-bold text-[var(--accent-blue)] tabular-nums">
-                {activePaletteMeta.pilotMix}{" "}
-                {lang === "ar" ? "الأكثر طلباً بالإمارات" : "UAE Pilot"}
+              <span className="font-mono text-xs font-bold text-[var(--accent-blue)]">
+                {activePaletteMeta.badge[lang]}
               </span>
             </div>
 
@@ -294,7 +298,7 @@ export function CatalogSection() {
                             {formatAed(product.priceAed, lang)}
                           </div>
                           <div className="font-mono tabular-nums text-[11px] text-[var(--ink-muted)]">
-                            {t.catalog.bnplPrefix} {bnpl}
+                            {t.catalog.bnplPrefix} {formatAed(Number(bnpl), lang)}
                           </div>
                         </div>
                       </div>

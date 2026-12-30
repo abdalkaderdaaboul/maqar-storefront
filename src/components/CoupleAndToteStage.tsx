@@ -9,7 +9,7 @@ type SceneMode = "cuddle-sandy" | "cuddle-aboud" | "wand-play" | "bowl-inspect";
 
 /**
  * Interactive Couple & Cat Riso Poster Stage — "Aboud, Sandy & Tote"
- * Built for the /about page in MAQAR's flat 3-color editorial Riso language.
+ * Built for the /about page in FAYY's flat 3-color editorial Riso language.
  * - Cursor eye-tracking across Aboud, Sandy, and Tote
  * - Click Aboud, Sandy, Tote, or the bowl directly (or use the tactile action pills)
  * - Tote hops between laps, leaps for the turned-ash linen wand, or inspects the 780g bowl
@@ -63,21 +63,21 @@ export function CoupleAndToteStage() {
   const caption = (() => {
     if (mode === "cuddle-sandy") {
       return lang === "ar"
-        ? "توت متكّي بحضن ساندي... والكنباية ما عليها ولا خربشة."
+        ? "توتة متكّية بحضن ساندي... والكنباية ما عليها ولا خربشة."
         : "Tote claimed Sandy's lap. Bouclé sofa still 100% unscathed.";
     }
     if (mode === "cuddle-aboud") {
       return lang === "ar"
-        ? "عبود: المهم ما في سجاد بيج بهالصالون. توت: موافق ١٠٠٪."
-        : "Aboud: Still zero beige carpet in this living room. Tote: Approved.";
+        ? "عبود: أخيراً صالون هادي ومرتّب. توتة: موافقة ١٠٠٪."
+        : "Aboud: Calm living room, nothing left to hide. Tote: Approved.";
     }
     if (mode === "wand-play") {
       return lang === "ar"
-        ? "عصاية الخشب مع الشراشيب الكتّان... توت نسي إنو في كنباية أصلاً!"
+        ? "عصاية الخشب والكتّان... توتة نسيت إنو في كنباية أصلاً!"
         : "Turned-ash linen wand deployed — Tote completely forgot the sofa exists.";
     }
     return lang === "ar"
-      ? "فحص الجودة من توت: صحن الـ ٧٨٠ غرام ثابت عالبورسلان وما تزحلق ولا ملّي."
+      ? "فحص الجودة من توتة: صحن الـ ٧٨٠ غرام ثابت عالبورسلان وما تحرّك سنتي."
       : "Tote quality inspection: 780g stoneware bowl moved 0 mm on glossy tile.";
   })();
 
@@ -92,12 +92,12 @@ export function CoupleAndToteStage() {
           <div>
             <div className="font-display font-extrabold text-sm sm:text-base text-[var(--ink)] leading-tight">
               {lang === "ar"
-                ? "شقة عبود وساندي وتوت — أبوظبي"
+                ? "شقة عبود وساندي وتوتة — أبو ظبي"
                 : "Aboud, Sandy & Tote's Living Room — Abu Dhabi"}
             </div>
             <div className="text-xs text-[var(--ink-muted)] font-medium">
               {lang === "ar"
-                ? "اكبس ع عبود أو ساندي أو توت أو الصحن لتشوف كيف منختبر كل قطعة بالبيت."
+                ? "اكبس ع عبود أو ساندي أو توتة أو الصحن لتشوف كيف بنجرّب كل قطعة بالبيت."
                 : "Click Aboud, Sandy, Tote, or the bowl — or tap an action below."}
             </div>
           </div>
@@ -107,7 +107,7 @@ export function CoupleAndToteStage() {
           <Sparkles className="w-3.5 h-3.5 text-[var(--accent-blue)]" strokeWidth={2} />
           <span>
             {lang === "ar"
-              ? `موافقات توت: ${Math.max(1, interactions)}`
+              ? `موافقات توتة: ${Math.max(1, interactions)}`
               : `Tote Approvals: ${Math.max(1, interactions)}`}
           </span>
         </span>
@@ -143,7 +143,7 @@ export function CoupleAndToteStage() {
           role="img"
           aria-label={
             lang === "ar"
-              ? "رسمة تفاعلية لعبود وساندي وقطهم توت في شقتهم بأبوظبي"
+              ? "رسمة تفاعلية لعبود وساندي وقطتهم توتة في شقتهم بأبو ظبي"
               : "Interactive illustration of Aboud, Sandy, and their cat Tote in their Abu Dhabi apartment"
           }
         >
@@ -180,7 +180,7 @@ export function CoupleAndToteStage() {
             <rect x="446" y="254" width="12" height="10" rx="2" fill="#5C4636" stroke="#1C1C1B" strokeWidth="1.5" />
           </g>
 
-          {/* MAQAR Monolith Sofa-Corner Sisal Table protecting the left armrest */}
+          {/* FAYY Monolith Sofa-Corner Sisal Table protecting the left armrest */}
           <g>
             <rect x="136" y="174" width="46" height="84" rx="4" fill="#5C4636" stroke="#1C1C1B" strokeWidth="2" />
             {/* Sisal panel */}
@@ -227,7 +227,7 @@ export function CoupleAndToteStage() {
             {/* Warm smile */}
             <path d="M 256 130 Q 262 135 269 130" fill="none" stroke="#F6F4EF" strokeWidth="2" strokeLinecap="round" />
 
-            {/* Aboud's Arm — holds up MAQAR botanical teaser wand in wand-play mode! */}
+            {/* Aboud's Arm — holds up FAYY botanical teaser wand in wand-play mode! */}
             <motion.g
               key={wandSwingKey}
               animate={
@@ -278,7 +278,7 @@ export function CoupleAndToteStage() {
               d="M 342 114 C 334 146, 336 170, 348 176 L 398 176 C 410 170, 412 146, 404 114 C 402 90, 346 90, 342 114 Z"
               fill="#1C1C1B"
             />
-            {/* Sandy's MAQAR Red Knit Sweater */}
+            {/* Sandy's FAYY Red Knit Sweater */}
             <path
               d="M 332 214 C 332 164, 350 150, 373 150 C 396 150, 414 166, 414 214 Z"
               fill="#CE1C24"
@@ -339,7 +339,7 @@ export function CoupleAndToteStage() {
             {lang === "ar" ? "ساندي" : "SANDY"}
           </text>
 
-          {/* ==================== MAQAR 780g TILTED STONEWARE BOWL (Right Floor — Clickable!) ==================== */}
+          {/* ==================== FAYY 780g TILTED STONEWARE BOWL (Right Floor — Clickable!) ==================== */}
           <g
             onClick={() => triggerMode("bowl-inspect")}
             className="cursor-pointer"
@@ -459,7 +459,7 @@ export function CoupleAndToteStage() {
               >
                 <rect x="-56" y="-66" width="114" height="24" rx="12" fill="#CE1C24" stroke="#1C1C1B" strokeWidth="1.5" />
                 <text x="1" y="-50" textAnchor="middle" fill="#F6F4EF" fontFamily="monospace" fontSize="10" fontWeight="800">
-                  {lang === "ar" ? "توت وافق · ١٠/١٠" : "TOTE APPROVED"}
+                  {lang === "ar" ? "توتة وافقت · ١٠/١٠" : "TOTE APPROVED"}
                 </text>
               </motion.g>
             )}
@@ -481,7 +481,7 @@ export function CoupleAndToteStage() {
             }`}
           >
             <Heart className="w-3.5 h-3.5" strokeWidth={2} />
-            <span>{lang === "ar" ? "دلّع توت عالكنباية" : "Couch Cuddle"}</span>
+            <span>{lang === "ar" ? "دلّع توتة عالكنباية" : "Couch Cuddle"}</span>
           </button>
 
           <button
@@ -514,7 +514,7 @@ export function CoupleAndToteStage() {
         </div>
 
         <span className="font-mono text-[11px] font-bold text-[var(--ink-muted)]">
-          {lang === "ar" ? "— عبود، ساندي، وتوت · أبوظبي" : "— Aboud, Sandy & Tote · Abu Dhabi"}
+          {lang === "ar" ? "— عبود، ساندي، وتوتة · أبو ظبي" : "— Aboud, Sandy & Tote · Abu Dhabi"}
         </span>
       </div>
     </div>

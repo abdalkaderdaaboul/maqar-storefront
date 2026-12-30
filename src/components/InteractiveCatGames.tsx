@@ -107,13 +107,13 @@ export function LaserDotChaseStage() {
           <div>
             <div className="font-display font-extrabold text-sm sm:text-base text-[var(--ink)] leading-tight">
               {lang === "ar"
-                ? "اختبار الليزر الأحمر — جرّب تخلّيه يلحقه!"
-                : "Red Laser Floor Test — Make Him Sprint."}
+                ? "خلّيه يركض شوي."
+                : "Give him a reason to sprint."}
             </div>
             <div className="text-xs text-[var(--ink-muted)] font-medium">
               {lang === "ar"
-                ? "حرّك الماوس أو اكبس بأي مكان عالبلاط لحتى ينطّ ويمسك النقطة الحمرا."
-                : "Move cursor or tap anywhere on the travertine floor to make the cat pounce."}
+                ? "حرّك الماوس أو اكبس بأي مكان عالبلاط وشوفه كيف بينط."
+                : "Move your cursor or tap anywhere on the stone floor."}
             </div>
           </div>
         </div>
@@ -122,7 +122,7 @@ export function LaserDotChaseStage() {
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--bg)] font-mono text-xs font-bold text-[var(--ink)] tabular-nums">
             <span className="w-2 h-2 rounded-full bg-[var(--accent-red)]" />
             <span>
-              {lang === "ar" ? `قفزات: ${pounceCount}` : `Pounces: ${pounceCount}`}
+              {lang === "ar" ? `القفزات: ${pounceCount}` : `Pounces: ${pounceCount}`}
             </span>
           </span>
           <button
@@ -131,7 +131,7 @@ export function LaserDotChaseStage() {
             className="btn-tactile inline-flex items-center gap-1.5 px-4 min-h-[38px] rounded-full border-[1.5px] border-[var(--border)] bg-[var(--accent-red)] text-[var(--accent-ink)] text-xs font-bold cursor-pointer"
           >
             <Crosshair className="w-3.5 h-3.5" strokeWidth={2} />
-            <span>{lang === "ar" ? "شغّل الليزر" : "Zap Laser"}</span>
+            <span>{lang === "ar" ? "شغّل الليزر" : "Flash Laser"}</span>
           </button>
         </div>
       </div>
@@ -151,7 +151,7 @@ export function LaserDotChaseStage() {
         }}
         aria-label={
           lang === "ar"
-            ? "مساحة لعب الليزر مع البسة — اكبس لترمي نقطة الليزر"
+            ? "مساحة لعب الليزر — اكبس لترمي نقطة الليزر"
             : "Interactive cat laser chase area — click to pounce"
         }
         className="relative w-full h-[210px] sm:h-[230px] bg-[var(--bg)] cursor-crosshair select-none overflow-hidden touch-none"
@@ -185,7 +185,7 @@ export function LaserDotChaseStage() {
           <line x1="450" y1="158" x2="475" y2="220" stroke="#1C1C1B" strokeWidth="1" strokeOpacity="0.14" />
           <line x1="600" y1="158" x2="660" y2="220" stroke="#1C1C1B" strokeWidth="1" strokeOpacity="0.14" />
 
-          {/* Silhouette of MAQAR Credenza in background (left) */}
+          {/* Silhouette of FAYY Credenza in background (left) */}
           <g opacity="0.22">
             <rect x="34" y="96" width="112" height="62" rx="4" fill="none" stroke="#1C1C1B" strokeWidth="1.8" />
             <line x1="52" y1="96" x2="52" y2="158" stroke="#1C1C1B" strokeWidth="1.5" />
@@ -195,7 +195,7 @@ export function LaserDotChaseStage() {
             <path d="M 116 158 L 116 126 C 116 116, 134 116, 134 126 L 134 158" fill="#1F4E96" />
           </g>
 
-          {/* Silhouette of MAQAR Monolith Sofa Corner (right) */}
+          {/* Silhouette of FAYY Monolith Sofa Corner (right) */}
           <g opacity="0.22">
             <rect x="596" y="100" width="90" height="58" rx="4" fill="none" stroke="#1C1C1B" strokeWidth="1.8" />
             <rect x="606" y="110" width="46" height="40" rx="2" fill="#1F4E96" />
@@ -305,7 +305,7 @@ export function LaserDotChaseStage() {
             </g>
           </motion.g>
 
-          {/* Glowing MAQAR Red Laser Dot + Comic Pounce Burst */}
+          {/* Glowing FAYY Red Laser Dot + Comic Pounce Burst */}
           <motion.g
             animate={{ x: laser.x, y: laser.y }}
             transition={{ type: "spring", stiffness: 600, damping: 32 }}
@@ -384,22 +384,22 @@ export function SisalScratchTester() {
   const statusLine = (() => {
     if (purring) {
       return lang === "ar"
-        ? "بـ ١٠ ثواني رجعت متل الجديدة! الكنباية عم تتنفّس الصعداء."
-        : "Fresh Kenya sisal snapped on in 10 seconds. Sofa spared.";
+        ? "بعشر ثواني رجعت متل الجديدة! الكنباية عم تتنفّس الصعداء."
+        : "Fresh Kenya sisal snapped on in ten seconds. Sofa spared.";
     }
     if (needsRefill) {
       return lang === "ar"
-        ? "الغلاف خلّص شغله! اكبس «بدّل الغلاف» وبلا ما ترمي القطعة."
-        : "Sleeve shredded! Tap Swap Velcro Sleeve — zero furniture waste.";
+        ? "الغطاء خلّص شغله! اكبس «بدّل الغطاء» وبتضل القاعدة الخشبية معك لسنين."
+        : "Pad worn through. Tap Swap Sleeve — zero frame waste.";
     }
     if (scratches > 0) {
       return lang === "ar"
         ? `ممتاز! كل خربشة هون يعني خربشة أقل عالكنباية (${durability}٪ باقي).`
-        : `Nice! Every claw mark here is one off your bouclé (${durability}% sleeve left).`;
+        : `Nice! Every claw mark here is one off your sofa corner (${durability}% left).`;
     }
     return lang === "ar"
-      ? "اكبس عالخدّاشة لتخلّي البسة تخربش السيزال الكيني، وبعدين بدّل الغلاف بكبسة."
-      : "Tap the sisal post to unleash the claws — then test the 10-second Velcro sleeve swap.";
+      ? "اكبس عالعمود وجرّب الخربشة، بعدين شيل الغطاء بالـ Velcro وركّب واحد جديد."
+      : "Tap the post to wear it down, then peel and swap the Velcro sleeve.";
   })();
 
   return (
@@ -410,13 +410,13 @@ export function SisalScratchTester() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--accent-blue)] text-[var(--accent-ink)] text-[11px] font-bold">
               <ShieldCheck className="w-3.5 h-3.5" strokeWidth={2} />
-              <span>{lang === "ar" ? "تجربة تفاعلية · سيزال كيني" : "Interactive Test · Kenya Sisal"}</span>
+              <span>{lang === "ar" ? "سيزال كيني طبيعي" : "Natural Kenya Sisal"}</span>
             </span>
             {swaps > 0 && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface)] font-mono text-[11px] font-bold text-[var(--ink)] tabular-nums">
                 <Sparkles className="w-3 h-3 text-[var(--accent-red)]" strokeWidth={2} />
                 <span>
-                  {lang === "ar" ? `تأمينات محمية: ${swaps}` : `Deposits Saved: ${swaps}`}
+                  {lang === "ar" ? `مرّات التبديل: ${swaps}` : `Sleeves Swapped: ${swaps}`}
                 </span>
               </span>
             )}
@@ -424,8 +424,8 @@ export function SisalScratchTester() {
 
           <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--ink)] m-0 leading-tight">
             {lang === "ar"
-              ? "جرّب خربشة السيزال وتبديل الغلاف بـ ١٠ ثواني."
-              : "Test the 10-Second Velcro Sisal Refill."}
+              ? "بدّل القطعة المستهلكة بعشر ثواني."
+              : "Swap a worn pad in ten seconds."}
           </h3>
 
           <p className="text-sm sm:text-base text-[var(--ink-muted)] m-0 leading-relaxed max-w-[54ch]">
@@ -438,7 +438,7 @@ export function SisalScratchTester() {
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between text-xs font-mono font-bold">
               <span className="text-[var(--ink)]">
-                {lang === "ar" ? "عمر غلاف السيزال الحالي" : "VELCRO SISAL SLEEVE HEALTH"}
+                {lang === "ar" ? "حالة السيزال:" : "Sisal Condition:"}
               </span>
               <span
                 className={
@@ -472,7 +472,7 @@ export function SisalScratchTester() {
                   : "bg-[var(--ink)] text-[var(--accent-ink)]"
               }`}
             >
-              <span>{lang === "ar" ? "خربِش السيزال!" : "Unleash Claws!"}</span>
+              <span>{lang === "ar" ? "جرّب الخربشة" : "Test Claws"}</span>
             </button>
 
             <button
@@ -492,7 +492,7 @@ export function SisalScratchTester() {
                 strokeWidth={2}
               />
               <span>
-                {lang === "ar" ? "بدّل غلاف السيزال (١٠ ثواني)" : "Swap Velcro Sleeve (10s)"}
+                {lang === "ar" ? "بدّل الغطاء" : "Swap Sleeve"}
               </span>
             </button>
           </div>
@@ -513,7 +513,7 @@ export function SisalScratchTester() {
         }}
         aria-label={
           lang === "ar"
-            ? "خدّاشة السيزال التفاعلية — اكبس للخربشة أو تبديل الغلاف"
+            ? "خدّاشة السيزال التفاعلية — اكبس للخربشة أو تبديل الغطاء"
             : "Interactive sisal scratching post — click to scratch or swap sleeve"
         }
         className="lg:col-span-5 relative min-h-[250px] bg-[var(--surface)] flex items-center justify-center p-4 cursor-pointer select-none overflow-hidden"
@@ -522,7 +522,7 @@ export function SisalScratchTester() {
           {/* Floor line */}
           <line x1="20" y1="214" x2="340" y2="214" stroke="#1C1C1B" strokeWidth="2" />
 
-          {/* Architectural Walnut Frame Base & Top Cap of MAQAR Monolith Post */}
+          {/* Architectural Walnut Frame Base & Top Cap of FAYY Monolith Post */}
           <rect x="206" y="198" width="96" height="16" rx="3" fill="#5C4636" stroke="#1C1C1B" strokeWidth="2" />
           <rect x="218" y="34" width="72" height="14" rx="3" fill="#5C4636" stroke="#1C1C1B" strokeWidth="2" />
 

@@ -191,7 +191,7 @@ export function KitBuilderSection() {
                     {activeTier.name[lang]}
                   </h3>
                   <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--accent-blue)]">
-                    {t.kits.saveLabel} {formatAed(savingsAed, lang)}
+                    {t.kits.saveLabel} {formatAed(savingsAed, lang)} {t.kits.saveSuffix}
                   </span>
                 </div>
                 <p className="text-sm sm:text-base text-[var(--ink-muted)] m-0 leading-relaxed">
@@ -220,13 +220,63 @@ export function KitBuilderSection() {
             </div>
           </div>
 
-          {/* Interactive Configurator & Checkout Box */}
+          {/* Interactive Configurator & Checkout Box (Always Flows Cleanly 1 -> 2 -> 3) */}
           <div className="lg:col-span-6 poster-card p-6 sm:p-8 bg-[var(--bg)] flex flex-col justify-between gap-6 text-start">
             <div className="flex flex-col gap-6">
-              {/* Step 1: Apartment Palette */}
+              {/* Step 1: Pick your kit tier (selected above) + optional Tier 3 flagship choice */}
+              <div className="flex flex-col gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-sm font-extrabold text-[var(--ink)]">
+                    {t.kits.step1}
+                  </span>
+                  <span className="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)]">
+                    {activeTier.name[lang]} · {t.kits.step1Hint}
+                  </span>
+                </div>
+
+                {activeTier.choiceOptions && (
+                  <div className="flex flex-col gap-2 pt-1">
+                    <div className="text-xs font-bold text-[var(--ink-muted)]">
+                      {t.kits.step1ChoiceLabel}
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {activeTier.choiceOptions.map((opt) => {
+                        const selected = tier3Choice === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setTier3Choice(opt.id)}
+                            className={`btn-tactile p-3.5 rounded-[var(--radius-card)] border-[1.5px] text-start cursor-pointer flex flex-col gap-1 ${
+                              selected
+                                ? "border-[var(--border)] bg-[var(--accent-blue)] text-[var(--accent-ink)]"
+                                : "border-[var(--border)] bg-[var(--surface-elev)] text-[var(--ink)]"
+                            }`}
+                          >
+                            <span className="font-display font-bold text-sm">
+                              {opt.label[lang]}
+                            </span>
+                            <span
+                              className={`text-xs ${
+                                selected
+                                  ? "text-[var(--accent-ink)]/85"
+                                  : "text-[var(--ink-muted)]"
+                              }`}
+                            >
+                              {opt.detail[lang]}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Step 2: Match your room palette */}
               <div className="flex flex-col gap-3">
                 <div className="text-sm font-extrabold text-[var(--ink)]">
-                  {t.kits.step1}
+                  {t.kits.step2}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   {APARTMENT_PALETTES.map((pal) => {
@@ -260,46 +310,7 @@ export function KitBuilderSection() {
                 </div>
               </div>
 
-              {/* Step 2: Optional Tier 3 Choice */}
-              {activeTier.choiceOptions && (
-                <div className="flex flex-col gap-3">
-                  <div className="text-sm font-extrabold text-[var(--ink)]">
-                    {t.kits.step2}
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {activeTier.choiceOptions.map((opt) => {
-                      const selected = tier3Choice === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setTier3Choice(opt.id)}
-                          className={`btn-tactile p-3.5 rounded-[var(--radius-card)] border-[1.5px] text-start cursor-pointer flex flex-col gap-1 ${
-                            selected
-                              ? "border-[var(--border)] bg-[var(--accent-blue)] text-[var(--accent-ink)]"
-                              : "border-[var(--border)] bg-[var(--surface-elev)] text-[var(--ink)]"
-                          }`}
-                        >
-                          <span className="font-display font-bold text-sm">
-                            {opt.label[lang]}
-                          </span>
-                          <span
-                            className={`text-xs ${
-                              selected
-                                ? "text-[var(--accent-ink)]/85"
-                                : "text-[var(--ink-muted)]"
-                            }`}
-                          >
-                            {opt.detail[lang]}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Step 3: Recurring Refill Engine Toggle */}
+              {/* Step 3: Add scheduled refills (Optional) */}
               <div className="flex flex-col gap-2.5">
                 <div className="text-sm font-extrabold text-[var(--ink)]">
                   {t.kits.step3}
@@ -331,9 +342,7 @@ export function KitBuilderSection() {
                       </div>
                       <div className="font-mono text-xs text-[var(--ink-muted)] mt-0.5 tabular-nums">
                         +{formatAed(activeTier.refillAddonPriceAed, lang)} ·{" "}
-                        {lang === "ar"
-                          ? "بتقدر تلغي بأي وقت عالواتساب"
-                          : "Cancel anytime via WhatsApp"}
+                        {t.kits.refillCancelNote}
                       </div>
                     </div>
                   </div>
@@ -366,7 +375,7 @@ export function KitBuilderSection() {
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <div className="text-xs font-semibold text-[var(--ink-muted)]">
-                    {activeTier.role[lang]}
+                    {t.kits.checkoutSummaryLabel}
                   </div>
                   <div className="font-mono tabular-nums font-extrabold text-3xl text-[var(--ink)]">
                     {formatAed(totalAed, lang)}
@@ -374,7 +383,7 @@ export function KitBuilderSection() {
                 </div>
                 <div className="text-end">
                   <div className="font-mono tabular-nums text-sm font-bold text-[var(--accent-blue)]">
-                    {t.catalog.bnplPrefix} {bnplInstallment}
+                    {t.catalog.bnplPrefix} {formatAed(Math.round(totalAed / 4), lang)}
                   </div>
                   <div className="text-xs text-[var(--ink-muted)]">
                     {t.catalog.vatNote}

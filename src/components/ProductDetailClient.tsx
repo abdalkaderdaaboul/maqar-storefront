@@ -45,7 +45,7 @@ function ProductBlueprintCard({
     <div className="w-full h-full bg-[var(--bg)] p-6 sm:p-8 flex flex-col justify-between text-start select-none">
       <div className="flex items-center justify-between gap-2 border-b-[1.5px] border-[var(--accent-blue)]/40 pb-3">
         <span className="font-mono text-xs font-bold text-[var(--accent-blue)]">
-          MAQAR ARCHITECTURAL ELEVATION · {product.sku}
+          FAYY ARCHITECTURAL ELEVATION · {product.sku}
         </span>
         <span className="font-mono text-xs font-bold text-[var(--ink)]">
           SCALE 1:10
@@ -260,7 +260,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
             >
               <ArrowLeft className="w-4 h-4 rtl:rotate-180" strokeWidth={2} />
               <span>
-                {lang === "ar" ? "رجوع للـ ١٥ قطعة" : "Back to All 15 Pieces"}
+                {lang === "ar" ? "رجوع للمجموعة (١٧ قطعة)" : "Back to The Collection (17 Pieces)"}
               </span>
             </Link>
 
@@ -437,7 +437,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   </div>
                   <div className="text-end">
                     <div className="font-mono tabular-nums text-sm font-bold text-[var(--accent-blue)]">
-                      {t.catalog.bnplPrefix} {bnpl}
+                      {t.catalog.bnplPrefix} {formatAed(Number(bnpl), lang)}
                     </div>
                     <div className="text-xs text-[var(--ink-muted)]">
                       {t.catalog.vatNote} · Tabby / Tamara 0%

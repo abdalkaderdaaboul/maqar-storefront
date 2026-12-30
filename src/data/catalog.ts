@@ -30,7 +30,7 @@ export interface ApartmentPalette {
   subtitle: BilingualText;
   swatches: { label: BilingualText; token: string; finish: FinishId }[];
   uaeHomes: BilingualText;
-  pilotMix: string;
+  badge: BilingualText;
 }
 
 export interface Product {
@@ -97,11 +97,11 @@ export const FINISH_META: Record<
   { name: BilingualText; cssVar: string }
 > = {
   sand: {
-    name: { en: "Travertine Sand", ar: "رملي ترافرتين" },
+    name: { en: "Travertine Sand", ar: "ترافرتين رملي" },
     cssVar: "var(--swatch-sand)",
   },
   alabaster: {
-    name: { en: "Alabaster", ar: "مرمر أبيض" },
+    name: { en: "Alabaster", ar: "ألاباستر" },
     cssVar: "var(--swatch-alabaster)",
   },
   olive: {
@@ -113,7 +113,7 @@ export const FINISH_META: Record<
     cssVar: "var(--swatch-ash)",
   },
   walnut: {
-    name: { en: "Solid Walnut", ar: "جوز طبيعي" },
+    name: { en: "Solid Walnut", ar: "خشب جوز" },
     cssVar: "var(--swatch-walnut)",
   },
   sisal: {
@@ -123,8 +123,7 @@ export const FINISH_META: Record<
 };
 
 /**
- * Returns the real masked studio product render for the selected finish,
- * changing ONLY the product surface while keeping the UAE room 100% untouched.
+ * Returns the dedicated studio product photograph for the selected finish.
  */
 export function getProductFinishImage(
   product: Product,
@@ -173,7 +172,7 @@ const ALT_DETAIL_MAP: Record<string, { room: string; macroOrigin: string }> = {
   "raised-lip-silicone-mat": { room: "/images/stoneware-feeder.jpg", macroOrigin: "32% 70%" },
   "airtight-walnut-canister": { room: "/images/stoneware-feeder.jpg", macroOrigin: "50% 34%" },
   "wall-mount-nap-shelf": { room: "/images/window-hammock.jpg", macroOrigin: "38% 45%" },
-  "botanical-teaser-wand": { room: "/images/welcome-kit.jpg", macroOrigin: "26% 68%" },
+  "botanical-teaser-wand": { room: "/images/welcome-kit.jpg", macroOrigin: "58% 60%" },
   "monochrome-walk-kit": { room: "/images/travel-walk.jpg", macroOrigin: "58% 56%" },
   "weekender-pet-carrier": { room: "/images/travel-walk.jpg", macroOrigin: "52% 48%" },
   "boucle-orthopedic-bed": { room: "/images/lounge-cushion.jpg", macroOrigin: "52% 50%" },
@@ -196,7 +195,7 @@ export function getProductGallery(
       label: { en: "01 · Studio Angle", ar: "٠١ · الصورة الرئيسية" },
       caption: {
         en: "Front 3/4 architectural studio view in natural UAE daylight.",
-        ar: "لقطة واضحة للقطعة بضوء النهار الطبيعي، باللون اللي نقّيته.",
+        ar: "لقطة واضحة للقطعة بضوء النهار الطبيعي، باللون اللي اخترته.",
       },
       image: heroImg,
     },
@@ -217,7 +216,7 @@ export function getProductGallery(
       label: { en: "03 · Room Context", ar: "٠٣ · بقلب البيت" },
       caption: {
         en: "Styled in scale inside a sunlit Abu Dhabi & Dubai apartment setting.",
-        ar: "هيك بتطلع بمقاسها الحقيقي جوّا شقق أبوظبي ودبي.",
+        ar: "هيك بتطلع بمقاسها الحقيقي جوّا شقق أبو ظبي ودبي.",
       },
       image: roomImg,
     },
@@ -226,8 +225,8 @@ export function getProductGallery(
       kind: "blueprint",
       label: { en: "04 · Blueprint Spec", ar: "٠٤ · القياسات" },
       caption: {
-        en: "Architectural elevation, exact millimeter footprint & UAE deposit-safe specs.",
-        ar: "القياسات الدقيقة مع مقارنة بحجم البس وتفاصيل حماية التأمين.",
+        en: "Architectural elevation, exact millimeter footprint & rent-safe specs.",
+        ar: "القياسات الدقيقة مع مقارنة بحجم القط وتفاصيل حماية التأمين.",
       },
     },
   ];
@@ -236,60 +235,60 @@ export function getProductGallery(
 export const APARTMENT_PALETTES: ApartmentPalette[] = [
   {
     id: "travertine",
-    name: { en: "Travertine / Sand", ar: "ترافرتين / رملي" },
+    name: { en: "Travertine Sand", ar: "ترافرتين رملي" },
     subtitle: {
-      en: "Warm desert-neutral stoneware, walnut, bouclé & raw sisal",
-      ar: "خزف رملي دافي، خشب جوز، بوكلية وسيزال طبيعي",
+      en: "Warm neutrals, pale stone floors, and soft bouclé upholstery.",
+      ar: "درجات دافية وبيج ناعم بتلبق بالرخام الفاتح والكنب البوكليه.",
     },
     swatches: [
       {
-        label: { en: "Travertine Sand", ar: "رملي ترافرتين" },
+        label: { en: "Travertine Sand", ar: "ترافرتين رملي" },
         token: "var(--swatch-sand)",
         finish: "sand",
       },
       {
-        label: { en: "Walnut", ar: "جوز طبيعي" },
+        label: { en: "Solid Walnut", ar: "خشب جوز" },
         token: "var(--swatch-walnut)",
         finish: "walnut",
       },
     ],
     uaeHomes: {
-      en: "Curved desert-neutral living rooms across Dubai Hills & Yas Island",
-      ar: "للصالونات الدافية بألوان الصحراء بدبي هيلز وجزيرة ياس",
+      en: "Warm neutrals, pale stone floors, and soft bouclé upholstery.",
+      ar: "درجات دافية وبيج ناعم بتلبق بالرخام الفاتح والكنب البوكليه.",
     },
-    pilotMix: "50%",
+    badge: { en: "Most Popular", ar: "الأكثر طلباً" },
   },
   {
     id: "alabaster",
-    name: { en: "Alabaster", ar: "مرمر أبيض" },
+    name: { en: "Alabaster", ar: "ألاباستر" },
     subtitle: {
-      en: "Matte white ceramic, brushed steel, stone & high-density felt",
-      ar: "سيراميك أبيض مطفي، ستانلس مصقول، حجر ولباد تقيل",
+      en: "Crisp off-whites, cool stone, and brushed steel for bright high-rise towers.",
+      ar: "أبيض مطفي ورمادي هادي وستيل ناعم للأبراج المودرن.",
     },
     swatches: [
       {
-        label: { en: "Alabaster", ar: "مرمر أبيض" },
+        label: { en: "Alabaster", ar: "ألاباستر" },
         token: "var(--swatch-alabaster)",
         finish: "alabaster",
       },
       {
-        label: { en: "Matte Sisal", ar: "أسود مطفي" },
+        label: { en: "Matte Black Sisal", ar: "أسود مطفي" },
         token: "var(--swatch-sisal)",
         finish: "sisal",
       },
     ],
     uaeHomes: {
-      en: "Sleek towers in Downtown Dubai, Dubai Marina, Saadiyat & Al Raha Beach",
-      ar: "للأبراج المودرن بداون تاون دبي والمارينا والسعديات وشاطئ الراحة",
+      en: "Crisp off-whites, cool stone, and brushed steel for bright high-rise towers.",
+      ar: "أبيض مطفي ورمادي هادي وستيل ناعم للأبراج المودرن.",
     },
-    pilotMix: "35%",
+    badge: { en: "Modern Towers", ar: "للأبراج المودرن" },
   },
   {
     id: "olive",
-    name: { en: "Olive / Ash", ar: "زيتوني / خشب فاتح" },
+    name: { en: "Olive & Ash", ar: "زيتوني وخشب فاتح" },
     subtitle: {
-      en: "Muted olive glaze, pale birch/ash wood, woven sisal & linen",
-      ar: "زيتوني هادي، خشب فاتح، سيزال منسوج وكتان طبيعي",
+      en: "Pale ash wood, raw sisal, and muted greens for plant-filled rooms.",
+      ar: "خشب طبيعي، سيزال خام، ولمسة خضار للبيوت المليانة زرع.",
     },
     swatches: [
       {
@@ -304,10 +303,10 @@ export const APARTMENT_PALETTES: ApartmentPalette[] = [
       },
     ],
     uaeHomes: {
-      en: "Sunlit plant-filled JVC, Al Reem Island & townhouse layouts",
-      ar: "للشقق المشمسة اللي فيها زرع بـ JVC وجزيرة الريم والتاون هاوس",
+      en: "Pale ash wood, raw sisal, and muted greens for plant-filled rooms.",
+      ar: "خشب طبيعي، سيزال خام، ولمسة خضار للبيوت المليانة زرع.",
     },
-    pilotMix: "15%",
+    badge: { en: "Plant-Filled Rooms", ar: "للبيوت المليانة زرع" },
   },
 ];
 
@@ -318,11 +317,11 @@ export const CATALOG_PRODUCTS: Product[] = [
     number: 10,
     name: {
       en: "Credenza Litter Box",
-      ar: "خزانة الليتر بوكس الخشبية",
+      ar: "خزانة الليتر الخشبية — Credenza",
     },
     shortDesc: {
-      en: "Slatted walnut & oak vented entryway console concealing litter hardware completely.",
-      ar: "كونسول مرتّب للمدخل بشرائح جوز وبلوط وتهوية من ورا، بخبّي حوض الرمل عن العين بالمرّة.",
+      en: "Slatted walnut and oak doors hide the litter tray completely in your hallway or bathroom. Fits our woven entry mat and low-dust tofu litter refills.",
+      ar: "كونسول من خشب الجوز والبلّوط بشرائح تهوية بيخبّي صندوق الرمل بالكامل بالممر أو الحمّام، وبيجي جاهز لفرشة السيزال ورمل التوفو اللي ما بيغبّر.",
     },
     category: "litter",
     priceAed: 1290,
@@ -336,8 +335,8 @@ export const CATALOG_PRODUCTS: Product[] = [
       ar: "فتحات التهوية الخلفية ما بتحبس الريحة برطوبة الساحل، وحصيرة السيزال عند المدخل بتمسك الرمل قبل ما يطلع عالبورسلان.",
     },
     refillNote: {
-      en: "Fits replaceable interior sisal liner + dust-free tofu litter refills.",
-      ar: "بتركب عليها بطانة السيزال اللي بتتبدّل ورمل التوفو اللي ما بطلّع غبرة.",
+      en: "Fits replaceable interior sisal liner + low-dust tofu litter refills.",
+      ar: "بيجي جاهز لفرشة السيزال اللي بتتبدّل ورمل التوفو اللي ما بيغبّر.",
     },
     depositSafe: true,
   },
@@ -346,12 +345,12 @@ export const CATALOG_PRODUCTS: Product[] = [
     sku: "MQR-01",
     number: 1,
     name: {
-      en: "Monolith Sofa-Corner Sisal Table",
-      ar: "طاولة زاوية الكنباية بالسيزال",
+      en: "Monolith Sofa-Corner Table",
+      ar: "طاولة مونوليث لزاوية الكنباية",
     },
     shortDesc: {
-      en: "Solid walnut armrest shield + coffee perch wrapped in replaceable Velcro sisal.",
-      ar: "طاولة جانبية من خشب الجوز بتحضن طرف الكنباية وتحميها بلوحة سيزال بتتفك وبتتبدّل بلحظة.",
+      en: "Tucks right against your sofa arm to hold your coffee and take every scratch. Peel off a worn Velcro sisal panel and press on a fresh one in ten seconds (AED 89 per 2-pack).",
+      ar: "بتقعد بالضبط جنب إيد الكنباية — بتحط عليها فنجان القهوة وبتحمي القماش من الخربشة. بس يستهلك السيزال، بتبدّله بالـ Velcro بعشر ثواني (٨٩ درهم للقطعتين).",
     },
     category: "living",
     priceAed: 760,
@@ -361,12 +360,12 @@ export const CATALOG_PRODUCTS: Product[] = [
     finishes: ["walnut", "sisal", "ash", "sand"],
     dimensions: "54 × 32 × 58 cm · Adjustable height risers",
     uaeFix: {
-      en: "Shields bouclé and linen sofa corners from claw damage under Dubai Law No. 26 deposit rules. Zero wall drilling required.",
-      ar: "بتحمي كنبايات البوكلية والكتان من الخربشة لحتى ما ينخصم شي من تأمينك، وبلا أي حفر بالحيط.",
+      en: "Shields bouclé and linen sofa corners from claw damage with zero wall drilling required.",
+      ar: "بتحمي زوايا الكنباية البوكليه والكتّان من الخربشة بدون ولا برغي بالحيط.",
     },
     refillNote: {
-      en: "Swap worn Velcro sisal sleeves in 10 seconds — AED 89 per 2-pack.",
-      ar: "بس يهتري السيزال بتفكّه وبتلزّق غيره بـ ١٠ ثواني — ٨٩ د.إ لقطعتين.",
+      en: "Peel off a worn Velcro sisal panel and press on a fresh one in ten seconds — AED 89 per 2-pack.",
+      ar: "بس يستهلك السيزال بتبدّله بالـ Velcro بعشر ثواني — ٨٩ درهم للقطعتين.",
     },
     depositSafe: true,
   },
@@ -375,12 +374,12 @@ export const CATALOG_PRODUCTS: Product[] = [
     sku: "MQR-03",
     number: 3,
     name: {
-      en: "Tilted 15° Stoneware Feeder",
-      ar: "صحن خزف مايل ١٥ درجة",
+      en: "Tilted 15° Stoneware Bowl",
+      ar: "الصحن الحجري المايل ١٥°",
     },
     shortDesc: {
-      en: "Heavy, whisker-friendly ergonomic stoneware glazed in UAE travertine & alabaster.",
-      ar: "صحن خزف تقيل ومريح لرقبة وشوارب البس، بألوان الترافرتين والمرمر والزيتوني.",
+      en: "Wide, shallow, and heavy enough to stay put on slick tile. Easy on sensitive whiskers and finished in a matte glaze.",
+      ar: "واسع ومسطّح ما بيضايق شوارب القط، ووزنه تقيل كفاية عشان يضل ثابت عالبلاط وقت الأكل.",
     },
     category: "dining",
     priceAed: 135,
@@ -390,8 +389,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     finishes: ["sand", "alabaster", "olive"],
     dimensions: "14.5 × 14.5 × 12 cm · 780g weighted base",
     uaeFix: {
-      en: "Weighted 780g stoneware will not skate across glossy marble or porcelain apartment tiles.",
-      ar: "وزنه ٧٨٠ غرام يعني مستحيل يزحلق أو يدفشه البس عالرخام والبورسلان اللامع.",
+      en: "Weighted 780g matte stoneware stays right where you set it on polished marble and porcelain floors.",
+      ar: "وزنه ٧٨٠ غرام يعني مستحيل يزحلق أو يدفشه قطّك عالبورسلان والرخام اللمّاع.",
     },
     depositSafe: true,
   },
@@ -400,12 +399,12 @@ export const CATALOG_PRODUCTS: Product[] = [
     sku: "MQR-06",
     number: 6,
     name: {
-      en: "No-Drill High-Rise Window Hammock",
-      ar: "أرجوحة شباك بلا حفر",
+      en: "No-Drill Window Hammock",
+      ar: "أرجوحة الشباك بدون حفر",
     },
     shortDesc: {
-      en: "Matte charcoal steel + oat wool-felt perch rated to 15 kg on tinted tower glass.",
-      ar: "فولاذ مطفي ولباد صوفي بيثبتوا ع زجاج الشباك، بيتحمّل ١٥ كيلو ومثالي للأبراج.",
+      en: "A matte charcoal steel frame and thick wool-felt bed that stick straight onto apartment glass—zero screws, holds up to 15 kg.",
+      ar: "إطار ستيل أسود مطفي وفرشة لباد صوفي ناعم بتركب مباشرة عالقزاز بدون ولا برغي، ومجرّبة تتحمّل لحد ١٥ كغ.",
     },
     category: "vertical",
     priceAed: 319,
@@ -415,8 +414,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     finishes: ["sand", "alabaster", "olive", "sisal"],
     dimensions: "52 × 36 × 28 cm · 15 kg static load",
     uaeFix: {
-      en: "Zero floor footprint, zero wall holes. Stress-tested 72 hours on UV-tinted UAE glass under AC/sun thermal swings.",
-      ar: "لا بتاخد مساحة من الأرض ولا بدها مسامير. مجرّبة ٧٢ ساعة ع زجاج الأبراج تحت شمس الإمارات والمكيّف.",
+      en: "Zero floor clutter, zero wall holes. Tested on hot UAE tower glass through afternoon sun and indoor AC.",
+      ar: "ما بتاخد مساحة من الأرض وبدون ولا برغي. مجرّبة ع قزاز الأبراج تحت شمس الضهر والمكيّف.",
     },
     depositSafe: true,
   },
@@ -426,11 +425,11 @@ export const CATALOG_PRODUCTS: Product[] = [
     number: 4,
     name: {
       en: "High-Wall Matte Litter Basin + Steel Scoop",
-      ar: "حوض رمل عالي مع مجرفة ستانلس",
+      ar: "حوض الليتر العالي + مجرفة ستيل",
     },
     shortDesc: {
-      en: "Architectural matte alabaster splash-guard basin with brushed stainless scoop.",
-      ar: "حوض مفتوح بجوانب عالية تمنع طرطشة الرمل، بلون مطفي رايق ومعه مجرفة ستانلس ستيل.",
+      en: "Tall matte off-white sides stop stray litter from spraying across your floor, with a brushed stainless scoop hooked cleanly on the side.",
+      ar: "جوانب عالية بلون أبيض مطفي بتمنع الرمل يطير لبرا، ومعها مجرفة ستيل أنيقة بتتعلّق عالجنب بكل ترتيب.",
     },
     category: "litter",
     priceAed: 289,
@@ -441,11 +440,11 @@ export const CATALOG_PRODUCTS: Product[] = [
     dimensions: "56 × 40 × 26 cm · Zero electronic sensors",
     uaeFix: {
       en: "High splash walls eliminate litter scatter without fragile motors or humid-climate sensor failures.",
-      ar: "جوانبه العالية بتوقف بعثرة الرمل بلا وجع راس المواتير والحساسات اللي بتخرب من الرطوبة.",
+      ar: "جوانب عالية بتمنع الرمل يتنطّور عالأرض بدون وجع راس المواتير والحساسات.",
     },
     refillNote: {
-      en: "Pair with dust-free tofu litter pouches for zero white paw tracks.",
-      ar: "استعمل معه رمل التوفو الخالي من الغبرة لتخلص من طبعات الرجلين عالبلاط.",
+      en: "Pair with low-dust tofu litter pouches for cleaner stone floors.",
+      ar: "استعمل معه رمل التوفو اللي ما بيغبّر لأرضية أنضف دايماً.",
     },
     depositSafe: true,
   },
@@ -454,12 +453,12 @@ export const CATALOG_PRODUCTS: Product[] = [
     sku: "MQR-05",
     number: 5,
     name: {
-      en: "Flat-Pack Lounge Cushion & Wave Scratcher",
-      ar: "كرسي خدش مموّج من كرتون مضغوط",
+      en: "Curved Wave Lounge Scratcher",
+      ar: "سرير ومخربش الموجة الكرتوني",
     },
     shortDesc: {
-      en: "High-density virgin-pulp wave scratcher with replaceable core — zero paper dust.",
-      ar: "قطعة ديكور وكرسي خربشة بنفس الوقت، كرتون مضغوط تقيل ما بفتفت وبقلبه حشوة بتتبدّل.",
+      en: "Dense virgin corrugated board that skips the usual cardboard confetti. Swap out the inner core every four to six months and keep the outer shell.",
+      ar: "كرتون مضغوط وعالي الكثافة ما بيترك فتافيت بكل البيت. بتغيّر القلب الداخلي كل ٤ لـ ٦ شهور وبتحافظ عالإطار الخارجي.",
     },
     category: "living",
     priceAed: 199,
@@ -469,12 +468,12 @@ export const CATALOG_PRODUCTS: Product[] = [
     finishes: ["sand", "alabaster", "olive"],
     dimensions: "62 × 28 × 24 cm · Replaceable inner core",
     uaeFix: {
-      en: "Compressed virgin pulp with water-soluble starch glue prevents messy cardboard flakes on travertine.",
-      ar: "كرتون نقي عالي الكثافة وغراء آمن، يعني ما بتلاقي فتافيت مبعثرة عأرضية الصالون.",
+      en: "Compressed virgin pulp skips messy cardboard confetti on smooth stone and porcelain floors.",
+      ar: "كرتون نقي وعالي الكثافة ما بيترك فتافيت عالبلاط بالصالون.",
     },
     refillNote: {
-      en: "Refill inner corrugated core every 4–6 months without replacing the outer shell.",
-      ar: "بتبدّل القلب الداخلي كل ٤ إلى ٦ شهور وبتضل القطعة الخارجية متل الجديدة.",
+      en: "Swap out the inner core every four to six months and keep the outer shell.",
+      ar: "بتغيّر القلب الداخلي كل ٤ لـ ٦ شهور وبتحافظ عالإطار الخارجي.",
     },
     depositSafe: true,
   },
@@ -483,12 +482,12 @@ export const CATALOG_PRODUCTS: Product[] = [
     sku: "MQR-02",
     number: 2,
     name: {
-      en: "Tufted Graphic Sisal Floor/Wall Rug",
-      ar: "سجادة خربشة سيزال للأرض أو الحيط",
+      en: "Woven Graphic Sisal Rug",
+      ar: "سجادة السيزال المنسوجة",
     },
     shortDesc: {
-      en: "Dead-flat woven 4.5 mm Kenya sisal scratch rug with non-slip latex backing.",
-      ar: "سجادة سيزال كيني مسطّحة بسماكة ٤.٥ مم بتثبت عالأرض بظهر مطاطي ما بيتزحلق.",
+      en: "Flat-woven 4.5 mm Kenya sisal backed with non-slip latex so it lies steady on stone floors, plus corner grommets if you want to hang it.",
+      ar: "سيزال كيني طبيعي بسماكة ٤.٥ مم مع طبقة سفلية ما بتزحلق عالرخام، وحلقات بالزوايا إذا حبيت تعلّقها عالحيط.",
     },
     category: "living",
     priceAed: 169,
@@ -498,8 +497,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     finishes: ["olive", "sand", "alabaster"],
     dimensions: "60 × 40 cm · Corner grommets included",
     uaeFix: {
-      en: "Non-slip natural latex grips polished porcelain tile; can mount vertically with removable strips.",
-      ar: "بتمسك منيح عالبورسلان اللامع، وبتقدر تعلّقها عالحيط بلزّاق بينشال بلا ما يعلّم.",
+      en: "Non-slip natural latex lies steady on polished marble and porcelain tile.",
+      ar: "طبقة سفلية طبيعية ما بتزحلق عالبورسلان والرخام اللمّاع.",
     },
     depositSafe: true,
   },
@@ -508,12 +507,12 @@ export const CATALOG_PRODUCTS: Product[] = [
     sku: "MQR-16",
     number: 16,
     name: {
-      en: "Weighted Alabaster Water Station",
-      ar: "نافورة مي خزفية صامتة",
+      en: "Matte Alabaster Water Fountain",
+      ar: "نافورة الميّ السيراميك",
     },
     shortDesc: {
-      en: "Whisper-quiet matte alabaster ceramic fountain built for dry AC apartment seasons.",
-      ar: "نافورة خزف مطفي هادية عالآخر بلا صوت، بتشجّع البس يشرب مي أكتر بجو المكيّف.",
+      en: "Quiet, steady ceramic water flow that encourages drinking through dry AC summers, with no loud hum or glaring LED lights.",
+      ar: "صوتها هادي جداً وبتشجّع قطّك يشرب ميّ أكتر بأجواء المكيّف الناشفة، بدون ضو مزعج ولا صوت مضخّة.",
     },
     category: "dining",
     priceAed: 285,
@@ -523,8 +522,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     finishes: ["sand", "alabaster", "olive"],
     dimensions: "21 × 21 × 13 cm · 1.8 L · <24 dB pump",
     uaeFix: {
-      en: "Encourages hydration during 24/7 UAE AC summers; glazed ceramic resists biofilm far better than plastic.",
-      ar: "أساسية بصيف الإمارات والمكيّف الشغّال ٢٤ ساعة، والخزف أنضف بكتير من البلاستيك.",
+      en: "Encourages drinking through dry UAE AC summers; matte glazed ceramic stays far cleaner than plastic.",
+      ar: "بتشجّع قطّك يشرب ميّ بأجواء المكيّف الناشفة، والسيراميك أنضف بكتير من البلاستيك.",
     },
     depositSafe: true,
   },
@@ -533,12 +532,12 @@ export const CATALOG_PRODUCTS: Product[] = [
     sku: "MQR-08",
     number: 8,
     name: {
-      en: "Raised-Lip Matte Silicone Mat",
-      ar: "مفرش سيليكون مطفي بحافة عالية",
+      en: "Raised-Lip Silicone Feeding Mat",
+      ar: "مفرش السيليكون بحافة عالية",
     },
     shortDesc: {
-      en: "FDA/LFGB food-grade warm greige mat with 6 mm perimeter spill dam.",
-      ar: "مفرش سيليكون طري بدرجة هادية وحافة عالية ٦ مم بتحبس أي مي أو أكل بينكب.",
+      en: "Food-grade warm greige silicone bordered with a 6 mm edge to trap water drops and stray kibble before they mark glossy floors.",
+      ar: "سيليكون آمن للأكل بلون رمادي دافي وحافة ٦ مم بتحبس الميّ وفتافيت الأكل قبل ما توصل للأرض.",
     },
     category: "dining",
     priceAed: 79,
@@ -548,8 +547,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     finishes: ["sand", "alabaster", "olive"],
     dimensions: "48 × 30 × 0.6 cm · Dishwasher safe",
     uaeFix: {
-      en: "Stops water rings and kibble oil stains on marble floors before handover inspection.",
-      ar: "بحمي الرخام من بقع المي والزيت، وبتفوت عالجلاية دغري.",
+      en: "Grips smooth tile and catches splashes before they reach marble or porcelain floors.",
+      ar: "بيثبت عالبلاط الناعم وبيحبس أي طرطشة قبل ما توصل للأرض.",
     },
     depositSafe: true,
   },
@@ -559,11 +558,11 @@ export const CATALOG_PRODUCTS: Product[] = [
     number: 9,
     name: {
       en: "Airtight Stoneware & Walnut Canister",
-      ar: "مرطبان أكل خزفي بغطا جوز محكم",
+      ar: "مرطبان الأكل الحجري بغطا جوز",
     },
     shortDesc: {
-      en: "Countertop kibble vault with silicone gasket seal and solid walnut lid.",
-      ar: "بدل أكياس الدراي فود ع رخامة المطبخ — مرطبان خزف بغطا جوز وختم سيليكون بحفظ الأكل طازة.",
+      en: "Keep dry food fresh right on the kitchen counter with a silicone-sealed walnut lid, instead of leaving crumpled kibble bags lying around.",
+      ar: "خلّي أكل قطّك طازة ومرتّب عالرخامة بغطا خشب جوز محكم، وارتاح من منظر أكياس الدراي فود المكرمشة.",
     },
     category: "dining",
     priceAed: 179,
@@ -573,8 +572,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     finishes: ["sand", "alabaster", "olive", "walnut"],
     dimensions: "15 × 15 × 21 cm · 2.4 L capacity",
     uaeFix: {
-      en: "Replaces noisy plastic kibble bags on open-plan kitchens; silicone seal blocks coastal humidity.",
-      ar: "برّتب منظر المطبخ المفتوح وختم السيليكون بمنع رطوبة الجو تطرّي الأكل.",
+      en: "Silicone gasket seal locks out coastal humidity and replaces noisy kibble bags on open-plan counters.",
+      ar: "ختم سيليكون محكم بيحمي الأكل من الرطوبة وبيخلّي رخامة المطبخ مرتّبة دايماً.",
     },
     depositSafe: true,
   },
@@ -583,12 +582,12 @@ export const CATALOG_PRODUCTS: Product[] = [
     sku: "MQR-12",
     number: 12,
     name: {
-      en: "Wall-Mount Birch Nap Shelf",
-      ar: "رف قعدة عالحيط من خشب البتولا",
+      en: "Birch Wall-Mount Nap Shelf",
+      ar: "رفّ الغفوة الجداري من خشب البتولا",
     },
     shortDesc: {
-      en: "Modular architectural perch with concealed steel brackets & swappable felt pad.",
-      ar: "رف خشب مرتّب بيتعلّق عالحيط بحوامل مخفية ووسادة لباد بتتفك وبتتبدّل.",
+      en: "Clean birch perch with hidden steel brackets and a swappable felt top pad—ideal for villas and owned apartments where drilling is fair game.",
+      ar: "رفّ ناعم بزوايا مخفيّة ولبادة بتتبدّل — خيار ممتاز للفلل والشقق التملّك اللي مسموح فيها التثبيت عالحيط.",
     },
     category: "vertical",
     priceAed: 279,
@@ -598,8 +597,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     finishes: ["sand", "alabaster", "ash", "walnut"],
     dimensions: "46 × 26 × 14 cm · Villa & owner-occupier",
     uaeFix: {
-      en: "Swappable top felt pads match Travertine, Alabaster, and Olive palettes seamlessly.",
-      ar: "ممتاز للفلل وملاك الشقق، ووسادة اللباد فوقه بتتنسّق مع ألوان بيتك.",
+      en: "Swappable top felt pad matches Travertine Sand, Alabaster, and Olive & Ash rooms cleanly.",
+      ar: "لبادة بتتبدّل بسهولة وبتتنسّق مع ألوان صالونك للفلل والشقق التملّك.",
     },
     depositSafe: false,
   },
@@ -609,11 +608,11 @@ export const CATALOG_PRODUCTS: Product[] = [
     number: 11,
     name: {
       en: "Wooden Botanical Teaser Wand",
-      ar: "عصاية لعب خشبية بشرابة كتان",
+      ar: "عصاية اللعب الخشبية والكتّان",
     },
     shortDesc: {
-      en: "Turned pale ash rod with detachable natural linen tassel & refill loop.",
-      ar: "عصاية خشب فاتح وشرابة كتان طبيعي — شكلها حلو حتى لو تركتها ع طاولة القهوة.",
+      en: "Turned ash wood with a detachable linen tassel you won't mind leaving on the couch. Replace the tassel when it frays and keep the rod.",
+      ar: "خشب طبيعي ناعم مع قطعة كتّان بتنفك وبتتبدّل بس تتعب — شكلها حلو حتى لو ضلّت عالكنباية.",
     },
     category: "living",
     priceAed: 79,
@@ -621,14 +620,14 @@ export const CATALOG_PRODUCTS: Product[] = [
     featuredSpan: "standard",
     image: "/images/teaser-wand.jpg",
     finishes: ["sand", "alabaster", "ash"],
-    dimensions: "44 cm solid ash rod · Linen pendant",
+    dimensions: "44 cm turned ash rod · Detachable linen tassel",
     uaeFix: {
-      en: "Looks like a sculptural interior object even when left resting on your coffee table.",
-      ar: "ما في داعي تخبّيها بالدرج — شكلها هادي وبيليق بالصالون.",
+      en: "Calm natural materials you won't feel the urge to hide when guests walk in.",
+      ar: "خامات طبيعية هادية شكلها حلو حتى لو ضلّت عالكنباية قدام الضيوف.",
     },
     refillNote: {
-      en: "Swap detachable linen pendants without throwing away the wood wand.",
-      ar: "الشرابة بتتفك وبتتبدّل لحالها بدون ما ترمي العصاية الخشب.",
+      en: "Replace the detachable linen tassel when it frays and keep the ash rod.",
+      ar: "قطعة الكتّان بتنفك وبتتبدّل لحالها وبتضل العصاية الخشب معك.",
     },
     depositSafe: true,
   },
@@ -637,12 +636,12 @@ export const CATALOG_PRODUCTS: Product[] = [
     sku: "MQR-07",
     number: 7,
     name: {
-      en: "Monochrome Waterproof Walk Kit",
-      ar: "طقم مشي سيليكون ضد المي والغبرة",
+      en: "Waterproof Walk Set",
+      ar: "طقم المشي المقاوم للميّ",
     },
     shortDesc: {
-      en: "Wipe-clean matte silicone collar, harness & leash built for UAE dust and heat.",
-      ar: "طوق وحبل مشي من سيليكون مطفي بلون واحد، بتمسحه بمسحة وحدة بعد المشوار.",
+      en: "Matching matte silicone-coated collar, harness, and leash that rinse clean in seconds after sandy walks and humid nights.",
+      ar: "طوق، هارنس، ورسن بنفس اللون المطفي ومغلّفين بسيليكون بينمسح بثواني بعد مشاوير الرمل والرطوبة.",
     },
     category: "travel",
     priceAed: 319,
@@ -652,8 +651,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     finishes: ["olive", "sand", "sisal"],
     dimensions: "S / M · Matte coated brass hardware",
     uaeFix: {
-      en: "Zero fabric odor retention after humid evening walks on the Corniche or Marina promenade.",
-      ar: "ما بمسك ريحة ولا رمل بعد مشوار المساء عالكورنيش أو ممشى المارينا.",
+      en: "Rinses clean in seconds with zero fabric odor retention after humid Corniche or Marina walks.",
+      ar: "بينمسح وبينغسل بثواني بدون ما يمسك ريحة أو رمل بعد مشاوير المسا.",
     },
     depositSafe: true,
   },
@@ -663,11 +662,11 @@ export const CATALOG_PRODUCTS: Product[] = [
     number: 15,
     name: {
       en: "Canvas & Leather Weekender Carrier",
-      ar: "شنطة سفر كانفاس وجلد للقطط والكلاب",
+      ar: "شنطة السفر القماش والجلد",
     },
     shortDesc: {
-      en: "Cabin-ready architectural tote with hidden breathable mesh panels.",
-      ar: "شكلها متل شنطة سفر مرتّبة وفيها شبك تهوية مخفي — للعيادة والفنادق والسفر.",
+      en: "Built like a structured overnight bag with discreet breathable mesh—made for easier vet trips, staycations, and cabin flights.",
+      ar: "شكلها متل شنطة ويكند أنيقة بس فيها شبك تهوية مخفي — مثالية لمشاوير البيطري، الستيكيشن، والسفر بالطيارة.",
     },
     category: "travel",
     priceAed: 549,
@@ -677,8 +676,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     finishes: ["sand", "alabaster", "olive", "walnut"],
     dimensions: "44 × 24 × 29 cm · Up to 8 kg",
     uaeFix: {
-      en: "Built for vet visits, UAE staycations, and expat cabin travel without screaming plastic kennel.",
-      ar: "أخيراً مشوار العيادة أو الفندق بدون قفص البلاستيك اللي بحرجك باللوبي.",
+      en: "Structured overnight silhouette built for easier vet visits, UAE staycations, and cabin travel.",
+      ar: "أنيقة وعملية لمشاوير البيطري والستيكيشن والسفر بدون شكل القفص البلاستيك.",
     },
     depositSafe: true,
   },
@@ -688,11 +687,11 @@ export const CATALOG_PRODUCTS: Product[] = [
     number: 14,
     name: {
       en: "Structured Bouclé Orthopedic Bed",
-      ar: "فرشة نوم طبية بقماش بوكلية",
+      ar: "فرشة البوكليه الطبية",
     },
     shortDesc: {
-      en: "Chambered memory-foam architectural cushion with machine-washable bouclé cover.",
-      ar: "فرشة ميموري فوم بتحافظ ع شكلها وما بتفش، وبوجه بوكلية بسحّاب بينغسل بالغسالة.",
+      en: "Supportive memory foam tucked inside a tailored, machine-washable bouclé cover that keeps its crisp sofa shape.",
+      ar: "ميموري فوم مريح بغطا بوكليه بينفك وبينغسل بالغسالة وبيضل محافظ على شكله المرتّب بالصالون.",
     },
     category: "living",
     priceAed: 629,
@@ -700,10 +699,10 @@ export const CATALOG_PRODUCTS: Product[] = [
     featuredSpan: "standard",
     image: "/images/boucle-bed.jpg",
     finishes: ["sand", "alabaster", "olive"],
-    dimensions: "68 × 52 × 18 cm · Washable zip cover",
+    dimensions: "68 × 52 × 18 cm · Machine-washable zip cover",
     uaeFix: {
-      en: "Matches residential UAE bouclé sofas so your pet bed blends directly into the floor plan.",
-      ar: "نفس خامة كنبايات البوكلية بالبيت، فبتندمج بالصالون كأنها جزء من الطقم.",
+      en: "Holds its tailored sofa shape year after year and blends naturally alongside UAE bouclé seating.",
+      ar: "بتضل ماسكة حالها وبتندمج بالصالون كأنها جزء من طقم الكنبايات.",
     },
     depositSafe: true,
   },
@@ -713,11 +712,11 @@ export const CATALOG_PRODUCTS: Product[] = [
     number: 13,
     name: {
       en: "Slatted Oak Side-Table Crate",
-      ar: "طاولة جانبية وبيت كلاب بشرائح البلوط",
+      ar: "بيت الكلاب الخشبي / طاولة جانبية",
     },
     shortDesc: {
-      en: "Eliminates wire cages — clear acrylic gate + flat-pack solid/veneered oak frame.",
-      ar: "ودّع الأقفاص الحديد بالصالون — طاولة بلوط بباب أكريليك شفاف للسلالات الصغيرة.",
+      en: "Replaces cold wire cages with warm wood slats and a clear sliding door—a quiet den for small dogs and a real side table for you.",
+      ar: "بديل راقي لأقفاص الحديد الباردة — خشب شرائح وباب شفاف سحاب، بيت هادي للكلاب الصغيرة وطاولة جانبية إلك.",
     },
     category: "living",
     priceAed: 1890,
@@ -727,8 +726,8 @@ export const CATALOG_PRODUCTS: Product[] = [
     finishes: ["walnut", "alabaster", "ash"],
     dimensions: "76 × 54 × 62 cm · Small indoor breeds",
     uaeFix: {
-      en: "Doubles as a functional bedroom nightstand or living-room end table in compact Dubai apartments.",
-      ar: "بتمشي كطاولة جنب الكنباية أو كومودينو بغرفة النوم بالشقق الصغيرة.",
+      en: "Doubles as a quiet living-room side table or bedroom nightstand in compact UAE apartments.",
+      ar: "بتمشي كطاولة جانبية بالصالون أو جنب التخت بالشقق بدون شكل القفص الحديد.",
     },
     depositSafe: true,
   },
@@ -737,12 +736,12 @@ export const CATALOG_PRODUCTS: Product[] = [
     sku: "MQR-RF1",
     number: 17,
     name: {
-      en: "Velcro Sisal Sleeve Refill (2-Pack) + Tofu Liner",
-      ar: "عبوة تبديل أغلفة السيزال (قطعتين)",
+      en: "Velcro Sisal Refill (2-Pack) + Liner",
+      ar: "طقم غيار سيزال Velcro (قطعتين) + بطانة",
     },
     shortDesc: {
-      en: "Repeat-life replacement sleeves for Monolith Table & Sisal Mats — zero furniture waste.",
-      ar: "أغلفة سيزال كيني جاهزة للتبديل ع طاولة الكنباية والسجادة — جدّدهم بدال ما ترمي القطعة.",
+      en: "Two fresh natural sisal sleeves for your Monolith Table and floor mats, keeping the original woodwork sharp for years.",
+      ar: "قطعتين سيزال طبيعي لطاولة مونوليث والسجادات عشان تضل قطعتك جديدة لسنين بدون ما ترمي الخشب.",
     },
     category: "refills",
     priceAed: 89,
@@ -752,12 +751,12 @@ export const CATALOG_PRODUCTS: Product[] = [
     finishes: ["sisal", "sand", "olive"],
     dimensions: "2 × 4.5 mm Kenya sisal sleeves · Heavy Velcro",
     uaeFix: {
-      en: "Ships flat across Abu Dhabi & Dubai within 24h; subscribe via WhatsApp or cart for 15% off every 60 days.",
-      ar: "بتوصلك مسطّحة خلال ٢٤ ساعة بأبوظبي ودبي، ومع اشتراك الـ ٦٠ يوم بتاخد خصم ١٥٪.",
+      en: "Next-day delivery across Abu Dhabi & Dubai; add to a 60-day refill plan to save 15%.",
+      ar: "توصيل تاني يوم لأبو ظبي ودبي، ومع خطة كل ٦٠ يوم بتاخد خصم ١٥٪.",
     },
     refillNote: {
-      en: "Compatible with MQR-01, MQR-02, and Tier 3 Deposit-Saver Suite.",
-      ar: "بتركب ع طاولة زاوية الكنباية والسجادة وبكج حماية التأمين.",
+      en: "Fits MQR-01 Monolith Table, MQR-02 Sisal Rug, and Deposit-Saver Suite.",
+      ar: "بيركب على طاولة مونوليث والسجادات وباقة حماية التأمين.",
     },
     depositSafe: true,
   },
@@ -766,144 +765,144 @@ export const CATALOG_PRODUCTS: Product[] = [
 export const KIT_TIERS: KitTier[] = [
   {
     id: "day1",
-    tierBadge: { en: "Tier 1 · Welcome", ar: "الفئة ١ · بداية مرتّبة" },
-    name: { en: "The Day-1 Edit", ar: "بكج أول يوم" },
+    tierBadge: { en: "Tier 1 · Welcome", ar: "الباقة ١ · اليوم الأول" },
+    name: { en: "The Day-1 Edit", ar: "باقة اليوم الأول" },
     subtitle: {
-      en: "Interior-grade starter kit replacing plastic bowls and loose scratch pads.",
-      ar: "بكج بداية بخامات ديكور فخمة بدال صحون البلاستيك والكراتين العشوائية.",
+      en: "Calm daily essentials replacing sliding plastic bowls and loose scratch pads from day one.",
+      ar: "أساسيات أول يوم بألوان هادية بدال صحون البلاستيك الخفيفة والمخربش العشوائي.",
     },
     priceAed: 325,
     compareAtAed: 383,
     role: {
-      en: "Gift & New-Move-In Wedge",
-      ar: "ممتاز للانتقال الجديد أو كهدية مرتّبة",
+      en: "Your Configured Kit",
+      ar: "باقتك الجاهزة",
     },
     image: "/images/welcome-kit.jpg",
     includes: [
       {
-        en: "Elevated 15° Tilted Ceramic Bowl (780g)",
-        ar: "صحن خزف مايل ١٥ درجة وتقيل (٧٨٠ غ)",
+        en: "Tilted 15° Stoneware Bowl (780g)",
+        ar: "الصحن الحجري المايل ١٥° (٧٨٠ غرام)",
       },
       {
-        en: "Raised-Lip Matte Silicone Feeding Mat (6 mm spill dam)",
-        ar: "مفرش سيليكون مطفي بحافة عالية ٦ مم",
+        en: "Raised-Lip Silicone Feeding Mat (6 mm spill edge)",
+        ar: "مفرش السيليكون بحافة عالية ٦ مم",
       },
       {
-        en: "Flat-Pack Tufted Graphic Sisal Floor/Wall Rug",
-        ar: "سجادة خربشة سيزال مسطّحة للأرض أو الحيط",
+        en: "Woven Graphic Sisal Rug (non-slip latex backing)",
+        ar: "سجادة السيزال المنسوجة بطبقة ما بتزحلق",
       },
       {
-        en: 'Printed "First 30 Days in a UAE Apartment" Guide Card',
-        ar: 'بطاقة دليل "أول ٣٠ يوم بشقة بالإمارات" المطبوعة',
+        en: "Our UAE Apartment Guide for the First 30 Days",
+        ar: "دليل أول ٣٠ يوم بشقق الإمارات",
       },
     ],
     refillAddonPriceAed: 76,
     refillAddonLabel: {
-      en: "Add 60-day Sisal Refill Plan (Save 15%)",
-      ar: "فعّل تبديل السيزال كل ٦٠ يوم (وفّر ١٥٪)",
+      en: "60-Day Sisal Refill Plan (Save 15%)",
+      ar: "خطة غيار السيزال كل ٦٠ يوم (خصم ١٥٪)",
     },
   },
   {
     id: "signature",
-    tierBadge: { en: "Tier 2 · Studio Hero", ar: "الفئة ٢ · الأكثر طلباً" },
-    name: { en: "Apartment Signature", ar: "بكج الصالون الأساسي" },
+    tierBadge: { en: "Tier 2 · Most Popular", ar: "الباقة ٢ · الأكثر طلباً" },
+    name: { en: "Apartment Signature", ar: "باقة الشقة الأساسية" },
     subtitle: {
-      en: "Solves the 3 ugliest living-room eyesores — bowl, litter tray, and scratcher — in one palette.",
-      ar: "بحلّلك أبشع ٣ شغلات بالصالون — الصحن والليتر بوكس والخداشة — كلهم بنفس اللون وبكبسة وحدة.",
+      en: "Brings your cat's bowl, litter box, and scratcher into one cohesive palette from day one.",
+      ar: "بتجمعلك صحن الأكل، حوض الليتر، والمخربش بنفس الألوان الهادية من أول يوم.",
     },
     priceAed: 749,
     compareAtAed: 950,
     popular: true,
     role: {
-      en: "Complete Living-Room Reset",
-      ar: "ترتيب كامل لزاوية الصالون",
+      en: "Your Configured Kit",
+      ar: "باقتك الجاهزة",
     },
     image: "/images/lounge-cushion.jpg",
     includes: [
       {
-        en: "Everything in The Day-1 Edit (Bowl, Mat, Sisal Rug, UAE Guide)",
-        ar: "كل شي موجود ببكج أول يوم (الصحن والمفرش والسجادة والدليل)",
+        en: "Everything in The Day-1 Edit (Tilted Bowl, Silicone Mat, Sisal Rug, and our UAE Apartment Guide)",
+        ar: "كل قطع باقة اليوم الأول (الصحن المايل، مفرش السيليكون، سجادة السيزال، ودليل أول ٣٠ يوم بشقق الإمارات)",
       },
       {
-        en: "Open-Top High-Wall Matte Alabaster Litter Basin + Brushed Steel Scoop",
-        ar: "حوض رمل عالي بلون مطفي رايق مع مجرفة ستانلس ستيل",
+        en: "High-Wall Matte Litter Basin + Brushed Steel Scoop",
+        ar: "حوض الليتر العالي باللون المطفي + مجرفة الستيل",
       },
       {
-        en: "Sculptural Corrugated Wave Lounge Scratcher (low-dust virgin pulp)",
-        ar: "كرسي خدش مموّج من كرتون مضغوط ما بفتفت",
+        en: "Curved Wave Lounge Scratcher (low-dust virgin board)",
+        ar: "مخربش وسرير الموجة الكرتوني (قليل الغبرة)",
       },
       {
-        en: "Turned Ash Botanical Teaser Wand with Detachable Linen Tassel",
-        ar: "عصاية لعب خشبية بشرابة كتان بتتبدّل",
+        en: "Turned Ash Botanical Teaser Wand with detachable linen tassel",
+        ar: "عصاية اللعب الخشبية مع قطعة الكتّان",
       },
     ],
     refillAddonPriceAed: 119,
     refillAddonLabel: {
-      en: "Add 60-day Sisal + Tofu Litter Refill Plan (Save 15%)",
-      ar: "فعّل تبديل السيزال ورمل التوفو كل ٦٠ يوم (وفّر ١٥٪)",
+      en: "60-Day Sisal + Tofu Litter Plan (Save 15%)",
+      ar: "خطة السيزال + رمل التوفو (خصم ١٥٪)",
     },
   },
   {
     id: "deposit-saver",
-    tierBadge: { en: "Tier 3 · Villa & Flagship", ar: "الفئة ٣ · حماية التأمين" },
-    name: { en: "Deposit-Saver Suite", ar: "بكج حماية التأمين" },
+    tierBadge: { en: "Tier 3 · Full Apartment", ar: "الباقة ٣ · حماية التأمين" },
+    name: { en: "Deposit-Saver Suite", ar: "باقة حماية التأمين" },
     subtitle: {
-      en: "Rent-safe architectural protection engineered around Dubai Law No. 26 Art. 21.",
-      ar: "حماية كاملة للكنباية والشقّة بدون حفر، معمول خصيصاً لقانون إيجار دبي ٢٦.",
+      en: "Complete rent-safe setup protecting sofa corners, tower glass, and your lease deposit.",
+      ar: "تجهيز كامل وصديق للإيجار بيحمي زوايا الكنباية، القزاز، ومبلغ التأمين بدون ولا برغي.",
     },
     priceAed: 1449,
     compareAtAed: 1799,
     role: {
-      en: "Flagship Rent-Safe Anchor",
-      ar: "أقوى بكج لحماية الكنباية والتأمين",
+      en: "Your Configured Kit",
+      ar: "باقتك الجاهزة",
     },
     image: "/images/refill-crate.jpg",
     includes: [
       {
-        en: "Everything in Apartment Signature (7 matched pieces)",
-        ar: "كل شي ببكج الصالون الأساسي (٧ قطع متناسقة)",
+        en: "Everything in Apartment Signature (7 color-matched pieces)",
+        ar: "كل قطع باقة الشقة الأساسية (٧ قطع بنفس الألوان)",
       },
       {
         en: "Your choice of Monolith Sofa-Corner Table OR No-Drill Window Hammock",
-        ar: "اختيارك بين طاولة زاوية الكنباية أو أرجوحة الشباك بلا حفر",
+        ar: "اختيارك بين طاولة مونوليث لزاوية الكنباية أو أرجوحة الشباك بدون حفر",
       },
       {
-        en: "2-Pack Spare Velcro Sisal Refill Pads (zero-waste swap)",
-        ar: "قطعتين سيزال احتياط بتبدّلهم متى ما احتجت",
+        en: "Velcro Sisal Refill (2-Pack) + Liner",
+        ar: "طقم غيار سيزال Velcro (قطعتين) + بطانة",
       },
       {
-        en: "Priority 24h Abu Dhabi & Dubai White-Glove Drop",
-        ar: "أولوية توصيل خلال ٢٤ ساعة لأبوظبي ودبي",
+        en: "Complimentary next-day delivery across Abu Dhabi & Dubai",
+        ar: "توصيل مجاني تاني يوم لكل أبو ظبي ودبي",
       },
     ],
     choiceOptions: [
       {
         id: "sofa-table",
         label: {
-          en: "Monolith Sofa-Corner Sisal Table",
-          ar: "طاولة زاوية الكنباية بالسيزال",
+          en: "Monolith Sofa-Corner Table",
+          ar: "طاولة مونوليث لزاوية الكنباية",
         },
         detail: {
           en: "Solid walnut shield protecting bouclé armrests",
-          ar: "بتغطي طرف الكنباية البوكلية وبتحميه من الخربشة",
+          ar: "بتقعد جنب إيد الكنباية وبتحمي القماش من الخربشة",
         },
       },
       {
         id: "window-hammock",
         label: {
-          en: "No-Drill Steel & Felt Window Hammock",
-          ar: "أرجوحة شباك فولاذ ولباد بلا حفر",
+          en: "No-Drill Window Hammock",
+          ar: "أرجوحة الشباك بدون حفر",
         },
         detail: {
-          en: "15 kg load · zero floor footprint on tower glass",
-          ar: "بتتحمّل ١٥ كيلو وبلا ما تاخد شبر من الأرض",
+          en: "15 kg suction load · zero floor clutter on tower glass",
+          ar: "تتحمّل ١٥ كغ عالقزاز بدون ولا برغي ولا مساحة أرضية",
         },
       },
     ],
     refillAddonPriceAed: 119,
     refillAddonLabel: {
-      en: "Lock Quarterly Sisal + Liner Refill Club (Save 15%)",
-      ar: "اشترك بتبديل السيزال والبطانات كل ٣ شهور (وفّر ١٥٪)",
+      en: "60-Day Sisal + Tofu Litter Plan (Save 15%)",
+      ar: "خطة السيزال + رمل التوفو (خصم ١٥٪)",
     },
   },
 ];
@@ -912,13 +911,13 @@ export const RESIDENT_QUOTES: ResidentQuote[] = [
   {
     id: "q1",
     quote: {
-      en: "Our landlord inspected the Marina apartment last week. The bouclé corner was untouched because the walnut table took every single scratch.",
-      ar: "المالك شاف الشقّة بالمارينا الأسبوع الماضي. طرف الكنباية البوكلية ضلّ متل الجديد لأن طاولة الجوز أخدت كل الخربشة.",
+      en: "Our landlord inspected the apartment last week and the sofa corner didn’t have a single pull in it. Miso went straight for the walnut table on day one.",
+      ar: "الأسبوع الماضي صاحب الشقة فحص البيت قبل التسليم، وزاوية الكنباية ما فيها ولا خربشة وحدة. ميسو حبّ طاولة الخشب من أول يوم.",
     },
     resident: { en: "Nadia K.", ar: "نادية ك." },
-    neighborhood: { en: "Dubai Marina · Tower 42", ar: "دبي مارينا · برج ٤٢" },
-    petBreed: { en: "British Shorthair (Miso)", ar: "بريتش شورتهير (ميسو)" },
-    kitUsed: { en: "Deposit-Saver Suite", ar: "بكج حماية التأمين" },
+    neighborhood: { en: "Dubai Marina", ar: "دبي مارينا" },
+    petBreed: { en: "British Shorthair (Miso)", ar: "بريتش شورت هير (ميسو)" },
+    kitUsed: { en: "Deposit-Saver Suite", ar: "باقة حماية التأمين" },
     palette: "travertine",
     tiltDeg: -2,
     image: "/images/monolith-sisal.jpg",
@@ -926,13 +925,13 @@ export const RESIDENT_QUOTES: ResidentQuote[] = [
   {
     id: "q2",
     quote: {
-      en: "First time a cat litter setup did not embarrass me when guests walked into the hallway. Zero plastic glare, zero spilled granules on travertine.",
-      ar: "أول مرّة ما بستحي من زاوية الليتر بوكس لما يفوتوا ضيوف عالمدخل. لا بلاستيك بشع ولا رمل مبعثر عالبلاط.",
+      en: "First time I haven’t felt the urge to shut the hallway door when friends come over for dinner. Clean matte finish, and barely any litter ends up on the stone.",
+      ar: "أول مرة ما بحس إني لازم سكّر باب الممر بس يجو رفقاتنا عالعشا. شكل مرتّب ونضيف، والرمل بطّل يتنطّور عالأرض.",
     },
     resident: { en: "Tariq & Reem A.", ar: "طارق وريم أ." },
-    neighborhood: { en: "Al Raha Beach · Abu Dhabi", ar: "شاطئ الراحة · أبوظبي" },
-    petBreed: { en: "Persian × 2", ar: "بستين شيرازيات" },
-    kitUsed: { en: "Apartment Signature", ar: "بكج الصالون الأساسي" },
+    neighborhood: { en: "Al Raha Beach, Abu Dhabi", ar: "شاطئ الراحة، أبو ظبي" },
+    petBreed: { en: "Two Persians", ar: "قطّين شيرازي" },
+    kitUsed: { en: "Apartment Signature", ar: "باقة الشقة الأساسية" },
     palette: "alabaster",
     tiltDeg: 1.8,
     image: "/images/credenza-litter.jpg",
@@ -940,13 +939,13 @@ export const RESIDENT_QUOTES: ResidentQuote[] = [
   {
     id: "q3",
     quote: {
-      en: "The tilted ceramic bowl is heavy enough that he finally stopped pushing dinner across our glossy porcelain floor at 6 AM.",
-      ar: "الصحن المايل تقيل منيح، أخيراً بطّل يدفش أكله عالبورسلان اللامع كل يوم الساعة ٦ الصبح.",
+      en: "He used to push his old bowl halfway across the kitchen at 6 AM. The stoneware dish hasn’t moved an inch since we put it down.",
+      ar: "كان كل يوم الساعة ٦ الصبح يزحّف صحنه لنص المطبخ. هالصحن الحجري من وقت ما حطّيناه ما تحرّك سنتي واحد.",
     },
     resident: { en: "Maryam Z.", ar: "مريم ز." },
-    neighborhood: { en: "Al Reem Island · Abu Dhabi", ar: "جزيرة الريم · أبوظبي" },
-    petBreed: { en: "Arabian Mau", ar: "ماو عربي" },
-    kitUsed: { en: "The Day-1 Edit", ar: "بكج أول يوم" },
+    neighborhood: { en: "Al Reem Island, Abu Dhabi", ar: "جزيرة الريم، أبو ظبي" },
+    petBreed: { en: "Arabian Mau", ar: "أربيان ماو" },
+    kitUsed: { en: "The Day-1 Edit", ar: "باقة اليوم الأول" },
     palette: "olive",
     tiltDeg: -1.4,
     image: "/images/stoneware-feeder.jpg",

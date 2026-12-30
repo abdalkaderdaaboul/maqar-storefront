@@ -43,10 +43,10 @@ export function SmoothScrollProvider({
       });
     };
 
-    window.addEventListener("maqar:dirchange", handleDirChange);
+    window.addEventListener("fayy:dirchange", handleDirChange);
 
     return () => {
-      window.removeEventListener("maqar:dirchange", handleDirChange);
+      window.removeEventListener("fayy:dirchange", handleDirChange);
       gsap.ticker.remove(onTick);
       lenis.destroy();
     };

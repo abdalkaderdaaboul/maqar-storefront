@@ -76,11 +76,11 @@ export function HeroSection() {
                   <ShieldCheck className="w-4 h-4 text-[var(--accent-blue)]" strokeWidth={1.75} />
                 </span>
                 <div>
-                  <div className="text-xs font-semibold text-[var(--ink-muted)]">
-                    {t.hero.stat1Label}
-                  </div>
                   <div className="text-sm font-extrabold text-[var(--ink)]">
                     {t.hero.stat1Val}
+                  </div>
+                  <div className="text-xs font-medium text-[var(--ink-muted)] mt-0.5 leading-snug">
+                    {t.hero.stat1Label}
                   </div>
                 </div>
               </div>
@@ -90,11 +90,11 @@ export function HeroSection() {
                   <CreditCard className="w-4 h-4 text-[var(--accent-red)]" strokeWidth={1.75} />
                 </span>
                 <div>
-                  <div className="text-xs font-semibold text-[var(--ink-muted)]">
-                    {t.hero.stat2Label}
-                  </div>
                   <div className="text-sm font-extrabold text-[var(--ink)] tabular-nums">
                     {t.hero.stat2Val}
+                  </div>
+                  <div className="text-xs font-medium text-[var(--ink-muted)] mt-0.5 leading-snug">
+                    {t.hero.stat2Label}
                   </div>
                 </div>
               </div>
@@ -104,11 +104,11 @@ export function HeroSection() {
                   <Truck className="w-4 h-4 text-[var(--ink)]" strokeWidth={1.75} />
                 </span>
                 <div>
-                  <div className="text-xs font-semibold text-[var(--ink-muted)]">
-                    {t.hero.stat3Label}
-                  </div>
                   <div className="text-sm font-extrabold text-[var(--ink)]">
                     {t.hero.stat3Val}
+                  </div>
+                  <div className="text-xs font-medium text-[var(--ink-muted)] mt-0.5 leading-snug">
+                    {t.hero.stat3Label}
                   </div>
                 </div>
               </div>

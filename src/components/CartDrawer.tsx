@@ -16,6 +16,7 @@ import {
 import { useStore } from "@/context/StoreContext";
 import { UI_COPY, formatAed } from "@/data/i18n";
 import { BoxCat } from "./CatAnimations";
+import { FayyLogo } from "./FayyLogo";
 
 const FREE_DELIVERY_AED = 500;
 
@@ -53,7 +54,7 @@ export function CartDrawer() {
   const handleCheckout = () => {
     setCheckingOut(true);
     window.setTimeout(() => {
-      const code = `MQR-${Math.floor(100000 + Math.random() * 900000)}`;
+      const code = `FAYY-${Math.floor(100000 + Math.random() * 900000)}`;
       setOrderRef(code);
       setCheckingOut(false);
       clearCart();
@@ -158,6 +159,9 @@ export function CartDrawer() {
                 </div>
               ) : cart.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center gap-4 py-8">
+                  <div dir="ltr">
+                    <FayyLogo theme="light" variant="horizontal" className="h-6 opacity-85" />
+                  </div>
                   <BoxCat mood="waiting" />
                   <h3 className="font-display font-extrabold text-xl text-[var(--ink)] m-0">
                     {t.cart.emptyTitle}
@@ -266,7 +270,7 @@ export function CartDrawer() {
                     {t.cart.bnplZeroFee}
                   </span>
                   <span className="font-mono tabular-nums font-bold text-[var(--accent-blue)]">
-                    4 × {formatAed(Number(bnpl), lang)}
+                    {t.catalog.bnplPrefix} {formatAed(Number(bnpl), lang)}
                   </span>
                 </div>
 
