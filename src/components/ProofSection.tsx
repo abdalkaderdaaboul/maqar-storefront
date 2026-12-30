@@ -5,6 +5,7 @@ import { ShieldCheck, Sparkles, RefreshCw, CreditCard, MapPin } from "lucide-rea
 import { useStore } from "@/context/StoreContext";
 import { RESIDENT_QUOTES } from "@/data/catalog";
 import { UI_COPY } from "@/data/i18n";
+import { SisalScratchTester } from "@/components/InteractiveCatGames";
 
 const MOAT_ICONS = [ShieldCheck, Sparkles, RefreshCw, CreditCard];
 
@@ -76,6 +77,9 @@ export function ProofSection() {
             </figure>
           ))}
         </div>
+
+        {/* Interactive Cat Game #2: 10-Second Velcro Sisal Scratcher Test */}
+        <SisalScratchTester />
 
         {/* 4 UAE Engineering Moats Strip */}
         <div className="poster-card bg-[var(--surface)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y-[1.5px] sm:divide-y-0 lg:divide-x-[1.5px] rtl:lg:divide-x-reverse divide-[var(--border)] overflow-hidden">

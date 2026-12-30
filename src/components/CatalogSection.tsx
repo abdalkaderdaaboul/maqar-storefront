@@ -16,6 +16,7 @@ import {
   type ProductCategory,
 } from "@/data/catalog";
 import { UI_COPY, formatAed } from "@/data/i18n";
+import { LaserDotChaseStage } from "@/components/InteractiveCatGames";
 
 const CATEGORIES: ProductCategory[] = [
   "all",
@@ -387,6 +388,9 @@ export function CatalogSection() {
             })}
           </div>
         )}
+
+        {/* Interactive Cat Game #1: Red Laser Floor Chase */}
+        <LaserDotChaseStage />
       </div>
     </section>
   );
