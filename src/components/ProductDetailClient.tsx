@@ -159,10 +159,10 @@ function ProductBlueprintCard({
         <span className="font-bold text-[var(--accent-red)]">
           {product.depositSafe
             ? lang === "ar"
-              ? "آمن لمبلغ التأمين · بدون حفر"
+              ? "بحمي التأمين · بلا حفر"
               : "ARTICLE 21 DEPOSIT-SAFE · NO DRILL"
             : lang === "ar"
-              ? "تثبيت جداري للفلل والملاك"
+              ? "تثبيت عالحيط للفلل والملّاك"
               : "VILLA & OWNER-OCCUPIER MOUNT"}
         </span>
       </div>
@@ -181,7 +181,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
 
-  const gallery = getProductGallery(product);
+  const gallery = getProductGallery(product, selectedFinish);
   const currentView = gallery[activeAngleIdx] ?? gallery[0];
   const finishMeta = FINISH_META[selectedFinish];
   const bnpl = ((product.priceAed * quantity) / 4).toFixed(2);
@@ -227,7 +227,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
         subtitleEn: finishMeta.name.en,
         subtitleAr: finishMeta.name.ar,
         priceAed: product.priceAed,
-        image: product.image,
+        image: gallery[0].image ?? product.image,
         finish: selectedFinish,
         hasRefillPlan: product.category === "refills",
       });
@@ -260,7 +260,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
             >
               <ArrowLeft className="w-4 h-4 rtl:rotate-180" strokeWidth={2} />
               <span>
-                {lang === "ar" ? "العودة إلى ١٥ قطعة" : "Back to All 15 Pieces"}
+                {lang === "ar" ? "رجوع للـ ١٥ قطعة" : "Back to All 15 Pieces"}
               </span>
             </Link>
 
@@ -281,35 +281,22 @@ export function ProductDetailClient({ product }: { product: Product }) {
                     finish={selectedFinish}
                   />
                 ) : (
-                  <>
-                    <img
-                      src={currentView.image}
-                      alt={`${product.name[lang]} — ${currentView.label[lang]} (${finishMeta.name[lang]})`}
-                      width={1152}
-                      height={864}
-                      style={{
-                        filter: finishMeta.imageFilter,
-                        transform:
-                          currentView.kind === "macro"
-                            ? "scale(1.55)"
-                            : "scale(1)",
-                        transformOrigin:
-                          currentView.focalOrigin ?? "center center",
-                        transition:
-                          "filter 260ms var(--ease-out), transform 340ms var(--ease-out)",
-                      }}
-                      className="w-full h-full object-cover block"
-                    />
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        backgroundColor: finishMeta.overlayRgba,
-                        mixBlendMode: "multiply",
-                        transition: "background-color 260ms var(--ease-out)",
-                      }}
-                      className="absolute inset-0 pointer-events-none"
-                    />
-                  </>
+                  <img
+                    src={currentView.image}
+                    alt={`${product.name[lang]} — ${currentView.label[lang]} (${finishMeta.name[lang]})`}
+                    width={800}
+                    height={600}
+                    style={{
+                      transform:
+                        currentView.kind === "macro"
+                          ? "scale(1.55)"
+                          : "scale(1)",
+                      transformOrigin:
+                        currentView.focalOrigin ?? "center center",
+                      transition: "transform 340ms var(--ease-out)",
+                    }}
+                    className="w-full h-full object-cover block"
+                  />
                 )}
 
                 {/* Prev / Next Angle Controls */}
@@ -320,7 +307,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                       (prev) => (prev - 1 + gallery.length) % gallery.length
                     )
                   }
-                  aria-label={lang === "ar" ? "الزاوية السابقة" : "Previous angle"}
+                  aria-label={lang === "ar" ? "الصورة اللي قبلها" : "Previous angle"}
                   className="btn-tactile absolute top-1/2 -translate-y-1/2 start-3 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--bg)]/95 text-[var(--ink)] cursor-pointer"
                 >
                   <ChevronLeft className="w-5 h-5 rtl:rotate-180" strokeWidth={2} />
@@ -330,7 +317,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   onClick={() =>
                     setActiveAngleIdx((prev) => (prev + 1) % gallery.length)
                   }
-                  aria-label={lang === "ar" ? "الزاوية التالية" : "Next angle"}
+                  aria-label={lang === "ar" ? "الصورة اللي بعدها" : "Next angle"}
                   className="btn-tactile absolute top-1/2 -translate-y-1/2 end-3 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--bg)]/95 text-[var(--ink)] cursor-pointer"
                 >
                   <ChevronRight className="w-5 h-5 rtl:rotate-180" strokeWidth={2} />
@@ -359,7 +346,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               {/* 4-Angle Thumbnail Selector */}
               <div
                 role="tablist"
-                aria-label={lang === "ar" ? "زوايا المنتج" : "Product Angles"}
+                aria-label={lang === "ar" ? "زوايا القطعة" : "Product Angles"}
                 className="grid grid-cols-4 gap-3"
               >
                 {gallery.map((view, idx) => {
@@ -381,7 +368,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                         <div className="w-full h-full flex flex-col items-center justify-center p-1.5 bg-[var(--bg)] text-[var(--accent-blue)]">
                           <Ruler className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2} />
                           <span className="font-mono text-[10px] font-bold mt-1">
-                            {lang === "ar" ? "المخطط" : "SPECS"}
+                            {lang === "ar" ? "القياسات" : "SPECS"}
                           </span>
                         </div>
                       ) : (
@@ -392,7 +379,6 @@ export function ProductDetailClient({ product }: { product: Product }) {
                             width={240}
                             height={180}
                             style={{
-                              filter: finishMeta.imageFilter,
                               transform:
                                 view.kind === "macro"
                                   ? "scale(1.55)"
@@ -400,14 +386,6 @@ export function ProductDetailClient({ product }: { product: Product }) {
                               transformOrigin: view.focalOrigin ?? "center",
                             }}
                             className="w-full h-full object-cover block"
-                          />
-                          <span
-                            aria-hidden="true"
-                            style={{
-                              backgroundColor: finishMeta.overlayRgba,
-                              mixBlendMode: "multiply",
-                            }}
-                            className="absolute inset-0 pointer-events-none"
                           />
                           <span className="absolute bottom-1.5 start-1.5 px-1.5 py-0.5 rounded bg-[var(--ink)]/85 text-[var(--accent-ink)] font-mono text-[10px] font-bold">
                             0{idx + 1}
@@ -595,13 +573,13 @@ export function ProductDetailClient({ product }: { product: Product }) {
                     <div className="p-3 rounded-[10px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] flex items-center gap-2 text-xs font-bold">
                       <Truck className="w-4 h-4 text-[var(--ink)] shrink-0" strokeWidth={1.75} />
                       <span>
-                        {lang === "ar" ? "توصيل ٢٤ ساعة بالإمارات" : "24h Abu Dhabi & Dubai"}
+                        {lang === "ar" ? "توصيل ٢٤ ساعة لأبوظبي ودبي" : "24h Abu Dhabi & Dubai"}
                       </span>
                     </div>
                     <div className="p-3 rounded-[10px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] flex items-center gap-2 text-xs font-bold">
                       <CreditCard className="w-4 h-4 text-[var(--accent-blue)] shrink-0" strokeWidth={1.75} />
                       <span>
-                        {lang === "ar" ? "تقسيط ٤ دفعات ٠٪" : "4× Tabby / Tamara 0%"}
+                        {lang === "ar" ? "٤ دفعات بلا فوائد" : "4× Tabby / Tamara 0%"}
                       </span>
                     </div>
                   </div>
@@ -613,7 +591,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
           {/* Complementary Pieces */}
           <div className="pt-10 border-t-[1.5px] border-[var(--border)] flex flex-col gap-6">
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--ink)] m-0 text-start">
-              {lang === "ar" ? "تنسجم أيضاً في شقتك" : "Pairs Cleanly In Your Apartment"}
+              {lang === "ar" ? "قطع تانية بتلبق معها بشقّتك" : "Pairs Cleanly In Your Apartment"}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {related.map((item) => (

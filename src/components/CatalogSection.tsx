@@ -8,6 +8,7 @@ import {
   APARTMENT_PALETTES,
   CATALOG_PRODUCTS,
   FINISH_META,
+  getProductFinishImage,
   resolvePaletteFinish,
   type FinishId,
   type PaletteId,
@@ -55,7 +56,6 @@ export function CatalogSection() {
 
   const handleSelectPalette = (palId: PaletteId) => {
     setActivePalette(palId);
-    // Clear manual per-card overrides so every product immediately syncs to the selected apartment palette
     setSelectedFinishes({});
   };
 
@@ -75,7 +75,7 @@ export function CatalogSection() {
       subtitleEn: FINISH_META[finish].name.en,
       subtitleAr: FINISH_META[finish].name.ar,
       priceAed: product.priceAed,
-      image: product.image,
+      image: getProductFinishImage(product, finish),
       finish,
       hasRefillPlan: product.category === "refills",
     });
@@ -111,7 +111,7 @@ export function CatalogSection() {
               </span>
               <span className="font-mono text-xs font-bold text-[var(--accent-blue)] tabular-nums">
                 {activePaletteMeta.pilotMix}{" "}
-                {lang === "ar" ? "اختيار الإمارات" : "UAE Pilot"}
+                {lang === "ar" ? "الأكثر طلباً بالإمارات" : "UAE Pilot"}
               </span>
             </div>
 
@@ -205,6 +205,7 @@ export function CatalogSection() {
               const colSpan = isWide ? "lg:col-span-6" : "lg:col-span-4";
               const chosenFinish = getProductFinish(product);
               const finishMeta = FINISH_META[chosenFinish];
+              const variantSrc = getProductFinishImage(product, chosenFinish);
               const bnpl = (product.priceAed / 4).toFixed(0);
               const isAdded = !!recentlyAdded[product.id];
               const productHref = `/product/${product.id}/?finish=${chosenFinish}`;
@@ -219,32 +220,16 @@ export function CatalogSection() {
                     href={productHref}
                     className="relative block border-b-[1.5px] border-[var(--border)] bg-[var(--surface)] overflow-hidden aspect-[4/3]"
                     aria-label={`${product.name[lang]} — ${
-                      lang === "ar" ? "عرض الصور والزوايا" : "View product & angles"
+                      lang === "ar" ? "شوف الصور والزوايا" : "View product & angles"
                     }`}
                   >
                     <img
-                      src={product.image}
+                      src={variantSrc}
                       alt={`${product.name[lang]} (${finishMeta.name[lang]})`}
                       width={800}
                       height={600}
                       loading="lazy"
-                      style={{
-                        filter: finishMeta.imageFilter,
-                        transition:
-                          "filter 260ms var(--ease-out), transform 280ms var(--ease-out)",
-                      }}
                       className="product-card-img w-full h-full object-cover block"
-                    />
-
-                    {/* Calibrated Studio Finish Glaze Overlay */}
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        backgroundColor: finishMeta.overlayRgba,
-                        mixBlendMode: "multiply",
-                        transition: "background-color 260ms var(--ease-out)",
-                      }}
-                      className="absolute inset-0 pointer-events-none"
                     />
 
                     {/* Top Overlay Badges */}
@@ -391,7 +376,7 @@ export function CatalogSection() {
                         >
                           <Eye className="w-4 h-4" strokeWidth={1.75} />
                           <span className="hidden sm:inline">
-                            {lang === "ar" ? "عرض المنتج" : "View Page"}
+                            {t.catalog.quickView}
                           </span>
                         </Link>
                       </div>

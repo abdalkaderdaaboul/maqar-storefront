@@ -146,7 +146,7 @@ export function FooterSection() {
                   onClick={toggleLang}
                   className="text-start text-sm font-semibold text-[var(--accent-ink)]/80 hover:text-[var(--accent-ink)] transition-colors py-1 cursor-pointer"
                 >
-                  {lang === "en" ? "التحويل إلى العربية (RTL)" : "Switch to English (LTR)"}
+                  {lang === "en" ? "قلّب عالعربي (RTL)" : "Switch to English (LTR)"}
                 </button>
               </nav>
             </div>

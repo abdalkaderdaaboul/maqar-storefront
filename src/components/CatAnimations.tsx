@@ -22,9 +22,9 @@ export function PeekingCat({ excitedKey, className = "" }: PeekingCatProps) {
   const quips =
     lang === "ar"
       ? [
-          "اختيار ذكي للأريكة.",
-          "نعم، هذه الدرجة تناسب البلاط.",
-          "أضف تجديد السيزال، شكراً.",
+          "اختيار مرتّب. الكنباية بتشكرك.",
+          "هاللون بالذات لابق عالرخام.",
+          "زيد السيزال الاحتياط، اسمع منّي.",
         ]
       : [
           "Smart pick. Sofa approves.",
@@ -59,7 +59,7 @@ export function PeekingCat({ excitedKey, className = "" }: PeekingCatProps) {
         initial={{ y: 8 }}
         animate={{ y: [8, -4, 0] }}
         transition={{ type: "spring", stiffness: 420, damping: 22 }}
-        aria-label={lang === "ar" ? "قط فضولي يراقب اختياراتك" : "Curious cat peeking at your kit"}
+        aria-label={lang === "ar" ? "بسة فضولية عم تراقب اختياراتك" : "Curious cat peeking at your kit"}
         className="w-28 sm:w-32 cursor-pointer bg-transparent border-0 p-0 block focus-visible:rounded-[8px]"
       >
         <svg viewBox="0 0 140 72" className="w-full h-auto block" aria-hidden="true">

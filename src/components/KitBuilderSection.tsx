@@ -6,12 +6,30 @@ import { Check, RefreshCw, Sparkles, ShoppingBag, ShieldCheck } from "lucide-rea
 import { useStore } from "@/context/StoreContext";
 import {
   APARTMENT_PALETTES,
-  FINISH_META,
   KIT_TIERS,
   type KitTier,
+  type PaletteId,
 } from "@/data/catalog";
 import { UI_COPY, formatAed } from "@/data/i18n";
 import { PeekingCat } from "./CatAnimations";
+
+const KIT_PALETTE_IMAGES: Record<KitTier["id"], Record<PaletteId, string>> = {
+  day1: {
+    travertine: "/images/welcome-kit.jpg",
+    alabaster: "/images/variants/tilted-stoneware-feeder-alabaster.jpg",
+    olive: "/images/variants/tilted-stoneware-feeder-olive.jpg",
+  },
+  signature: {
+    travertine: "/images/lounge-cushion.jpg",
+    alabaster: "/images/variants/open-top-litter-basin-alabaster.jpg",
+    olive: "/images/variants/open-top-litter-basin-olive.jpg",
+  },
+  "deposit-saver": {
+    travertine: "/images/variants/monolith-sisal-post-walnut.jpg",
+    alabaster: "/images/variants/credenza-litter-box-alabaster.jpg",
+    olive: "/images/variants/no-drill-window-hammock-olive.jpg",
+  },
+};
 
 export function KitBuilderSection() {
   const { lang, activePalette, setActivePalette, addToCart, setCartOpen } =
@@ -30,7 +48,8 @@ export function KitBuilderSection() {
   const paletteObj =
     APARTMENT_PALETTES.find((p) => p.id === activePalette) ??
     APARTMENT_PALETTES[0];
-  const activeFinishMeta = FINISH_META[paletteObj.swatches[0].finish];
+  const kitHeroImage =
+    KIT_PALETTE_IMAGES[activeTier.id]?.[activePalette] ?? activeTier.image;
 
   const totalAed =
     activeTier.priceAed + (includeRefill ? activeTier.refillAddonPriceAed : 0);
@@ -64,7 +83,7 @@ export function KitBuilderSection() {
       subtitleEn: `${paletteObj.name.en}${choiceLabelEn}`,
       subtitleAr: `${paletteObj.name.ar}${choiceLabelAr}`,
       priceAed: totalAed,
-      image: activeTier.image,
+      image: kitHeroImage,
       palette: activePalette,
       hasRefillPlan: includeRefill,
     });
@@ -145,25 +164,12 @@ export function KitBuilderSection() {
           <div className="lg:col-span-6 poster-card overflow-hidden bg-[var(--surface-elev)] flex flex-col justify-between">
             <div className="relative aspect-[16/10] border-b-[1.5px] border-[var(--border)] bg-[var(--surface)] overflow-hidden">
               <img
-                src={activeTier.image}
-                alt={activeTier.name[lang]}
+                src={kitHeroImage}
+                alt={`${activeTier.name[lang]} — ${paletteObj.name[lang]}`}
                 width={960}
                 height={600}
                 loading="lazy"
-                style={{
-                  filter: activeFinishMeta.imageFilter,
-                  transition: "filter 260ms var(--ease-out)",
-                }}
                 className="w-full h-full object-cover block"
-              />
-              <span
-                aria-hidden="true"
-                style={{
-                  backgroundColor: activeFinishMeta.overlayRgba,
-                  mixBlendMode: "multiply",
-                  transition: "background-color 260ms var(--ease-out)",
-                }}
-                className="absolute inset-0 pointer-events-none"
               />
               <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
                 <span className="px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-xs font-extrabold text-[var(--ink)]">
@@ -326,7 +332,7 @@ export function KitBuilderSection() {
                       <div className="font-mono text-xs text-[var(--ink-muted)] mt-0.5 tabular-nums">
                         +{formatAed(activeTier.refillAddonPriceAed, lang)} ·{" "}
                         {lang === "ar"
-                          ? "إلغاء في أي وقت عبر واتساب"
+                          ? "بتقدر تلغي بأي وقت عالواتساب"
                           : "Cancel anytime via WhatsApp"}
                       </div>
                     </div>
