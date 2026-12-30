@@ -1,0 +1,337 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Compass,
+  Layers,
+  MapPin,
+  RefreshCw,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { useStore } from "@/context/StoreContext";
+import { Navbar } from "@/components/Navbar";
+import { FooterSection } from "@/components/FooterSection";
+import { CartDrawer } from "@/components/CartDrawer";
+import { CoupleAndToteStage } from "@/components/CoupleAndToteStage";
+
+const ABOUT_COPY = {
+  en: {
+    eyebrow: "About MAQAR · Abu Dhabi, UAE",
+    title: "Made for the rooms you actually live in.",
+    lead: "We design calm, long-lasting pet furniture and apartment essentials in Abu Dhabi, starting with the everyday pieces most people try to hide.",
+    backHome: "Back to Storefront",
+    sections: {
+      startedTitle: "How it started",
+      startedParagraphs: [
+        "When we brought our cat, Tote, home to our apartment in Abu Dhabi, we hit the same wall most pet owners run into during week one. We had spent months getting our living room to feel right—warm wood and pale stone floors—and within two days, the corner belonged to a bright plastic litter tray and a carpet-wrapped scratching post that started shedding before the month was out.",
+        "We looked everywhere for pieces that respected both Tote and the space we lived in. Most of what we found fell into two camps: flimsy plastic meant to be tossed every few months, or imported luxury pieces that cost as much as a sofa and still skidded across glossy tile.",
+        "Tote deserved steady bowls and comfortable places to rest, built around how cats actually move and lounge. We wanted a living room that still felt calm when we walked through the door.",
+      ],
+      apartmentTitle: "Built for real apartment living",
+      apartmentParagraphs: [
+        "Living with a pet in the UAE comes with practical realities that overseas brands rarely think about. Polished marble and porcelain floors show every splash and send lightweight bowls sliding. Floor-to-ceiling glass runs hot in the afternoon sun and cool under the AC. Most residents rent, which means drilling into walls or handing back a scratched sofa arm comes straight out of a security deposit.",
+        "So we started developing the pieces we wished we had on day one. Weighted matte stoneware tilted for easier eating rests on raised-lip silicone mats that grip smooth tile, while solid wood side tables with swappable sisal panels protect the edge of your couch. Every piece ships flat and holds up to daily use, using neutral finishes that sit comfortably beside the furniture you already own.",
+      ],
+      designTitle: "How we design",
+      pillars: [
+        {
+          title: "Pet ergonomics first",
+          body: "Wide, shallow dishes protect sensitive whiskers, and weighted bases keep mealtime steady—especially for pets who appreciate a little extra stability.",
+        },
+        {
+          title: "Furniture-grade materials",
+          body: "Glazed stoneware, dense natural sisal, brushed steel, and solid wood replace brittle plastic and loud prints.",
+        },
+        {
+          title: "Rent-safe by default",
+          body: "No-drill window perches and sofa-corner shields let you set up a full space for your pet without risking your lease deposit.",
+        },
+        {
+          title: "Easy to refresh",
+          body: "Scratching surfaces wear down and wand attachments take a beating. Swapping in a fresh Velcro mat or linen refill takes seconds and keeps the core frame looking sharp for years.",
+        },
+      ],
+      closingTitle: "From our home to yours",
+      closingBody:
+        "Every piece we put out gets tested on our own floors first, usually under close inspection from Tote. Whether you're bringing a cat home for the first time or finally clearing out the mismatched plastic you settled for last year, we're here to help your space work for everyone who lives in it.",
+      signatureName: "— Aboud, Sandy & Tote",
+      signatureLocation: "Abu Dhabi, UAE",
+    },
+    ctaTitle: "Ready to clear out the mismatched plastic?",
+    ctaPrimary: "Explore All 15 Pieces",
+    ctaSecondary: "Build Your Apartment Kit",
+  },
+  ar: {
+    eyebrow: "عن مقر · أبوظبي، الإمارات",
+    title: "معمولة للغرف اللي فعلياً عايشين فيها.",
+    lead: "منصمّم بأبوظبي أثاث هادي ومرتّب وبعيش سنين للقطط وأغراض الشقة اليومية — ومبلّشين بالقطع اللي معظم الناس بحاولوا يخبّوها بالزاوية.",
+    backHome: "رجوع للمتجر",
+    sections: {
+      startedTitle: "كيف بلّشت القصّة",
+      startedParagraphs: [
+        "لما جبنا قطّنا «توت» ع شقّتنا بأبوظبي، واجهنا نفس المشكلة اللي بواجهها كل حدا بأول أسبوع. قعدنا شهور نرتّب الصالون ليطلع مريح — خشب دافي وأرضية حجر فاتحة — وبخلال يومين صارت الزاوية محجوزة لليتر بوكس بلاستيك فاقع وخدّاشة مغطاية بسجاد بلّشت تنتّف قبل ما يخلص الشهر.",
+        "دوّرنا بكل مكان ع قطع تحترم راحة «توت» والبيت اللي عايشين فيه بنفس الوقت. كل شي لقيناه كان واحد من اتنين: يا بلاستيك خفيف بينرمى كل كم شهر، يا قطع مستوردة غالية بسعر كنباية ومع هيك بتضل تزحلق عالبلاط اللامع.",
+        "«توت» بيستاهل صحون ثابتة وأماكن نوم مريحة معمولة ع طريقة حركة وقعدة القطط الحقيقية. وإحنا بدنا صالون يضل هادي ومرتّب أوّل ما نفتح باب البيت.",
+      ],
+      apartmentTitle: "معمولة لواقع الشقق بالإمارات",
+      apartmentParagraphs: [
+        "العيشة مع أليف بالإمارات إلها تفاصيل يومية نادر ما تفكّر فيها البراندات الأجنبية. بلاط الرخام والبورسلان اللامع ببيّن أي نقطة مي وبخلّي الصحون الخفيفة تتزحلق. الواجهات الزجاجية من الأرض للسقف بتحمي ع شمس العصر وبتبرد تحت المكيّف. ومعظمنا مستأجرين، يعني أي حفر بالحيط أو طرف كنباية مخربش بنخصم دغري من مبلغ التأمين.",
+        "لهيك بلّشنا نطوّر القطع اللي تمنّينا تكون موجودة من أوّل يوم. خزف مطفي تقيل ومايل للأكل المريح بيثبت فوق مفرش سيليكون بحافة عالية ما بتزحلق عالبلاط، وطاولات خشب صلب بجنبها سيزال بيتبدّل لتحمي طرف الكنباية. كل قطعة بتيجي بتغليف مسطّح وبتتحمّل الاستخدام اليومي بألوان هادية بتلبق مع الأثاث الموجود عندك أصلاً.",
+      ],
+      designTitle: "كيف منصمّم كل قطعة",
+      pillars: [
+        {
+          title: "راحة الأليف قبل كل شي",
+          body: "صحون واسعة ومش عميقة بتحمي الشوارب الحسّاسة، وقواعد تقيلة بتثبّت وقت الأكل — خصوصاً للحيوانات اللي بتحب الثبات والهدوء.",
+        },
+        {
+          title: "خامات أثاث حقيقية",
+          body: "خزف مطفي، سيزال طبيعي سميك، ستانلس ستيل مطفي، وخشب صلب — بدل البلاستيك الضعيف والألوان الفاقعة.",
+        },
+        {
+          title: "ما بتقرّب عالتأمين",
+          body: "أراجيح شباك بلا حفر وحمايات زوايا الكنباية بتخلّيك تجهّز ركن كامل لأليفك وبلا ما تخاطر بتأمين الإيجار.",
+        },
+        {
+          title: "تتجدّد بثواني",
+          body: "أسطح الخربشة وشراشيب اللعب طبيعي تستهلك مع الوقت. تبديل غلاف السيزال بالڤيلكرو أو شروشة الكتّان بياخد ثواني وبضل الهيكل الأساسي مرتّب لسنين.",
+        },
+      ],
+      closingTitle: "من بيتنا لبيتكم",
+      closingBody:
+        "كل قطعة منطلّعها بتتجرّب ع أرضية بيتنا أوّل شي، وعادةً تحت إشراف وفحص مباشر من «توت». سواء عم تجيب بس عالبيت لأوّل مرّة أو أخيراً قرّرت تتخلّص من البلاستيك الملوّن اللي اشتريته السنة الماضية، إحنا هون لنخلّي البيت يريح كل اللي عايشين فيه.",
+      signatureName: "— عبود، ساندي، وتوت",
+      signatureLocation: "أبوظبي، الإمارات",
+    },
+    ctaTitle: "جاهز ترتّب الصالون وتتخلّص من البلاستيك؟",
+    ctaPrimary: "شوف الـ ١٥ قطعة",
+    ctaSecondary: "ركّب بكج شقّتك",
+  },
+} as const;
+
+const PILLAR_ICONS = [Compass, Layers, ShieldCheck, RefreshCw];
+
+export function AboutPageClient() {
+  const { lang, dir } = useStore();
+  const c = ABOUT_COPY[lang];
+  const BackArrow = dir === "rtl" ? ArrowRight : ArrowLeft;
+  const ForwardArrow = dir === "rtl" ? ArrowLeft : ArrowRight;
+
+  return (
+    <>
+      <Navbar />
+      <main id="main-content" className="min-h-screen bg-[var(--bg)]">
+        {/* Hero Editorial Header */}
+        <section className="w-full border-b-[1.5px] border-[var(--border)] bg-[var(--bg)] py-12 sm:py-18">
+          <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Link
+                href="/"
+                className="btn-tactile inline-flex items-center gap-2 px-4 min-h-[40px] rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface-elev)] text-xs font-bold text-[var(--ink)]"
+              >
+                <BackArrow className="w-4 h-4" strokeWidth={2} />
+                <span>{c.backHome}</span>
+              </Link>
+
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface)] font-mono text-xs font-bold text-[var(--ink)]">
+                <MapPin className="w-3.5 h-3.5 text-[var(--accent-red)]" strokeWidth={2} />
+                <span>{c.eyebrow}</span>
+              </span>
+            </div>
+
+            <div className="poster-card bg-[var(--surface-elev)] p-7 sm:p-12 flex flex-col gap-5 text-start">
+              <h1 className="text-poster-h2 sm:text-poster-hero text-[var(--ink)] m-0 max-w-[18ch]">
+                {c.title}
+              </h1>
+              <p className="text-lg sm:text-xl text-[var(--ink-muted)] m-0 leading-relaxed max-w-[60ch]">
+                {c.lead}
+              </p>
+            </div>
+
+            {/* Interactive Cute Couple & Cat Animation — Aboud, Sandy & Tote */}
+            <CoupleAndToteStage />
+          </div>
+        </section>
+
+        {/* Story Section 1: How it started */}
+        <section className="w-full border-b-[1.5px] border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20">
+          <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-7 flex flex-col gap-5 text-start">
+              <span className="inline-flex items-center gap-1.5 w-fit px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--accent-red)] text-[var(--accent-ink)] font-mono text-[11px] font-bold">
+                <span>01</span>
+              </span>
+              <h2 className="text-poster-h2 text-[var(--ink)] m-0">
+                {c.sections.startedTitle}
+              </h2>
+              <div className="flex flex-col gap-4 text-base sm:text-[17px] text-[var(--ink)]/90 leading-relaxed max-w-[62ch]">
+                {c.sections.startedParagraphs.map((para, idx) => (
+                  <p key={idx} className="m-0">
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </div>
+
+            {/* Real native studio photo of living-room Monolith table */}
+            <div className="lg:col-span-5 poster-card bg-[var(--surface-elev)] p-3.5 flex flex-col gap-3">
+              <div className="aspect-[4/3] rounded-[6px] border-[1.5px] border-[var(--border)] overflow-hidden bg-[var(--bg)]">
+                <img
+                  src="/images/monolith-sisal.jpg"
+                  alt={
+                    lang === "ar"
+                      ? "طاولة زاوية الكنباية بالسيزال في صالون أبوظبي"
+                      : "MAQAR Monolith sofa-corner sisal table beside cream bouclé sofa"
+                  }
+                  width={800}
+                  height={600}
+                  className="w-full h-full object-cover block"
+                />
+              </div>
+              <div className="flex items-center justify-between gap-2 px-1 font-mono text-xs text-[var(--ink-muted)]">
+                <span>{lang === "ar" ? "شقة أبوظبي · تجربة توت" : "Abu Dhabi Living Room · Tote Tested"}</span>
+                <span className="font-bold text-[var(--accent-blue)]">MQR-01</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Story Section 2: Built for real apartment living */}
+        <section className="w-full border-b-[1.5px] border-[var(--border)] bg-[var(--bg)] py-14 sm:py-20">
+          <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Real native studio photo of weighted stoneware bowls on glossy tile */}
+            <div className="lg:col-span-5 order-2 lg:order-1 poster-card bg-[var(--surface-elev)] p-3.5 flex flex-col gap-3">
+              <div className="aspect-[4/3] rounded-[6px] border-[1.5px] border-[var(--border)] overflow-hidden bg-[var(--surface)]">
+                <img
+                  src="/images/stoneware-feeder.jpg"
+                  alt={
+                    lang === "ar"
+                      ? "صحون الخزف المايلة على مفرش السيليكون فوق بلاط البورسلان"
+                      : "Weighted matte stoneware feeders on raised-lip silicone mat over travertine floor"
+                  }
+                  width={800}
+                  height={600}
+                  className="w-full h-full object-cover block"
+                />
+              </div>
+              <div className="flex items-center justify-between gap-2 px-1 font-mono text-xs text-[var(--ink-muted)]">
+                <span>{lang === "ar" ? "ثبات ٧٨٠ غرام عالبورسلان" : "780g Weighted Grip on Glossy Tile"}</span>
+                <span className="font-bold text-[var(--accent-red)]">MQR-03</span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 order-1 lg:order-2 flex flex-col gap-5 text-start">
+              <span className="inline-flex items-center gap-1.5 w-fit px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--accent-blue)] text-[var(--accent-ink)] font-mono text-[11px] font-bold">
+                <span>02</span>
+              </span>
+              <h2 className="text-poster-h2 text-[var(--ink)] m-0">
+                {c.sections.apartmentTitle}
+              </h2>
+              <div className="flex flex-col gap-4 text-base sm:text-[17px] text-[var(--ink)]/90 leading-relaxed max-w-[62ch]">
+                {c.sections.apartmentParagraphs.map((para, idx) => (
+                  <p key={idx} className="m-0">
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Story Section 3: How we design (4 Pillars) */}
+        <section className="w-full border-b-[1.5px] border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20">
+          <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+            <div className="flex flex-col gap-3 text-start">
+              <span className="inline-flex items-center gap-1.5 w-fit px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--ink)] text-[var(--accent-ink)] font-mono text-[11px] font-bold">
+                <span>03</span>
+              </span>
+              <h2 className="text-poster-h2 text-[var(--ink)] m-0">
+                {c.sections.designTitle}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {c.sections.pillars.map((pillar, idx) => {
+                const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
+                return (
+                  <article
+                    key={pillar.title}
+                    className="poster-card bg-[var(--surface-elev)] p-6 sm:p-7 flex flex-col gap-3.5 text-start"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] shrink-0">
+                        <Icon className="w-5 h-5" strokeWidth={1.75} />
+                      </span>
+                      <h3 className="font-display font-extrabold text-lg sm:text-xl text-[var(--ink)] m-0">
+                        {pillar.title}
+                      </h3>
+                    </div>
+                    <p className="text-sm sm:text-base text-[var(--ink-muted)] leading-relaxed m-0">
+                      {pillar.body}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Story Section 4: From our home to yours + Sign-off & Storefront CTAs */}
+        <section className="w-full bg-[var(--bg)] py-14 sm:py-22">
+          <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+            <div
+              style={{ backgroundColor: "var(--accent-blue)" }}
+              className="rounded-[10px] border-[1.5px] border-[var(--border)] text-[var(--accent-ink)] p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-start"
+            >
+              <div className="lg:col-span-8 flex flex-col gap-4">
+                <div className="inline-flex items-center gap-1.5 w-fit px-3 py-1 rounded-full border-[1.5px] border-[var(--accent-ink)]/40 bg-[var(--ink)]/20 font-mono text-[11px] font-bold">
+                  <Sparkles className="w-3.5 h-3.5" strokeWidth={2} />
+                  <span>{c.sections.closingTitle}</span>
+                </div>
+                <h2 className="text-poster-h2 text-[var(--accent-ink)] m-0">
+                  {c.sections.closingTitle}
+                </h2>
+                <p className="text-base sm:text-lg text-[var(--accent-ink)]/92 leading-relaxed m-0 max-w-[58ch]">
+                  {c.sections.closingBody}
+                </p>
+                <div className="pt-3 border-t-[1.5px] border-[var(--accent-ink)]/25 flex flex-col gap-0.5">
+                  <span className="font-display font-extrabold text-xl text-[var(--accent-ink)]">
+                    {c.sections.signatureName}
+                  </span>
+                  <span className="font-mono text-xs text-[var(--accent-ink)]/80">
+                    {c.sections.signatureLocation}
+                  </span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 flex flex-col gap-3">
+                <div className="text-sm font-bold text-[var(--accent-ink)]/90">
+                  {c.ctaTitle}
+                </div>
+                <Link
+                  href="/#catalog"
+                  className="btn-tactile inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-full border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] text-sm font-extrabold"
+                >
+                  <span>{c.ctaPrimary}</span>
+                  <ForwardArrow className="w-4 h-4" strokeWidth={2} />
+                </Link>
+                <Link
+                  href="/#kits"
+                  className="btn-tactile inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-full border-[1.5px] border-[var(--border)] bg-[var(--accent-red)] text-[var(--accent-ink)] text-sm font-extrabold"
+                >
+                  <span>{c.ctaSecondary}</span>
+                  <ForwardArrow className="w-4 h-4" strokeWidth={2} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <FooterSection />
+      <CartDrawer />
+    </>
+  );
+}

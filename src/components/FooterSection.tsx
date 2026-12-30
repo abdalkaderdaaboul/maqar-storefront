@@ -118,28 +118,34 @@ export function FooterSection() {
               </div>
               <nav aria-label="Footer" className="flex flex-col gap-2">
                 <a
-                  href="#rituals"
+                  href="/#rituals"
                   className="text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors py-1"
                 >
                   {t.nav.story}
                 </a>
                 <a
-                  href="#catalog"
+                  href="/#catalog"
                   className="text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors py-1"
                 >
                   {t.nav.catalog}
                 </a>
                 <a
-                  href="#kits"
+                  href="/#kits"
                   className="text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors py-1"
                 >
                   {t.nav.kits}
                 </a>
                 <a
-                  href="#proof"
+                  href="/#proof"
                   className="text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors py-1"
                 >
                   {t.nav.proof}
+                </a>
+                <a
+                  href="/about/"
+                  className="text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors py-1"
+                >
+                  {t.nav.about}
                 </a>
                 <button
                   type="button"

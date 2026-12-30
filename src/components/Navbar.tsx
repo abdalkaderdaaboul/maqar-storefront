@@ -15,6 +15,7 @@ export function Navbar() {
     { href: "/#catalog", label: t.nav.catalog },
     { href: "/#kits", label: t.nav.kits },
     { href: "/#proof", label: t.nav.proof },
+    { href: "/about/", label: t.nav.about },
   ];
 
   return (
