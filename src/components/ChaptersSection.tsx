@@ -102,10 +102,10 @@ export function ChaptersSection() {
           </div>
         </div>
 
-        {/* Main Chapter Poster Frame */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        {/* Main Chapter Poster Frame — Unified Fixed Height Across EAT / PLAY / REST */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch lg:h-[540px]">
           {/* Editorial Copy + Mascot Pose Column */}
-          <div className="lg:col-span-6 flex flex-col justify-between gap-6 p-6 sm:p-8 rounded-[var(--radius-card)] border-[1.5px] border-[var(--accent-ink)]/50 bg-black/10 text-start">
+          <div className="lg:col-span-6 h-full min-h-[430px] sm:min-h-[460px] lg:min-h-0 flex flex-col justify-between gap-6 p-6 sm:p-8 rounded-[var(--radius-card)] border-[1.5px] border-[var(--accent-ink)]/50 bg-black/10 text-start">
             <div className="flex flex-col gap-4">
               <div className="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl leading-none tracking-tight text-[var(--accent-ink)]">
                 {current.verb}
@@ -121,7 +121,7 @@ export function ChaptersSection() {
             </div>
 
             <div className="flex flex-col gap-5 pt-4 border-t-[1.5px] border-[var(--accent-ink)]/30">
-              <div className="font-mono text-xs sm:text-sm font-medium text-[var(--accent-ink)]/90">
+              <div className="font-mono text-xs sm:text-sm font-medium text-[var(--accent-ink)]/90 min-h-[40px] flex items-center">
                 {current.spec}
               </div>
 
@@ -135,15 +135,15 @@ export function ChaptersSection() {
                   <ArrowUpRight className="w-4 h-4 shrink-0 rtl:-scale-x-100" strokeWidth={2} />
                 </a>
 
-                <div className="w-44 sm:w-52 shrink-0">
-                  <PetMascotStage mode={current.mascotMood} />
+                <div className="w-44 sm:w-48 h-[108px] flex items-end justify-end shrink-0">
+                  <PetMascotStage mode={current.mascotMood} className="w-full" />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Architectural Photography Frame */}
-          <div className="lg:col-span-6 rounded-[var(--radius-card)] border-[1.5px] border-[var(--accent-ink)]/50 overflow-hidden bg-[var(--surface)] relative min-h-[280px] sm:min-h-[380px]">
+          {/* Architectural Photography Frame — Locked Identical Height & Aspect */}
+          <div className="lg:col-span-6 h-full aspect-[4/3] lg:aspect-auto rounded-[var(--radius-card)] border-[1.5px] border-[var(--accent-ink)]/50 overflow-hidden bg-[var(--surface)] relative">
             <img
               src={current.image}
               alt={current.title}

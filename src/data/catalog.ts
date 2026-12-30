@@ -151,41 +151,10 @@ export function resolvePaletteFinish(
   return product.finishes[0];
 }
 
-const ROOM_CONTEXT_MAP: Record<Product["category"], string> = {
-  living: "/images/lounge-cushion.jpg",
-  dining: "/images/stoneware-feeder.jpg",
-  litter: "/images/credenza-litter.jpg",
-  vertical: "/images/window-hammock.jpg",
-  travel: "/images/travel-walk.jpg",
-  refills: "/images/refill-crate.jpg",
-};
-
-const ALT_DETAIL_MAP: Record<string, { room: string; macroOrigin: string }> = {
-  "credenza-litter-box": { room: "/images/litter-basin.jpg", macroOrigin: "62% 58%" },
-  "monolith-sisal-post": { room: "/images/lounge-cushion.jpg", macroOrigin: "36% 62%" },
-  "tilted-stoneware-feeder": { room: "/images/stoneware-feeder.jpg", macroOrigin: "35% 52%" },
-  "no-drill-window-hammock": { room: "/images/window-hammock.jpg", macroOrigin: "58% 54%" },
-  "open-top-litter-basin": { room: "/images/credenza-litter.jpg", macroOrigin: "45% 55%" },
-  "sculptural-lounge-scratcher": { room: "/images/lounge-cushion.jpg", macroOrigin: "42% 52%" },
-  "tufted-sisal-rug": { room: "/images/welcome-kit.jpg", macroOrigin: "50% 50%" },
-  "weighted-water-station": { room: "/images/refill-crate.jpg", macroOrigin: "50% 46%" },
-  "raised-lip-silicone-mat": { room: "/images/stoneware-feeder.jpg", macroOrigin: "32% 70%" },
-  "airtight-walnut-canister": { room: "/images/stoneware-feeder.jpg", macroOrigin: "50% 34%" },
-  "wall-mount-nap-shelf": { room: "/images/window-hammock.jpg", macroOrigin: "38% 45%" },
-  "botanical-teaser-wand": { room: "/images/welcome-kit.jpg", macroOrigin: "58% 60%" },
-  "monochrome-walk-kit": { room: "/images/travel-walk.jpg", macroOrigin: "58% 56%" },
-  "weekender-pet-carrier": { room: "/images/travel-walk.jpg", macroOrigin: "52% 48%" },
-  "boucle-orthopedic-bed": { room: "/images/lounge-cushion.jpg", macroOrigin: "52% 50%" },
-  "slatted-oak-dog-crate": { room: "/images/refill-crate.jpg", macroOrigin: "42% 55%" },
-  "sisal-sleeve-refill-pack": { room: "/images/monolith-sisal.jpg", macroOrigin: "50% 50%" },
-};
-
 export function getProductGallery(
   product: Product,
   finish?: FinishId
 ): GalleryView[] {
-  const detail = ALT_DETAIL_MAP[product.id];
-  const roomImg = detail?.room ?? ROOM_CONTEXT_MAP[product.category];
   const heroImg = finish ? getProductFinishImage(product, finish) : product.image;
 
   return [
@@ -194,36 +163,45 @@ export function getProductGallery(
       kind: "photo",
       label: { en: "01 · Studio Angle", ar: "٠١ · الصورة الرئيسية" },
       caption: {
-        en: "Front 3/4 architectural studio view in natural UAE daylight.",
+        en: "Front 3/4 architectural studio view in your chosen finish.",
         ar: "لقطة واضحة للقطعة بضوء النهار الطبيعي، باللون اللي اخترته.",
       },
       image: heroImg,
     },
     {
+      id: "side",
+      kind: "photo",
+      label: { en: "02 · Alternate Angle", ar: "٠٢ · زاوية تانية" },
+      caption: {
+        en: "Alternate profile & architectural geometry showing depth and interior structure.",
+        ar: "زاوية جانبية بتوضح تفاصيل التصميم والعمق وشكل القطعة من جوا وبرا.",
+      },
+      image: `/images/gallery/${product.id}-angle-2.jpg`,
+    },
+    {
       id: "macro",
       kind: "macro",
-      label: { en: "02 · Material Close-Up", ar: "٠٢ · عن قريب" },
+      label: { en: "03 · Craft Macro", ar: "٠٣ · تفاصيل الخامة" },
       caption: {
-        en: "Surface weave, glaze, and joinery tolerances engineered for tile & humidity.",
-        ar: "شوف تفاصيل الخامة والتشطيب عن قريب — معمولة للبلاط ورطوبة الجو.",
+        en: "Close-up of surface weave, glaze, and hardware tolerances built for UAE homes.",
+        ar: "لقطة قريبة بتفرجي جودة الخامة والتشطيب — معمولة للبلاط ورطوبة الجو.",
       },
-      image: heroImg,
-      focalOrigin: detail?.macroOrigin ?? "50% 50%",
+      image: `/images/gallery/${product.id}-angle-3.jpg`,
     },
     {
       id: "room",
       kind: "room",
-      label: { en: "03 · Room Context", ar: "٠٣ · بقلب البيت" },
+      label: { en: "04 · In Apartment", ar: "٠٤ · بقلب البيت" },
       caption: {
-        en: "Styled in scale inside a sunlit Abu Dhabi & Dubai apartment setting.",
+        en: "Styled in true scale inside a sunlit Abu Dhabi & Dubai apartment setting.",
         ar: "هيك بتطلع بمقاسها الحقيقي جوّا شقق أبو ظبي ودبي.",
       },
-      image: roomImg,
+      image: `/images/gallery/${product.id}-angle-4.jpg`,
     },
     {
       id: "blueprint",
       kind: "blueprint",
-      label: { en: "04 · Blueprint Spec", ar: "٠٤ · القياسات" },
+      label: { en: "05 · Dimensions", ar: "٠٥ · القياسات" },
       caption: {
         en: "Architectural elevation, exact millimeter footprint & rent-safe specs.",
         ar: "القياسات الدقيقة مع مقارنة بحجم القط وتفاصيل حماية التأمين.",

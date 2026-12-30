@@ -202,12 +202,8 @@ export function CatalogSection() {
             {t.catalog.emptyCategory}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
-            {filteredProducts.map((product, idx) => {
-              const isWide =
-                activeCategoryFilter === "all" &&
-                (product.featuredSpan === "wide" || idx === 0 || idx === 1);
-              const colSpan = isWide ? "lg:col-span-6" : "lg:col-span-4";
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredProducts.map((product) => {
               const chosenFinish = getProductFinish(product);
               const finishMeta = FINISH_META[chosenFinish];
               const variantSrc = getProductFinishImage(product, chosenFinish);
@@ -218,7 +214,7 @@ export function CatalogSection() {
               return (
                 <article
                   key={product.id}
-                  className={`group poster-card overflow-hidden flex flex-col justify-between bg-[var(--surface-elev)] ${colSpan}`}
+                  className="group poster-card overflow-hidden flex flex-col justify-between bg-[var(--surface-elev)] h-full"
                 >
                   {/* Clickable Visual Media Frame -> Full Multi-Angle Product Page */}
                   <Link
@@ -276,7 +272,7 @@ export function CatalogSection() {
 
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--ink)] text-[var(--accent-ink)]">
                         <Images className="w-3 h-3" strokeWidth={2} />
-                        <span>{lang === "ar" ? "٤ زوايا" : "4 Views"}</span>
+                        <span>{lang === "ar" ? "٥ زوايا" : "5 Views"}</span>
                       </span>
                     </div>
                   </Link>

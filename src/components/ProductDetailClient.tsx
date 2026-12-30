@@ -286,17 +286,8 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   <img
                     src={currentView.image}
                     alt={`${product.name[lang]} — ${currentView.label[lang]} (${finishMeta.name[lang]})`}
-                    width={800}
-                    height={600}
-                    style={{
-                      transform:
-                        currentView.kind === "macro"
-                          ? "scale(1.55)"
-                          : "scale(1)",
-                      transformOrigin:
-                        currentView.focalOrigin ?? "center center",
-                      transition: "transform 340ms var(--ease-out)",
-                    }}
+                    width={1200}
+                    height={900}
                     className="w-full h-full object-cover block"
                   />
                 )}
@@ -345,11 +336,11 @@ export function ProductDetailClient({ product }: { product: Product }) {
                 </span>
               </div>
 
-              {/* 4-Angle Thumbnail Selector */}
+              {/* 5-Angle Thumbnail Selector */}
               <div
                 role="tablist"
                 aria-label={lang === "ar" ? "زوايا القطعة" : "Product Angles"}
-                className="grid grid-cols-4 gap-3"
+                className="grid grid-cols-5 gap-2 sm:gap-3"
               >
                 {gallery.map((view, idx) => {
                   const isActive = idx === activeAngleIdx;
@@ -360,16 +351,16 @@ export function ProductDetailClient({ product }: { product: Product }) {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveAngleIdx(idx)}
-                      className={`btn-tactile relative aspect-[4/3] rounded-[var(--radius-card)] overflow-hidden border-[1.5px] cursor-pointer text-start p-0 bg-[var(--surface-elev)] ${
+                      className={`btn-tactile relative aspect-[4/3] min-h-[44px] rounded-[var(--radius-card)] overflow-hidden border-[1.5px] cursor-pointer text-start p-0 bg-[var(--surface-elev)] ${
                         isActive
                           ? "border-[var(--ink)] ring-2 ring-[var(--accent-red)] ring-offset-2"
                           : "border-[var(--border)] opacity-80 hover:opacity-100"
                       }`}
                     >
                       {view.kind === "blueprint" ? (
-                        <div className="w-full h-full flex flex-col items-center justify-center p-1.5 bg-[var(--bg)] text-[var(--accent-blue)]">
+                        <div className="w-full h-full flex flex-col items-center justify-center p-1 bg-[var(--bg)] text-[var(--accent-blue)]">
                           <Ruler className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2} />
-                          <span className="font-mono text-[10px] font-bold mt-1">
+                          <span className="font-mono text-[9px] sm:text-[10px] font-bold mt-0.5">
                             {lang === "ar" ? "القياسات" : "SPECS"}
                           </span>
                         </div>
@@ -380,16 +371,9 @@ export function ProductDetailClient({ product }: { product: Product }) {
                             alt={view.label[lang]}
                             width={240}
                             height={180}
-                            style={{
-                              transform:
-                                view.kind === "macro"
-                                  ? "scale(1.55)"
-                                  : "scale(1)",
-                              transformOrigin: view.focalOrigin ?? "center",
-                            }}
                             className="w-full h-full object-cover block"
                           />
-                          <span className="absolute bottom-1.5 start-1.5 px-1.5 py-0.5 rounded bg-[var(--ink)]/85 text-[var(--accent-ink)] font-mono text-[10px] font-bold">
+                          <span className="absolute bottom-1 start-1 px-1.5 py-0.5 rounded bg-[var(--ink)]/85 text-[var(--accent-ink)] font-mono text-[10px] font-bold">
                             0{idx + 1}
                           </span>
                         </>
