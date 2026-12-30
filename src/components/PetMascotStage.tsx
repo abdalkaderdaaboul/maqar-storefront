@@ -35,41 +35,166 @@ export function PetMascotStage({
   const [toyTossed, setToyTossed] = useState(false);
   const [tossCount, setTossCount] = useState(0);
 
+  // Refs for frame-locked string + yarn ball pendulum physics (zero CSS desync!)
+  const stringPathRef = useRef<SVGPathElement>(null);
+  const toyGroupRef = useRef<SVGGElement>(null);
+  const targetRef = useRef({ x: 233, y: 61 });
+  const physicsRef = useRef({ x: 233, y: 61, vx: 0, vy: 0 });
+  const tossTimersRef = useRef<number[]>([]);
+  const reducedMotionRef = useRef(false);
+
+  const ANCHOR_X = 238;
+  const ANCHOR_Y = 0;
+  const BALL_RADIUS = 16;
+
+  // Helper that paints BOTH the string and ball in the exact same coordinates
+  const applyToyGeometry = (bx: number, by: number, vx: number, vy: number) => {
+    const knotY = by - BALL_RADIUS;
+    const dx = bx - ANCHOR_X;
+    const dy = Math.max(8, knotY - ANCHOR_Y);
+    const dist = Math.hypot(dx, dy);
+    // Subtle natural inertia bow in the string opposite to horizontal velocity
+    const slack = Math.max(0, 16 - dist * 0.08);
+    const midX = (ANCHOR_X + bx) * 0.5 - vx * 0.032;
+    const midY = (ANCHOR_Y + knotY) * 0.52 + slack * 0.55 - vy * 0.012;
+    const swingAngle = Math.max(-26, Math.min(26, -vx * 0.075));
+
+    if (stringPathRef.current) {
+      stringPathRef.current.setAttribute(
+        "d",
+        `M ${ANCHOR_X} ${ANCHOR_Y} Q ${midX.toFixed(2)} ${midY.toFixed(2)} ${bx.toFixed(2)} ${knotY.toFixed(2)}`
+      );
+    }
+    if (toyGroupRef.current) {
+      toyGroupRef.current.setAttribute(
+        "transform",
+        `translate(${bx.toFixed(2)} ${by.toFixed(2)}) rotate(${swingAngle.toFixed(2)})`
+      );
+    }
+  };
+
   useEffect(() => {
     if (mode !== "hero") return;
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) return;
+    reducedMotionRef.current = prefersReduced;
+    if (prefersReduced) {
+      applyToyGeometry(233, 61, 0, 0);
+      return;
+    }
 
     const handleMove = (e: PointerEvent) => {
       const el = stageRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-      setPointer({
-        x: Math.max(-1, Math.min(1, nx)),
-        y: Math.max(-1, Math.min(1, ny)),
-      });
+      const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+      setPointer({ x: nx, y: ny });
+      targetRef.current = {
+        x: 234 + nx * 30,
+        y: 66 + ny * 20,
+      };
     };
 
     window.addEventListener("pointermove", handleMove, { passive: true });
-    return () => window.removeEventListener("pointermove", handleMove);
+
+    // Frame-locked damped spring-pendulum loop (keeps string 100% attached to yarn ball)
+    let rafId = 0;
+    let lastTime = performance.now();
+    const stiffness = 115;
+    const damping = 9.5;
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.032, Math.max(0.004, (now - lastTime) / 1000));
+      lastTime = now;
+
+      const p = physicsRef.current;
+      const tgt = targetRef.current;
+
+      const ax = (tgt.x - p.x) * stiffness - p.vx * damping;
+      const ay = (tgt.y - p.y) * stiffness - p.vy * damping;
+
+      p.vx += ax * dt;
+      p.vy += ay * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      // Soft physical leash so string stays naturally taut within stage bounds
+      const maxLen = 152;
+      const dx = p.x - ANCHOR_X;
+      const dy = p.y - ANCHOR_Y;
+      const len = Math.hypot(dx, dy);
+      if (len > maxLen) {
+        const scale = maxLen / len;
+        p.x = ANCHOR_X + dx * scale;
+        p.y = ANCHOR_Y + dy * scale;
+        p.vx *= 0.72;
+        p.vy *= 0.72;
+      }
+      p.y = Math.max(26, Math.min(176, p.y));
+      p.x = Math.max(175, Math.min(330, p.x));
+
+      applyToyGeometry(p.x, p.y, p.vx, p.vy);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.removeEventListener("pointermove", handleMove);
+      window.cancelAnimationFrame(rafId);
+      tossTimersRef.current.forEach((id) => window.clearTimeout(id));
+    };
   }, [mode]);
 
   const triggerToss = () => {
+    tossTimersRef.current.forEach((id) => window.clearTimeout(id));
+    tossTimersRef.current = [];
+
     setToyTossed(true);
     setTossCount((c) => c + 1);
     onInteract?.();
-    window.setTimeout(() => setToyTossed(false), 900);
+
+    if (reducedMotionRef.current) {
+      applyToyGeometry(252, 108, 0, 0);
+      const tEnd = window.setTimeout(() => {
+        setToyTossed(false);
+        applyToyGeometry(233, 61, 0, 0);
+      }, 650);
+      tossTimersRef.current.push(tEnd);
+      return;
+    }
+
+    // Phase 1: Drop toward cat's reaching paw
+    targetRef.current = { x: 238, y: 122 };
+    physicsRef.current.vx -= 85;
+    physicsRef.current.vy += 260;
+
+    // Phase 2: Cat bats the yarn ball upward & right into a natural pendulum swing!
+    const tBat = window.setTimeout(() => {
+      targetRef.current = { x: 264, y: 68 };
+      physicsRef.current.vx += 340;
+      physicsRef.current.vy -= 360;
+    }, 240);
+
+    // Phase 3: Settle smoothly back into gentle dangling rest
+    const tSettle = window.setTimeout(() => {
+      setToyTossed(false);
+      targetRef.current = {
+        x: 234 + pointer.x * 24,
+        y: 66 + pointer.y * 16,
+      };
+    }, 920);
+
+    tossTimersRef.current.push(tBat, tSettle);
   };
 
   const pupilX = pointer.x * 5.5;
   const pupilY = pointer.y * 4;
   const earTilt = pointer.x * 4;
-  const toyX = toyTossed ? 248 : 225 + pointer.x * 32;
-  const toyY = toyTossed ? 116 : 64 + pointer.y * 22;
+  const initialToyX = 233;
+  const initialToyY = 61;
 
   if (mode === "sleeping") {
     return (
@@ -437,24 +562,24 @@ export function PetMascotStage({
         className="relative z-10 w-full h-auto block"
         aria-hidden="true"
       >
-        {/* Toy string attached to top anchor */}
+        {/* Toy string attached directly to top knot of yarn ball — updated frame-locked with ball */}
         <path
-          d={`M 235 0 Q ${(235 + toyX) / 2} ${toyY * 0.55} ${toyX} ${toyY}`}
+          ref={stringPathRef}
+          d={`M ${ANCHOR_X} ${ANCHOR_Y} Q ${(ANCHOR_X + initialToyX) / 2} ${(initialToyY - BALL_RADIUS) * 0.55} ${initialToyX} ${initialToyY - BALL_RADIUS}`}
           fill="none"
           stroke="#1C1C1B"
           strokeWidth="2.2"
           strokeDasharray="4 4"
+          strokeLinecap="round"
         />
 
-        {/* Dangling Red Yarn / Botanical Toy */}
+        {/* Dangling Red Yarn / Botanical Toy — synchronized 60fps spring-pendulum transform */}
         <g
-          style={{
-            transform: `translate(${toyX}px, ${toyY}px)`,
-            transition: toyTossed
-              ? "transform 280ms cubic-bezier(0.23, 1, 0.32, 1)"
-              : "transform 110ms ease-out",
-          }}
+          ref={toyGroupRef}
+          transform={`translate(${initialToyX} ${initialToyY})`}
         >
+          {/* Attachment knot where string locks to yarn ball */}
+          <circle cx="0" cy="-16" r="2.6" fill="#1C1C1B" />
           <circle
             cx="0"
             cy="0"

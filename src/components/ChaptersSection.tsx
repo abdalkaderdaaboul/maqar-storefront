@@ -151,23 +151,25 @@ export function ChaptersSection() {
               height={720}
               className="w-full h-full object-cover block"
             />
-            {/* Chapter Progress Indicator Bars (Bottom) */}
-            <div className="absolute bottom-4 inset-x-4 flex items-center gap-2">
+            {/* Chapter Progress Indicator Bars (Bottom — 44px touch targets + GPU scaleX) */}
+            <div className="absolute bottom-2 inset-x-4 flex items-center gap-2">
               {chapters.map((ch, idx) => (
                 <button
                   key={ch.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-label={ch.verb}
-                  className="flex-1 h-2.5 rounded-full border border-[var(--ink)] overflow-hidden bg-[var(--bg)]/70 cursor-pointer"
+                  className="flex-1 min-h-[44px] flex items-center bg-transparent border-0 p-0 cursor-pointer"
                 >
-                  <span
-                    className="block h-full bg-[var(--ink)]"
-                    style={{
-                      width: idx <= activeIndex ? "100%" : "0%",
-                      transition: "width 280ms var(--ease-out)",
-                    }}
-                  />
+                  <span className="block w-full h-2.5 rounded-full border border-[var(--ink)] overflow-hidden bg-[var(--bg)]/80">
+                    <span
+                      className="block h-full w-full bg-[var(--ink)] origin-left rtl:origin-right"
+                      style={{
+                        transform: idx <= activeIndex ? "scaleX(1)" : "scaleX(0)",
+                        transition: "transform 280ms var(--ease-out)",
+                      }}
+                    />
+                  </span>
                 </button>
               ))}
             </div>

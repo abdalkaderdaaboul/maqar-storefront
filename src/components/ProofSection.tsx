@@ -40,7 +40,7 @@ export function ProofSection() {
               className="polaroid-card poster-card p-4 pb-6 bg-[var(--surface-elev)] m-0 flex flex-col gap-4 text-start"
             >
               {/* Polaroid Photo Frame */}
-              <div className="relative aspect-[4/3] rounded-[6px] border-[1.5px] border-[var(--border)] overflow-hidden bg-[var(--surface)]">
+              <div className="relative aspect-[4/3] rounded-[var(--radius-card)] border-[1.5px] border-[var(--border)] overflow-hidden bg-[var(--surface)]">
                 <img
                   src={item.image}
                   alt={item.neighborhood[lang]}

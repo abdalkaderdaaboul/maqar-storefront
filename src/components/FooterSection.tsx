@@ -117,71 +117,70 @@ export function FooterSection() {
               <div className="font-mono text-xs font-bold uppercase text-[var(--accent-ink)]/65">
                 {t.footer.linksTitle}
               </div>
-              <nav aria-label="Footer" className="flex flex-col gap-2">
+              <nav aria-label="Footer" className="flex flex-col gap-0.5">
                 <a
                   href="/#rituals"
-                  className="text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors py-1"
+                  className="inline-flex items-center min-h-[44px] text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors"
                 >
                   {t.nav.story}
                 </a>
                 <a
                   href="/#catalog"
-                  className="text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors py-1"
+                  className="inline-flex items-center min-h-[44px] text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors"
                 >
                   {t.nav.catalog}
                 </a>
                 <a
                   href="/#kits"
-                  className="text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors py-1"
+                  className="inline-flex items-center min-h-[44px] text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors"
                 >
                   {t.nav.kits}
                 </a>
                 <a
                   href="/#proof"
-                  className="text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors py-1"
+                  className="inline-flex items-center min-h-[44px] text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors"
                 >
                   {t.nav.proof}
                 </a>
                 <a
                   href="/about/"
-                  className="text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors py-1"
+                  className="inline-flex items-center min-h-[44px] text-sm font-semibold text-[var(--accent-ink)] hover:text-[var(--accent-red)] transition-colors"
                 >
                   {t.nav.about}
                 </a>
                 <button
                   type="button"
                   onClick={toggleLang}
-                  className="text-start text-sm font-semibold text-[var(--accent-ink)]/80 hover:text-[var(--accent-ink)] transition-colors py-1 cursor-pointer"
+                  className="inline-flex items-center min-h-[44px] text-start text-sm font-semibold text-[var(--accent-ink)]/80 hover:text-[var(--accent-ink)] transition-colors cursor-pointer bg-transparent border-0 p-0"
                 >
                   {t.footer.langSwitch}
                 </button>
               </nav>
             </div>
 
-            <div className="flex flex-col gap-4">
-              <div dir="ltr" className="w-fit">
-                <FayyLogo theme="dark" variant="horizontal" className="h-7" />
+            <div className="flex flex-col gap-3">
+              <div className="font-mono text-xs font-bold uppercase text-[var(--accent-ink)]/65">
+                {t.footer.locationsTitle}
               </div>
-              <div className="flex flex-col gap-2">
-                <div className="font-mono text-xs font-bold uppercase text-[var(--accent-ink)]/65">
-                  {t.footer.locationsTitle}
-                </div>
-                <p className="text-sm text-[var(--accent-ink)]/85 leading-relaxed m-0">
-                  {t.footer.locationsBody}
-                </p>
-              </div>
+              <p className="text-sm text-[var(--accent-ink)]/85 leading-relaxed m-0 max-w-[36ch]">
+                {t.footer.locationsBody}
+              </p>
             </div>
           </div>
         </div>
 
         {/* Clickable Sleeping-Cat Poster Baseline */}
-        <div className="pt-8 border-t-[1.5px] border-[var(--accent-ink)]/25 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex flex-col items-center md:items-start gap-2 text-center md:text-start">
-            <div className="font-display font-extrabold text-5xl sm:text-6xl tracking-tight text-[var(--accent-ink)] leading-none">
-              {t.brand} <span className="text-[var(--accent-red)]">/</span>{" "}
-              {t.brandAr}
-            </div>
-            <p className="text-xs text-[var(--accent-ink)]/70 m-0 max-w-[52ch]">
+        <div className="pt-8 border-t-[1.5px] border-[var(--accent-ink)]/25 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="flex flex-col items-center md:items-start gap-4 text-center md:text-start">
+            <a
+              href="/"
+              dir="ltr"
+              aria-label="FAYY | فَيّ Home"
+              className="inline-flex items-center min-h-[44px] py-1"
+            >
+              <FayyLogo theme="dark" variant="horizontal" className="h-10 sm:h-12" />
+            </a>
+            <p className="text-xs text-[var(--accent-ink)]/75 m-0 max-w-[54ch] leading-relaxed">
               {t.footer.legal}
             </p>
           </div>
@@ -207,7 +206,7 @@ export function FooterSection() {
               type="button"
               onClick={handleWakeCat}
               aria-label={t.footer.catPrompt}
-              className="btn-tactile w-64 sm:w-72 cursor-pointer bg-transparent border-0 p-0 focus-visible:rounded-[12px]"
+              className="btn-tactile w-64 sm:w-72 cursor-pointer bg-transparent border-0 p-0 focus-visible:rounded-[var(--radius-card)]"
             >
               <PetMascotStage mode="sleeping" awake={catAwake} />
             </button>

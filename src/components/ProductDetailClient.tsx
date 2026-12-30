@@ -45,10 +45,12 @@ function ProductBlueprintCard({
     <div className="w-full h-full bg-[var(--bg)] p-6 sm:p-8 flex flex-col justify-between text-start select-none">
       <div className="flex items-center justify-between gap-2 border-b-[1.5px] border-[var(--accent-blue)]/40 pb-3">
         <span className="font-mono text-xs font-bold text-[var(--accent-blue)]">
-          FAYY ARCHITECTURAL ELEVATION · {product.sku}
+          {lang === "ar"
+            ? `مخطّط فَيّ المعماري · ${product.sku}`
+            : `FAYY ARCHITECTURAL ELEVATION · ${product.sku}`}
         </span>
         <span className="font-mono text-xs font-bold text-[var(--ink)]">
-          SCALE 1:10
+          {lang === "ar" ? "مقياس ١:١٠" : "SCALE 1:10"}
         </span>
       </div>
 
@@ -131,7 +133,7 @@ function ProductBlueprintCard({
             fontSize="11"
             fontWeight="700"
           >
-            32 cm CAT SCALE
+            {lang === "ar" ? "قط ٣٢ سم" : "32 cm CAT SCALE"}
           </text>
         </g>
 
@@ -334,7 +336,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               </div>
 
               {/* Angle Caption Strip */}
-              <div className="px-4 py-2.5 rounded-[10px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] flex items-center justify-between gap-3 text-xs text-start">
+              <div className="px-4 py-2.5 rounded-[var(--radius-card)] border-[1.5px] border-[var(--border)] bg-[var(--surface)] flex items-center justify-between gap-3 text-xs text-start">
                 <span className="font-medium text-[var(--ink)]">
                   {currentView.caption[lang]}
                 </span>
@@ -358,7 +360,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveAngleIdx(idx)}
-                      className={`btn-tactile relative aspect-[4/3] rounded-[10px] overflow-hidden border-[1.5px] cursor-pointer text-start p-0 bg-[var(--surface-elev)] ${
+                      className={`btn-tactile relative aspect-[4/3] rounded-[var(--radius-card)] overflow-hidden border-[1.5px] cursor-pointer text-start p-0 bg-[var(--surface-elev)] ${
                         isActive
                           ? "border-[var(--ink)] ring-2 ring-[var(--accent-red)] ring-offset-2"
                           : "border-[var(--border)] opacity-80 hover:opacity-100"
@@ -465,7 +467,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                           type="button"
                           onClick={() => setSelectedFinish(fin)}
                           aria-pressed={active}
-                          className={`btn-tactile inline-flex items-center gap-2 px-3.5 min-h-[42px] rounded-full border-[1.5px] text-xs font-bold cursor-pointer ${
+                          className={`btn-tactile inline-flex items-center gap-2 px-3.5 min-h-[44px] rounded-full border-[1.5px] text-xs font-bold cursor-pointer ${
                             active
                               ? "border-[var(--border)] bg-[var(--ink)] text-[var(--accent-ink)]"
                               : "border-[var(--border)] bg-[var(--bg)] text-[var(--ink)]"
@@ -570,13 +572,13 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   )}
 
                   <div className="grid grid-cols-2 gap-2.5 pt-2">
-                    <div className="p-3 rounded-[10px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] flex items-center gap-2 text-xs font-bold">
+                    <div className="p-3 rounded-[var(--radius-card)] border-[1.5px] border-[var(--border)] bg-[var(--surface)] flex items-center gap-2 text-xs font-bold">
                       <Truck className="w-4 h-4 text-[var(--ink)] shrink-0" strokeWidth={1.75} />
                       <span>
-                        {lang === "ar" ? "توصيل ٢٤ ساعة لأبوظبي ودبي" : "24h Abu Dhabi & Dubai"}
+                        {lang === "ar" ? "توصيل ٢٤ ساعة لأبو ظبي ودبي" : "24h Abu Dhabi & Dubai"}
                       </span>
                     </div>
-                    <div className="p-3 rounded-[10px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] flex items-center gap-2 text-xs font-bold">
+                    <div className="p-3 rounded-[var(--radius-card)] border-[1.5px] border-[var(--border)] bg-[var(--surface)] flex items-center gap-2 text-xs font-bold">
                       <CreditCard className="w-4 h-4 text-[var(--accent-blue)] shrink-0" strokeWidth={1.75} />
                       <span>
                         {lang === "ar" ? "٤ دفعات بلا فوائد" : "4× Tabby / Tamara 0%"}

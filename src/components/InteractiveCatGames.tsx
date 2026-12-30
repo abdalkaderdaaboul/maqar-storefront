@@ -128,7 +128,7 @@ export function LaserDotChaseStage() {
           <button
             type="button"
             onClick={handleZapButton}
-            className="btn-tactile inline-flex items-center gap-1.5 px-4 min-h-[38px] rounded-full border-[1.5px] border-[var(--border)] bg-[var(--accent-red)] text-[var(--accent-ink)] text-xs font-bold cursor-pointer"
+            className="btn-tactile inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-full border-[1.5px] border-[var(--border)] bg-[var(--accent-red)] text-[var(--accent-ink)] text-xs font-bold cursor-pointer"
           >
             <Crosshair className="w-3.5 h-3.5" strokeWidth={2} />
             <span>{lang === "ar" ? "شغّل الليزر" : "Flash Laser"}</span>

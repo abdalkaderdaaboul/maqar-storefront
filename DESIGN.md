@@ -1,6 +1,6 @@
-# DESIGN.md — MAQAR (مقر) · Design-First Pet Interiors (UAE)
+# DESIGN.md — FAYY | فَيّ · Design-First Pet Interiors (UAE)
 
-> Single source of truth for MAQAR's visual identity, semantic tokens, bilingual EN/AR typography, poster geometry, motion choreography, and anti-patterns.
+> Single source of truth for FAYY's visual identity, semantic tokens, bilingual EN/AR typography, poster geometry, motion choreography, and anti-patterns.
 
 ## 1. Creative Direction & References (Borrow Rules, Not Looks)
 - **Tone / Personality:** Deadpan editorial Riso-poster architecture meets sunlit UAE residential craft. Confident, tactile, specific, zero pet-store saccharine clichés.

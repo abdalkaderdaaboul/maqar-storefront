@@ -124,10 +124,10 @@ export function CartDrawer() {
                 </div>
                 <div className="w-full h-2 rounded-full bg-[var(--bg)] border border-[var(--border)] overflow-hidden">
                   <div
-                    className="h-full bg-[var(--accent-blue)]"
+                    className="h-full w-full bg-[var(--accent-blue)] origin-left rtl:origin-right"
                     style={{
-                      width: `${deliveryProgress}%`,
-                      transition: "width 240ms var(--ease-out)",
+                      transform: `scaleX(${deliveryProgress / 100})`,
+                      transition: "transform 240ms var(--ease-out)",
                     }}
                   />
                 </div>
@@ -189,7 +189,7 @@ export function CartDrawer() {
                         alt={lang === "ar" ? item.nameAr : item.nameEn}
                         width={80}
                         height={80}
-                        className="w-20 h-20 rounded-[8px] border-[1.5px] border-[var(--border)] object-cover shrink-0 bg-[var(--surface)]"
+                        className="w-20 h-20 rounded-[var(--radius-card)] border-[1.5px] border-[var(--border)] object-cover shrink-0 bg-[var(--surface)]"
                       />
                       <div className="flex-1 min-w-0 flex flex-col justify-between gap-2">
                         <div>
@@ -215,7 +215,7 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => updateQty(item.key, -1)}
                               aria-label="Decrease quantity"
-                              className="w-9 h-9 inline-flex items-center justify-center cursor-pointer"
+                              className="w-11 h-11 inline-flex items-center justify-center cursor-pointer"
                             >
                               <Minus className="w-3.5 h-3.5" strokeWidth={2} />
                             </button>
@@ -226,7 +226,7 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => updateQty(item.key, 1)}
                               aria-label="Increase quantity"
-                              className="w-9 h-9 inline-flex items-center justify-center cursor-pointer"
+                              className="w-11 h-11 inline-flex items-center justify-center cursor-pointer"
                             >
                               <Plus className="w-3.5 h-3.5" strokeWidth={2} />
                             </button>
@@ -240,7 +240,7 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => removeItem(item.key)}
                               aria-label={t.cart.remove}
-                              className="w-9 h-9 inline-flex items-center justify-center rounded-full hover:bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--danger)] cursor-pointer"
+                              className="w-11 h-11 inline-flex items-center justify-center rounded-full hover:bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--danger)] cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" strokeWidth={1.75} />
                             </button>
@@ -265,7 +265,7 @@ export function CartDrawer() {
                   </span>
                 </div>
 
-                <div className="p-3 rounded-[8px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] flex items-center justify-between gap-2 text-xs">
+                <div className="p-3 rounded-[var(--radius-card)] border-[1.5px] border-[var(--border)] bg-[var(--surface)] flex items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-[var(--ink)]">
                     {t.cart.bnplZeroFee}
                   </span>

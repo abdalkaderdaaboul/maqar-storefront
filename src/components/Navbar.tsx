@@ -40,13 +40,13 @@ export function Navbar() {
         {/* Desktop Tactile Pill Navigation */}
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-1.5 p-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface)]"
+          className="hidden md:flex items-center gap-1 p-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface)]"
         >
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="btn-tactile px-4 h-9 inline-flex items-center rounded-full text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-elev)]"
+              className="btn-tactile px-4 min-h-[44px] inline-flex items-center rounded-full text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-elev)]"
             >
               {link.label}
             </a>

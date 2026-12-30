@@ -129,7 +129,7 @@ export function CatalogSection() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleSelectPalette(pal.id)}
-                    className={`btn-tactile inline-flex items-center gap-2 px-3.5 min-h-[40px] rounded-full border-[1.5px] text-xs font-bold cursor-pointer ${
+                    className={`btn-tactile inline-flex items-center gap-2 px-3.5 min-h-[44px] rounded-full border-[1.5px] text-xs font-bold cursor-pointer ${
                       isSelected
                         ? "border-[var(--border)] bg-[var(--ink)] text-[var(--accent-ink)]"
                         : "border-[var(--border)] bg-[var(--surface-elev)] text-[var(--ink)]"
@@ -318,7 +318,7 @@ export function CatalogSection() {
                     {/* Finish Swatch Selector + Action Buttons */}
                     <div className="flex flex-col gap-3 pt-3 border-t-[1.5px] border-[var(--border-soft)]">
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center -ms-2">
                           {product.finishes.map((fin) => {
                             const selected = chosenFinish === fin;
                             return (
@@ -334,15 +334,19 @@ export function CatalogSection() {
                                 title={FINISH_META[fin].name[lang]}
                                 aria-label={FINISH_META[fin].name[lang]}
                                 aria-pressed={selected}
-                                className={`w-7 h-7 rounded-full border-[1.5px] cursor-pointer flex items-center justify-center transition-transform duration-150 ${
-                                  selected
-                                    ? "border-[var(--ink)] ring-2 ring-[var(--accent-red)] ring-offset-1 scale-105"
-                                    : "border-[var(--border)]"
-                                }`}
-                                style={{
-                                  backgroundColor: FINISH_META[fin].cssVar,
-                                }}
-                              />
+                                className="w-11 h-11 rounded-full cursor-pointer inline-flex items-center justify-center bg-transparent border-0 p-0"
+                              >
+                                <span
+                                  className={`w-7 h-7 rounded-full border-[1.5px] block transition-transform duration-150 ${
+                                    selected
+                                      ? "border-[var(--ink)] ring-2 ring-[var(--accent-red)] ring-offset-1 scale-105"
+                                      : "border-[var(--border)]"
+                                  }`}
+                                  style={{
+                                    backgroundColor: FINISH_META[fin].cssVar,
+                                  }}
+                                />
+                              </button>
                             );
                           })}
                         </div>

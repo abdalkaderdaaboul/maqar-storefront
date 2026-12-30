@@ -131,25 +131,56 @@ export function AboutPageClient() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <Link
                 href="/"
-                className="btn-tactile inline-flex items-center gap-2 px-4 min-h-[40px] rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface-elev)] text-xs font-bold text-[var(--ink)]"
+                className="btn-tactile inline-flex items-center gap-2 px-4 min-h-[44px] rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface-elev)] text-xs font-bold text-[var(--ink)]"
               >
                 <BackArrow className="w-4 h-4" strokeWidth={2} />
                 <span>{c.backHome}</span>
               </Link>
 
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface)] font-mono text-xs font-bold text-[var(--ink)]">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--surface)] font-mono text-xs font-bold text-[var(--ink)]">
                 <MapPin className="w-3.5 h-3.5 text-[var(--accent-red)]" strokeWidth={2} />
                 <span>{c.eyebrow}</span>
               </span>
             </div>
 
-            <div className="poster-card bg-[var(--surface-elev)] p-7 sm:p-12 flex flex-col gap-5 text-start">
-              <h1 className="text-poster-h2 sm:text-poster-hero text-[var(--ink)] m-0 max-w-[18ch]">
-                {c.title}
-              </h1>
-              <p className="text-lg sm:text-xl text-[var(--ink-muted)] m-0 leading-relaxed max-w-[60ch]">
-                {c.lead}
-              </p>
+            <div className="poster-card bg-[var(--surface-elev)] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center text-start">
+              <div className="lg:col-span-8 flex flex-col gap-5">
+                <h1 className="text-poster-h2 sm:text-poster-hero text-[var(--ink)] m-0 max-w-[18ch]">
+                  {c.title}
+                </h1>
+                <p className="text-lg sm:text-xl text-[var(--ink-muted)] m-0 leading-relaxed max-w-[56ch]">
+                  {c.lead}
+                </p>
+              </div>
+
+              <div className="lg:col-span-4 rounded-[var(--radius-card)] border-[1.5px] border-[var(--border)] bg-[var(--surface)] p-5 flex flex-col gap-4">
+                <div className="font-mono text-xs font-bold uppercase text-[var(--accent-blue)]">
+                  {lang === "ar" ? "استوديو فَيّ · أبو ظبي" : "FAYY Studio · Abu Dhabi"}
+                </div>
+                <div className="grid grid-cols-2 gap-3 border-t-[1.5px] border-[var(--border-soft)] pt-3">
+                  <div>
+                    <div className="font-mono text-xl font-extrabold text-[var(--ink)] tabular-nums">
+                      {lang === "ar" ? "١٧" : "17"}
+                    </div>
+                    <div className="text-xs font-semibold text-[var(--ink-muted)]">
+                      {lang === "ar" ? "قطعة معمارية" : "Apartment Pieces"}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-mono text-xl font-extrabold text-[var(--accent-red)] tabular-nums">
+                      {lang === "ar" ? "٠" : "0"}
+                    </div>
+                    <div className="text-xs font-semibold text-[var(--ink-muted)]">
+                      {lang === "ar" ? "حفر بالحيطان" : "Wall Drills Needed"}
+                    </div>
+                  </div>
+                </div>
+                <div className="border-t-[1.5px] border-[var(--border-soft)] pt-3 text-xs font-bold text-[var(--ink)]">
+                  {lang === "ar"
+                    ? "مجرّب يومياً تحت إشراف «توتة» في شاطئ الراحة."
+                    : "Floor-tested daily under Tote’s inspection in Al Raha Beach."}
+                </div>
+              </div>
             </div>
 
             {/* Interactive Cute Couple & Cat Animation — Aboud, Sandy & Tote */}
@@ -161,13 +192,13 @@ export function AboutPageClient() {
         <section className="w-full border-b-[1.5px] border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20">
           <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-7 flex flex-col gap-5 text-start">
-              <span className="inline-flex items-center gap-1.5 w-fit px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--accent-red)] text-[var(--accent-ink)] font-mono text-[11px] font-bold">
+              <span className="inline-flex items-center gap-1.5 w-fit px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--accent-red)] text-[var(--accent-ink)] font-mono text-xs font-bold">
                 <span>01</span>
               </span>
               <h2 className="text-poster-h2 text-[var(--ink)] m-0">
                 {c.sections.startedTitle}
               </h2>
-              <div className="flex flex-col gap-4 text-base sm:text-[17px] text-[var(--ink)]/90 leading-relaxed max-w-[62ch]">
+              <div className="flex flex-col gap-4 text-base sm:text-lg text-[var(--ink)]/90 leading-relaxed max-w-[62ch]">
                 {c.sections.startedParagraphs.map((para, idx) => (
                   <p key={idx} className="m-0">
                     {para}
@@ -178,7 +209,7 @@ export function AboutPageClient() {
 
             {/* Real studio photo of living-room Monolith table */}
             <div className="lg:col-span-5 poster-card bg-[var(--surface-elev)] p-3.5 flex flex-col gap-3">
-              <div className="aspect-[4/3] rounded-[6px] border-[1.5px] border-[var(--border)] overflow-hidden bg-[var(--bg)]">
+              <div className="aspect-[4/3] rounded-[var(--radius-card)] border-[1.5px] border-[var(--border)] overflow-hidden bg-[var(--bg)]">
                 <img
                   src="/images/monolith-sisal.jpg"
                   alt={
@@ -204,7 +235,7 @@ export function AboutPageClient() {
           <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Real studio photo of weighted stoneware bowls on glossy tile */}
             <div className="lg:col-span-5 order-2 lg:order-1 poster-card bg-[var(--surface-elev)] p-3.5 flex flex-col gap-3">
-              <div className="aspect-[4/3] rounded-[6px] border-[1.5px] border-[var(--border)] overflow-hidden bg-[var(--surface)]">
+              <div className="aspect-[4/3] rounded-[var(--radius-card)] border-[1.5px] border-[var(--border)] overflow-hidden bg-[var(--surface)]">
                 <img
                   src="/images/stoneware-feeder.jpg"
                   alt={
@@ -224,13 +255,13 @@ export function AboutPageClient() {
             </div>
 
             <div className="lg:col-span-7 order-1 lg:order-2 flex flex-col gap-5 text-start">
-              <span className="inline-flex items-center gap-1.5 w-fit px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--accent-blue)] text-[var(--accent-ink)] font-mono text-[11px] font-bold">
+              <span className="inline-flex items-center gap-1.5 w-fit px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--accent-blue)] text-[var(--accent-ink)] font-mono text-xs font-bold">
                 <span>02</span>
               </span>
               <h2 className="text-poster-h2 text-[var(--ink)] m-0">
                 {c.sections.apartmentTitle}
               </h2>
-              <div className="flex flex-col gap-4 text-base sm:text-[17px] text-[var(--ink)]/90 leading-relaxed max-w-[62ch]">
+              <div className="flex flex-col gap-4 text-base sm:text-lg text-[var(--ink)]/90 leading-relaxed max-w-[62ch]">
                 {c.sections.apartmentParagraphs.map((para, idx) => (
                   <p key={idx} className="m-0">
                     {para}
@@ -245,7 +276,7 @@ export function AboutPageClient() {
         <section className="w-full border-b-[1.5px] border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20">
           <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
             <div className="flex flex-col gap-3 text-start">
-              <span className="inline-flex items-center gap-1.5 w-fit px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--ink)] text-[var(--accent-ink)] font-mono text-[11px] font-bold">
+              <span className="inline-flex items-center gap-1.5 w-fit px-3 py-1 rounded-full border-[1.5px] border-[var(--border)] bg-[var(--ink)] text-[var(--accent-ink)] font-mono text-xs font-bold">
                 <span>03</span>
               </span>
               <h2 className="text-poster-h2 text-[var(--ink)] m-0">
@@ -284,7 +315,7 @@ export function AboutPageClient() {
           <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
             <div
               style={{ backgroundColor: "var(--accent-blue)" }}
-              className="rounded-[10px] border-[1.5px] border-[var(--border)] text-[var(--accent-ink)] p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-start"
+              className="rounded-[var(--radius-card)] border-[1.5px] border-[var(--border)] text-[var(--accent-ink)] p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-start"
             >
               <div className="lg:col-span-8 flex flex-col gap-4">
                 <div className="inline-flex items-center gap-1.5 w-fit px-3 py-1 rounded-full border-[1.5px] border-[var(--accent-ink)]/40 bg-[var(--ink)]/20 font-mono text-[11px] font-bold">

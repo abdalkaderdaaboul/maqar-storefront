@@ -474,7 +474,7 @@ export function CoupleAndToteStage() {
             type="button"
             onClick={cycleCuddle}
             aria-pressed={isPurring}
-            className={`btn-tactile inline-flex items-center gap-1.5 px-3.5 min-h-[40px] rounded-full border-[1.5px] border-[var(--border)] text-xs font-bold cursor-pointer ${
+            className={`btn-tactile inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-full border-[1.5px] border-[var(--border)] text-xs font-bold cursor-pointer ${
               isPurring
                 ? "bg-[var(--accent-red)] text-[var(--accent-ink)]"
                 : "bg-[var(--surface-elev)] text-[var(--ink)]"
@@ -488,7 +488,7 @@ export function CoupleAndToteStage() {
             type="button"
             onClick={() => triggerMode("wand-play")}
             aria-pressed={isPlaying}
-            className={`btn-tactile inline-flex items-center gap-1.5 px-3.5 min-h-[40px] rounded-full border-[1.5px] border-[var(--border)] text-xs font-bold cursor-pointer ${
+            className={`btn-tactile inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-full border-[1.5px] border-[var(--border)] text-xs font-bold cursor-pointer ${
               isPlaying
                 ? "bg-[var(--ink)] text-[var(--accent-ink)]"
                 : "bg-[var(--surface-elev)] text-[var(--ink)]"
@@ -502,7 +502,7 @@ export function CoupleAndToteStage() {
             type="button"
             onClick={() => triggerMode("bowl-inspect")}
             aria-pressed={isInspecting}
-            className={`btn-tactile inline-flex items-center gap-1.5 px-3.5 min-h-[40px] rounded-full border-[1.5px] border-[var(--border)] text-xs font-bold cursor-pointer ${
+            className={`btn-tactile inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-full border-[1.5px] border-[var(--border)] text-xs font-bold cursor-pointer ${
               isInspecting
                 ? "bg-[var(--accent-blue)] text-[var(--accent-ink)]"
                 : "bg-[var(--surface-elev)] text-[var(--ink)]"
